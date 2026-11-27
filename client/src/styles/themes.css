@@ -1,0 +1,33 @@
+:root, .dark {
+  --color-bg: #09090F;
+  --color-surface: #0F0F1C;
+  --color-card: #131326;
+  --color-border: rgba(255, 255, 255, 0.07);
+  --color-primary: #7C6FFF;
+  --color-secondary: #00D8FF;
+  --color-accent: #FF6B9D;
+  --color-success: #00E5A0;
+  --color-text-primary: #EEEEFF;
+  --color-text-secondary: #8888AA;
+  --color-glass: rgba(255, 255, 255, 0.04);
+  --color-glow: rgba(124, 111, 255, 0.18);
+  --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  --hero-gradient: linear-gradient(135deg, #7C6FFF, #00D8FF, #FF6B9D);
+}
+
+.light {
+  --color-bg: #F5F5FF;
+  --color-surface: #ECEEFF;
+  --color-card: #FFFFFF;
+  --color-border: rgba(100, 90, 220, 0.13);
+  --color-primary: #5B52E8;
+  --color-secondary: #0099CC;
+  --color-accent: #D63370;
+  --color-success: #00A86B;
+  --color-text-primary: #111128;
+  --color-text-secondary: #55557A;
+  --color-glass: rgba(255, 255, 255, 0.85);
+  --color-glow: rgba(91, 82, 232, 0.15);
+  --card-shadow: 0 8px 40px rgba(91, 82, 232, 0.1);
+  --hero-gradient: linear-gradient(135deg, #5B52E8, #0099CC, #D63370);
+}

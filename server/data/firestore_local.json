@@ -1,0 +1,1459 @@
+{
+  "users": {
+    "user_b88de062-e3ca-4084-9679-f1c247bbd743": {
+      "uid": "user_b88de062-e3ca-4084-9679-f1c247bbd743",
+      "name": "Shivam Rai",
+      "email": "shivam_1795724981115@brainspark.ai",
+      "passwordHash": "$2a$10$R0wTLFKR6bT0prlOSNkP0u7f4J6pgTLz3yn7smr.izbHFbgGUrkaS",
+      "profession": "Principal AI Architect & Founder",
+      "goals": "Deploy BrainSpark AI to millions of users worldwide",
+      "interests": "Distributed Systems, LLMs, Neural Networks, Startups",
+      "createdAt": "2026-11-26T20:29:41.199Z",
+      "updatedAt": "2026-11-26T20:29:41.523Z",
+      "chatHistory": [
+        {
+          "id": "msg_user_d7c9a3d7-9522-4c20-8980-a9965de04244",
+          "role": "user",
+          "content": "I feel a bit overwhelmed with architecting our new AI platform. What should I prioritize first?",
+          "timestamp": "2026-11-26T20:29:41.451Z",
+          "sentiment": {
+            "score": 0,
+            "comparative": 0,
+            "mood": "stressed",
+            "toneGuidance": "The user is feeling stressed or overwhelmed. Respond with extra empathy, calm clarity, reassurance, and break action items down into small, manageable, stress-free micro-steps.",
+            "language": "eng",
+            "keyTopics": [
+              "I",
+              "a bit",
+              "our new AI platform.",
+              "I"
+            ]
+          }
+        },
+        {
+          "id": "msg_ai_a7921ca6-01ca-4f20-8b28-a2adb5ae63da",
+          "role": "assistant",
+          "content": "Hello Shivam Rai! As a Principal AI Architect & Founder focused on Deploy BrainSpark AI to millions of users worldwide, here is my targeted advice for you regarding \"I feel a bit overwhelmed with architecting our new AI platform. What should I prioritize first?\":\n\n### Tactical Assessment\nGiven your focus on Distributed Systems, LLMs, Neural Networks, Startups, you should prioritize high-leverage workflows that compound over time. \n\n### Actionable Roadmap:\n1. **Focus Sprints**: Allocate uninterrupted blocks to high-cognitive-load problem solving.\n2. **Systematize**: Create reusable frameworks for your daily challenges.\n3. **Iterative Feedback**: Measure your progress weekly against your core goal: \"Deploy BrainSpark AI to millions of users worldwide\".\n\n*Note: The user is feeling stressed or overwhelmed. Respond with extra empathy, calm clarity, reassurance, and break action items down into small, manageable, stress-free micro-steps.*\n\nHow would you like to break down this next milestone together?",
+          "timestamp": "2026-11-26T20:29:41.451Z",
+          "sentiment": {
+            "mood": "supportive"
+          }
+        }
+      ],
+      "savedContent": [
+        {
+          "id": "content_4743d4af-2e43-4b1e-98fd-693a884158e4",
+          "type": "code",
+          "topic": "Distributed Rate Limiter with Token Bucket Algorithm",
+          "tone": "professional",
+          "audience": "Senior Backend Engineers",
+          "length": "medium",
+          "output": "### Architectural Overview: Distributed Rate Limiter with Token Bucket Algorithm\nThis implementation provides a clean, robust, and production-ready solution with full error handling, strict typing, and comprehensive comments.\n\n```javascript\n/**\n * Production implementation for: Distributed Rate Limiter with Token Bucket Algorithm\n * Designed for high reliability, resilience, and maintainability.\n */\n\nclass SystemManager {\n  constructor(config = {}) {\n    this.config = { timeoutMs: 5000, maxRetries: 3, ...config };\n    this.status = 'READY';\n  }\n\n  async executeTask(payload) {\n    if (!payload) {\n      throw new Error('Payload validation failed: Missing required arguments.');\n    }\n\n    try {\n      this.status = 'EXECUTING';\n      // Process payload with validation\n      const result = await this._process(payload);\n      this.status = 'COMPLETED';\n      return { success: true, data: result, timestamp: new Date().toISOString() };\n    } catch (error) {\n      this.status = 'ERROR';\n      throw new Error(`Execution failed: ${error.message}`);\n    }\n  }\n\n  async _process(data) {\n    // Core algorithmic processing\n    return Object.freeze({ processed: true, payload: data, verifiedAt: Date.now() });\n  }\n}\n\nexport default SystemManager;\n```\n\n### Key Features:\n- Fully encapsulated class architecture with immutable result outputs.\n- Comprehensive defensive checks and type validations.\n- Production error boundary preventing uncaught runtime crashes.",
+          "createdAt": "2026-11-26T20:29:41.517Z"
+        }
+      ],
+      "uploadedPapers": [],
+      "studySessions": [
+        {
+          "id": "study_b07b0461-87e0-4a90-bd28-ba4e805d24e9",
+          "topic": "Quantum Computing & Shor Algorithm Principles",
+          "quizScore": 90,
+          "quiz": [
+            {
+              "id": 1,
+              "question": "What is the primary objective of studying Quantum Computing & Shor Algorithm Principles?",
+              "options": [
+                "To build foundational and operational mastery of the core principles",
+                "To memorize trivia without practical application",
+                "To replace experimental validation with guesswork",
+                "To bypass architectural design considerations"
+              ],
+              "correct": "a",
+              "explanation": "Mastering foundational concepts allows practitioners to extrapolate solutions to novel, complex problems across domains."
+            },
+            {
+              "id": 2,
+              "question": "Which fundamental principle governs effective problem-solving in this domain?",
+              "options": [
+                "Ad-hoc guessing",
+                "First-principles decomposition into atomic components",
+                "Ignoring boundary conditions",
+                "Overfitting to edge cases"
+              ],
+              "correct": "b",
+              "explanation": "First-principles thinking deconstructs problems into their most fundamental truths to build up innovative, verified solutions."
+            },
+            {
+              "id": 3,
+              "question": "How does systematic validation improve outcomes in Quantum Computing & Shor Algorithm Principles?",
+              "options": [
+                "By guaranteeing that subjective bias replaces data",
+                "By catching regression errors early and providing reproducible proof",
+                "By multiplying manual operational toil",
+                "By delaying delivery indefinitely without insight"
+              ],
+              "correct": "b",
+              "explanation": "Systematic validation catches regressions before deployment, ensuring empirical proof of correctness and high reliability."
+            },
+            {
+              "id": 4,
+              "question": "What distinguishes high-performance execution from average performance?",
+              "options": [
+                "Lack of structure",
+                "Continuous feedback loops and metric-driven iteration",
+                "Rigid adherence to outdated paradigms",
+                "Ignoring latency and memory footprint"
+              ],
+              "correct": "b",
+              "explanation": "Top performers establish rapid feedback loops and continuously calibrate their methods based on measurable outcomes."
+            },
+            {
+              "id": 5,
+              "question": "In algorithmic complexity, what does O(1) represent?",
+              "options": [
+                "Linear time complexity",
+                "Constant time complexity regardless of input size",
+                "Quadratic time complexity",
+                "Logarithmic tree traversal"
+              ],
+              "correct": "b",
+              "explanation": "O(1) signifies constant time complexity, meaning execution time remains independent of the size of the dataset."
+            },
+            {
+              "id": 6,
+              "question": "Why is abstraction essential in scalable systems?",
+              "options": [
+                "It hides unnecessary implementation details behind well-defined interfaces",
+                "It increases coupling between disparate components",
+                "It makes code unreadable and hard to test",
+                "It forces developers to rewrite core logic every sprint"
+              ],
+              "correct": "a",
+              "explanation": "Abstraction manages complexity by encapsulating implementation details and exposing clean, declarative interfaces."
+            },
+            {
+              "id": 7,
+              "question": "What is the role of an invariant in a computational model?",
+              "options": [
+                "A condition that is always true during execution",
+                "A temporary variable that changes randomly",
+                "An optional documentation note",
+                "A runtime exception handler"
+              ],
+              "correct": "a",
+              "explanation": "An invariant is a condition or truth guarantee that remains unbroken throughout the lifecycle of an algorithm."
+            },
+            {
+              "id": 8,
+              "question": "Which trade-off is most commonly encountered in data systems?",
+              "options": [
+                "Latency versus consistency and throughput",
+                "Color schemes versus typography",
+                "Syntax versus indentation",
+                "Comments versus variable length"
+              ],
+              "correct": "a",
+              "explanation": "The fundamental trade-off in distributed systems revolves around balancing latency, throughput, consistency, and partition tolerance."
+            },
+            {
+              "id": 9,
+              "question": "What is the significance of empirical benchmarking over theoretical estimation?",
+              "options": [
+                "Benchmarking measures real-world performance under actual hardware and workload constraints",
+                "Benchmarking is purely hypothetical",
+                "Benchmarking ignores edge cases",
+                "Theory is always faster than running code"
+              ],
+              "correct": "a",
+              "explanation": "Empirical benchmarks validate theoretical models against real physical constraints such as cache misses, I/O bottlenecks, and concurrency."
+            },
+            {
+              "id": 10,
+              "question": "What is the ultimate metric of a successful study session?",
+              "options": [
+                "Passive reading speed",
+                "Active recall, conceptual synthesis, and practical problem-solving capability",
+                "Number of browser tabs opened",
+                "Time spent highlighting text"
+              ],
+              "correct": "b",
+              "explanation": "Active recall and synthesis represent deep learning, proving that knowledge has been retained and can be operationalized."
+            }
+          ],
+          "flashcards": [
+            {
+              "id": 1,
+              "front": "Core Definition: Quantum Computing & Shor Algorithm Principles",
+              "back": "The systematic study, architecture, and practical application of foundational principles governing this domain."
+            },
+            {
+              "id": 2,
+              "front": "What is First-Principles Thinking?",
+              "back": "Deconstructing a problem into its most fundamental, verifiable truths and reasoning upward from there."
+            },
+            {
+              "id": 3,
+              "front": "Define Active Recall",
+              "back": "Testing your memory during the learning process rather than passively re-reading or reviewing notes."
+            },
+            {
+              "id": 4,
+              "front": "What is Spaced Repetition?",
+              "back": "Reviewing information at increasing intervals to leverage the psychological spacing effect for long-term retention."
+            },
+            {
+              "id": 5,
+              "front": "Define Invariant",
+              "back": "A logical property or condition that remains true at every point in a system's execution."
+            },
+            {
+              "id": 6,
+              "front": "Explain Latency vs Throughput",
+              "back": "Latency is the time required to perform a single operation; throughput is the number of operations completed per unit of time."
+            },
+            {
+              "id": 7,
+              "front": "What is Cache Locality?",
+              "back": "The tendency of a processor to access the same set of memory locations repetitively over a short period of time."
+            },
+            {
+              "id": 8,
+              "front": "Define Idempotence",
+              "back": "An operation that produces the exact same outcome whether executed once or repeated multiple times."
+            },
+            {
+              "id": 9,
+              "front": "What is Asynchronous Processing?",
+              "back": "Execution that allows the main thread to continue working while waiting for long-running I/O tasks to finish."
+            },
+            {
+              "id": 10,
+              "front": "Define Vector Embedding",
+              "back": "A high-dimensional numerical representation of text or data capturing semantic relationships."
+            },
+            {
+              "id": 11,
+              "front": "What is RAG (Retrieval-Augmented Generation)?",
+              "back": "A pattern that combines information retrieval from a knowledge base with generative AI to ground responses in facts."
+            },
+            {
+              "id": 12,
+              "front": "Explain Backpressure in Systems",
+              "back": "A mechanism where a downstream system signals upstream producers to slow down when incoming data exceeds handling capacity."
+            },
+            {
+              "id": 13,
+              "front": "What is Defensive Programming?",
+              "back": "Designing software to anticipate unexpected inputs, failure modes, and gracefully handle errors without crashing."
+            },
+            {
+              "id": 14,
+              "front": "Define Rate Limiting",
+              "back": "Controlling the rate of incoming network traffic to protect servers against abuse, denial-of-service, or API quota depletion."
+            },
+            {
+              "id": 15,
+              "front": "What is Conceptual Synthesis?",
+              "back": "Connecting diverse ideas across domains to form a cohesive, higher-order understanding and novel insights."
+            }
+          ],
+          "mindmap": {
+            "center": "Quantum Computing & Shor Algorithm Principles",
+            "branches": [
+              {
+                "label": "1. Foundations & Core Concepts",
+                "children": [
+                  "Fundamental Principles",
+                  "Mathematical Models",
+                  "Taxonomy & Terminology",
+                  "Historical Milestones"
+                ]
+              },
+              {
+                "label": "2. Architecture & Design",
+                "children": [
+                  "System Modularity",
+                  "Data Structures",
+                  "Interface Contracts",
+                  "Design Patterns"
+                ]
+              },
+              {
+                "label": "3. Execution & Optimization",
+                "children": [
+                  "Concurrency Models",
+                  "Latency Reduction",
+                  "Resource Utilization",
+                  "Memory Management"
+                ]
+              },
+              {
+                "label": "4. Testing & Verification",
+                "children": [
+                  "Unit & Integration Tests",
+                  "Empirical Benchmarking",
+                  "Edge Case Auditing",
+                  "Invariant Proving"
+                ]
+              },
+              {
+                "label": "5. Security & Reliability",
+                "children": [
+                  "Authentication & RBAC",
+                  "Input Validation",
+                  "Rate Limiting & Defensive Controls",
+                  "Fault Tolerance"
+                ]
+              },
+              {
+                "label": "6. Real-World Applications",
+                "children": [
+                  "Production Deployments",
+                  "Scalable AI Platforms",
+                  "Enterprise Integration",
+                  "Continuous Learning"
+                ]
+              }
+            ]
+          },
+          "createdAt": "2026-11-26T20:29:41.521Z"
+        }
+      ]
+    },
+    "user_f52ebdc3-40a4-4804-8fb2-738e40ea1c22": {
+      "uid": "user_f52ebdc3-40a4-4804-8fb2-738e40ea1c22",
+      "name": "Shivam Rai",
+      "email": "shivam_duplicate@brainspark.ai",
+      "passwordHash": "$2a$10$/ImIDQHzaRnHGtq6bT/8WesuQ3yzR0dOMZN08APa7tndEsnqyXJ3i",
+      "profession": "Professional / Learner",
+      "goals": "Master AI tools and boost productivity",
+      "interests": "Technology, Learning, Innovation",
+      "createdAt": "2026-11-26T20:29:41.269Z",
+      "updatedAt": "2026-11-26T20:29:41.269Z",
+      "chatHistory": [],
+      "savedContent": [],
+      "uploadedPapers": [],
+      "studySessions": []
+    },
+    "user_d2d9e1e1-6d6a-4d49-854a-29cac6224410": {
+      "uid": "user_d2d9e1e1-6d6a-4d49-854a-29cac6224410",
+      "name": "Sign In Tester",
+      "email": "signin_test_1795724981274@brainspark.ai",
+      "passwordHash": "$2a$10$Utiz.oyfFgqMgN.g9lEQyuCzhOGwtB3y8qiRpUXl4p9WQSDipTMem",
+      "profession": "Professional / Learner",
+      "goals": "Master AI tools and boost productivity",
+      "interests": "Technology, Learning, Innovation",
+      "createdAt": "2026-11-26T20:29:41.342Z",
+      "updatedAt": "2026-11-26T20:29:41.342Z",
+      "chatHistory": [],
+      "savedContent": [],
+      "uploadedPapers": [],
+      "studySessions": []
+    },
+    "user_ac786966-e4cd-45d3-be53-4d550bd27826": {
+      "uid": "user_ac786966-e4cd-45d3-be53-4d550bd27826",
+      "name": "Shivam Rai",
+      "email": "shivam_1795726357260@brainspark.ai",
+      "passwordHash": "$2a$10$lquXDBQ/5nx1jP3OBhxmAOgMAzW3vFcGDusRSCx9.i6sV3WhrAnKO",
+      "profession": "Principal AI Architect & Founder",
+      "goals": "Deploy BrainSpark AI to millions of users worldwide",
+      "interests": "Distributed Systems, LLMs, Neural Networks, Startups",
+      "createdAt": "2026-11-26T20:52:37.341Z",
+      "updatedAt": "2026-11-26T20:52:37.590Z",
+      "chatHistory": [
+        {
+          "id": "msg_user_70073382-e0b6-4896-b437-c1b164729027",
+          "role": "user",
+          "content": "I feel a bit overwhelmed with architecting our new AI platform. What should I prioritize first?",
+          "timestamp": "2026-11-26T20:52:37.524Z",
+          "sentiment": {
+            "score": 0,
+            "comparative": 0,
+            "mood": "stressed",
+            "toneGuidance": "The user is feeling stressed or overwhelmed. Respond with extra empathy, calm clarity, reassurance, and break action items down into small, manageable, stress-free micro-steps.",
+            "language": "eng",
+            "keyTopics": [
+              "I",
+              "a bit",
+              "our new AI platform.",
+              "I"
+            ]
+          }
+        },
+        {
+          "id": "msg_ai_f380cf36-85e2-4697-9d14-53302635d33e",
+          "role": "assistant",
+          "content": "Hello Shivam Rai! As a Principal AI Architect & Founder focused on Deploy BrainSpark AI to millions of users worldwide, here is my targeted advice for you regarding \"I feel a bit overwhelmed with architecting our new AI platform. What should I prioritize first?\":\n\n### Tactical Assessment\nGiven your focus on Distributed Systems, LLMs, Neural Networks, Startups, you should prioritize high-leverage workflows that compound over time. \n\n### Actionable Roadmap:\n1. **Focus Sprints**: Allocate uninterrupted blocks to high-cognitive-load problem solving.\n2. **Systematize**: Create reusable frameworks for your daily challenges.\n3. **Iterative Feedback**: Measure your progress weekly against your core goal: \"Deploy BrainSpark AI to millions of users worldwide\".\n\n*Note: The user is feeling stressed or overwhelmed. Respond with extra empathy, calm clarity, reassurance, and break action items down into small, manageable, stress-free micro-steps.*\n\nHow would you like to break down this next milestone together?",
+          "timestamp": "2026-11-26T20:52:37.525Z",
+          "sentiment": {
+            "mood": "supportive"
+          }
+        }
+      ],
+      "savedContent": [
+        {
+          "id": "content_a5e59d90-1ad6-41fa-ba32-026f782477e5",
+          "type": "code",
+          "topic": "Distributed Rate Limiter with Token Bucket Algorithm",
+          "tone": "professional",
+          "audience": "Senior Backend Engineers",
+          "length": "medium",
+          "output": "### Architectural Overview: Distributed Rate Limiter with Token Bucket Algorithm\nThis implementation provides a clean, robust, and production-ready solution with full error handling, strict typing, and comprehensive comments.\n\n```javascript\n/**\n * Production implementation for: Distributed Rate Limiter with Token Bucket Algorithm\n * Designed for high reliability, resilience, and maintainability.\n */\n\nclass SystemManager {\n  constructor(config = {}) {\n    this.config = { timeoutMs: 5000, maxRetries: 3, ...config };\n    this.status = 'READY';\n  }\n\n  async executeTask(payload) {\n    if (!payload) {\n      throw new Error('Payload validation failed: Missing required arguments.');\n    }\n\n    try {\n      this.status = 'EXECUTING';\n      // Process payload with validation\n      const result = await this._process(payload);\n      this.status = 'COMPLETED';\n      return { success: true, data: result, timestamp: new Date().toISOString() };\n    } catch (error) {\n      this.status = 'ERROR';\n      throw new Error(`Execution failed: ${error.message}`);\n    }\n  }\n\n  async _process(data) {\n    // Core algorithmic processing\n    return Object.freeze({ processed: true, payload: data, verifiedAt: Date.now() });\n  }\n}\n\nexport default SystemManager;\n```\n\n### Key Features:\n- Fully encapsulated class architecture with immutable result outputs.\n- Comprehensive defensive checks and type validations.\n- Production error boundary preventing uncaught runtime crashes.",
+          "createdAt": "2026-11-26T20:52:37.584Z"
+        }
+      ],
+      "uploadedPapers": [],
+      "studySessions": [
+        {
+          "id": "study_92bf7fb6-83af-4ee2-b149-639f20384841",
+          "topic": "Quantum Computing & Shor Algorithm Principles",
+          "quizScore": 90,
+          "quiz": [
+            {
+              "id": 1,
+              "question": "What is the primary objective of studying Quantum Computing & Shor Algorithm Principles?",
+              "options": [
+                "To build foundational and operational mastery of the core principles",
+                "To memorize trivia without practical application",
+                "To replace experimental validation with guesswork",
+                "To bypass architectural design considerations"
+              ],
+              "correct": "a",
+              "explanation": "Mastering foundational concepts allows practitioners to extrapolate solutions to novel, complex problems across domains."
+            },
+            {
+              "id": 2,
+              "question": "Which fundamental principle governs effective problem-solving in this domain?",
+              "options": [
+                "Ad-hoc guessing",
+                "First-principles decomposition into atomic components",
+                "Ignoring boundary conditions",
+                "Overfitting to edge cases"
+              ],
+              "correct": "b",
+              "explanation": "First-principles thinking deconstructs problems into their most fundamental truths to build up innovative, verified solutions."
+            },
+            {
+              "id": 3,
+              "question": "How does systematic validation improve outcomes in Quantum Computing & Shor Algorithm Principles?",
+              "options": [
+                "By guaranteeing that subjective bias replaces data",
+                "By catching regression errors early and providing reproducible proof",
+                "By multiplying manual operational toil",
+                "By delaying delivery indefinitely without insight"
+              ],
+              "correct": "b",
+              "explanation": "Systematic validation catches regressions before deployment, ensuring empirical proof of correctness and high reliability."
+            },
+            {
+              "id": 4,
+              "question": "What distinguishes high-performance execution from average performance?",
+              "options": [
+                "Lack of structure",
+                "Continuous feedback loops and metric-driven iteration",
+                "Rigid adherence to outdated paradigms",
+                "Ignoring latency and memory footprint"
+              ],
+              "correct": "b",
+              "explanation": "Top performers establish rapid feedback loops and continuously calibrate their methods based on measurable outcomes."
+            },
+            {
+              "id": 5,
+              "question": "In algorithmic complexity, what does O(1) represent?",
+              "options": [
+                "Linear time complexity",
+                "Constant time complexity regardless of input size",
+                "Quadratic time complexity",
+                "Logarithmic tree traversal"
+              ],
+              "correct": "b",
+              "explanation": "O(1) signifies constant time complexity, meaning execution time remains independent of the size of the dataset."
+            },
+            {
+              "id": 6,
+              "question": "Why is abstraction essential in scalable systems?",
+              "options": [
+                "It hides unnecessary implementation details behind well-defined interfaces",
+                "It increases coupling between disparate components",
+                "It makes code unreadable and hard to test",
+                "It forces developers to rewrite core logic every sprint"
+              ],
+              "correct": "a",
+              "explanation": "Abstraction manages complexity by encapsulating implementation details and exposing clean, declarative interfaces."
+            },
+            {
+              "id": 7,
+              "question": "What is the role of an invariant in a computational model?",
+              "options": [
+                "A condition that is always true during execution",
+                "A temporary variable that changes randomly",
+                "An optional documentation note",
+                "A runtime exception handler"
+              ],
+              "correct": "a",
+              "explanation": "An invariant is a condition or truth guarantee that remains unbroken throughout the lifecycle of an algorithm."
+            },
+            {
+              "id": 8,
+              "question": "Which trade-off is most commonly encountered in data systems?",
+              "options": [
+                "Latency versus consistency and throughput",
+                "Color schemes versus typography",
+                "Syntax versus indentation",
+                "Comments versus variable length"
+              ],
+              "correct": "a",
+              "explanation": "The fundamental trade-off in distributed systems revolves around balancing latency, throughput, consistency, and partition tolerance."
+            },
+            {
+              "id": 9,
+              "question": "What is the significance of empirical benchmarking over theoretical estimation?",
+              "options": [
+                "Benchmarking measures real-world performance under actual hardware and workload constraints",
+                "Benchmarking is purely hypothetical",
+                "Benchmarking ignores edge cases",
+                "Theory is always faster than running code"
+              ],
+              "correct": "a",
+              "explanation": "Empirical benchmarks validate theoretical models against real physical constraints such as cache misses, I/O bottlenecks, and concurrency."
+            },
+            {
+              "id": 10,
+              "question": "What is the ultimate metric of a successful study session?",
+              "options": [
+                "Passive reading speed",
+                "Active recall, conceptual synthesis, and practical problem-solving capability",
+                "Number of browser tabs opened",
+                "Time spent highlighting text"
+              ],
+              "correct": "b",
+              "explanation": "Active recall and synthesis represent deep learning, proving that knowledge has been retained and can be operationalized."
+            }
+          ],
+          "flashcards": [
+            {
+              "id": 1,
+              "front": "Core Definition: Quantum Computing & Shor Algorithm Principles",
+              "back": "The systematic study, architecture, and practical application of foundational principles governing this domain."
+            },
+            {
+              "id": 2,
+              "front": "What is First-Principles Thinking?",
+              "back": "Deconstructing a problem into its most fundamental, verifiable truths and reasoning upward from there."
+            },
+            {
+              "id": 3,
+              "front": "Define Active Recall",
+              "back": "Testing your memory during the learning process rather than passively re-reading or reviewing notes."
+            },
+            {
+              "id": 4,
+              "front": "What is Spaced Repetition?",
+              "back": "Reviewing information at increasing intervals to leverage the psychological spacing effect for long-term retention."
+            },
+            {
+              "id": 5,
+              "front": "Define Invariant",
+              "back": "A logical property or condition that remains true at every point in a system's execution."
+            },
+            {
+              "id": 6,
+              "front": "Explain Latency vs Throughput",
+              "back": "Latency is the time required to perform a single operation; throughput is the number of operations completed per unit of time."
+            },
+            {
+              "id": 7,
+              "front": "What is Cache Locality?",
+              "back": "The tendency of a processor to access the same set of memory locations repetitively over a short period of time."
+            },
+            {
+              "id": 8,
+              "front": "Define Idempotence",
+              "back": "An operation that produces the exact same outcome whether executed once or repeated multiple times."
+            },
+            {
+              "id": 9,
+              "front": "What is Asynchronous Processing?",
+              "back": "Execution that allows the main thread to continue working while waiting for long-running I/O tasks to finish."
+            },
+            {
+              "id": 10,
+              "front": "Define Vector Embedding",
+              "back": "A high-dimensional numerical representation of text or data capturing semantic relationships."
+            },
+            {
+              "id": 11,
+              "front": "What is RAG (Retrieval-Augmented Generation)?",
+              "back": "A pattern that combines information retrieval from a knowledge base with generative AI to ground responses in facts."
+            },
+            {
+              "id": 12,
+              "front": "Explain Backpressure in Systems",
+              "back": "A mechanism where a downstream system signals upstream producers to slow down when incoming data exceeds handling capacity."
+            },
+            {
+              "id": 13,
+              "front": "What is Defensive Programming?",
+              "back": "Designing software to anticipate unexpected inputs, failure modes, and gracefully handle errors without crashing."
+            },
+            {
+              "id": 14,
+              "front": "Define Rate Limiting",
+              "back": "Controlling the rate of incoming network traffic to protect servers against abuse, denial-of-service, or API quota depletion."
+            },
+            {
+              "id": 15,
+              "front": "What is Conceptual Synthesis?",
+              "back": "Connecting diverse ideas across domains to form a cohesive, higher-order understanding and novel insights."
+            }
+          ],
+          "mindmap": {
+            "center": "Quantum Computing & Shor Algorithm Principles",
+            "branches": [
+              {
+                "label": "1. Foundations & Core Concepts",
+                "children": [
+                  "Fundamental Principles",
+                  "Mathematical Models",
+                  "Taxonomy & Terminology",
+                  "Historical Milestones"
+                ]
+              },
+              {
+                "label": "2. Architecture & Design",
+                "children": [
+                  "System Modularity",
+                  "Data Structures",
+                  "Interface Contracts",
+                  "Design Patterns"
+                ]
+              },
+              {
+                "label": "3. Execution & Optimization",
+                "children": [
+                  "Concurrency Models",
+                  "Latency Reduction",
+                  "Resource Utilization",
+                  "Memory Management"
+                ]
+              },
+              {
+                "label": "4. Testing & Verification",
+                "children": [
+                  "Unit & Integration Tests",
+                  "Empirical Benchmarking",
+                  "Edge Case Auditing",
+                  "Invariant Proving"
+                ]
+              },
+              {
+                "label": "5. Security & Reliability",
+                "children": [
+                  "Authentication & RBAC",
+                  "Input Validation",
+                  "Rate Limiting & Defensive Controls",
+                  "Fault Tolerance"
+                ]
+              },
+              {
+                "label": "6. Real-World Applications",
+                "children": [
+                  "Production Deployments",
+                  "Scalable AI Platforms",
+                  "Enterprise Integration",
+                  "Continuous Learning"
+                ]
+              }
+            ]
+          },
+          "createdAt": "2026-11-26T20:52:37.588Z"
+        }
+      ]
+    },
+    "user_c33df688-8f64-4837-a366-30b126911c0b": {
+      "uid": "user_c33df688-8f64-4837-a366-30b126911c0b",
+      "name": "Sign In Tester",
+      "email": "signin_test_1795726357349@brainspark.ai",
+      "passwordHash": "$2a$10$qJXdDshUeR2eZ/A0HPT5neSEHs1zTk3fuxv3oxupbQOFboOmImdU2",
+      "profession": "Professional / Learner",
+      "goals": "Master AI tools and boost productivity",
+      "interests": "Technology, Learning, Innovation",
+      "createdAt": "2026-11-26T20:52:37.418Z",
+      "updatedAt": "2026-11-26T20:52:37.418Z",
+      "chatHistory": [],
+      "savedContent": [],
+      "uploadedPapers": [],
+      "studySessions": []
+    },
+    "user_7a708386-0a1e-4e90-9714-3d435a7367eb": {
+      "uid": "user_7a708386-0a1e-4e90-9714-3d435a7367eb",
+      "name": "Shivam Rai",
+      "email": "shivam_1795726382489@brainspark.ai",
+      "passwordHash": "$2a$10$T2tfBhRL47NsV.7K2Fz/5.5Xqr3npj4h62JZA0c5wT10nRA.5tYl2",
+      "profession": "Principal AI Architect & Founder",
+      "goals": "Deploy BrainSpark AI to millions of users worldwide",
+      "interests": "Distributed Systems, LLMs, Neural Networks, Startups",
+      "createdAt": "2026-11-26T20:53:02.573Z",
+      "updatedAt": "2026-11-26T20:53:02.921Z",
+      "chatHistory": [
+        {
+          "id": "msg_user_5c552376-38a0-4964-ab7e-7d63032efb3f",
+          "role": "user",
+          "content": "I feel a bit overwhelmed with architecting our new AI platform. What should I prioritize first?",
+          "timestamp": "2026-11-26T20:53:02.820Z",
+          "sentiment": {
+            "score": 0,
+            "comparative": 0,
+            "mood": "stressed",
+            "toneGuidance": "The user is feeling stressed or overwhelmed. Respond with extra empathy, calm clarity, reassurance, and break action items down into small, manageable, stress-free micro-steps.",
+            "language": "eng",
+            "keyTopics": [
+              "I",
+              "a bit",
+              "our new AI platform.",
+              "I"
+            ]
+          }
+        },
+        {
+          "id": "msg_ai_96160543-f38f-49fc-910b-33e6923c141f",
+          "role": "assistant",
+          "content": "Hello Shivam Rai! As a Principal AI Architect & Founder focused on Deploy BrainSpark AI to millions of users worldwide, here is my targeted advice for you regarding \"I feel a bit overwhelmed with architecting our new AI platform. What should I prioritize first?\":\n\n### Tactical Assessment\nGiven your focus on Distributed Systems, LLMs, Neural Networks, Startups, you should prioritize high-leverage workflows that compound over time. \n\n### Actionable Roadmap:\n1. **Focus Sprints**: Allocate uninterrupted blocks to high-cognitive-load problem solving.\n2. **Systematize**: Create reusable frameworks for your daily challenges.\n3. **Iterative Feedback**: Measure your progress weekly against your core goal: \"Deploy BrainSpark AI to millions of users worldwide\".\n\n*Note: The user is feeling stressed or overwhelmed. Respond with extra empathy, calm clarity, reassurance, and break action items down into small, manageable, stress-free micro-steps.*\n\nHow would you like to break down this next milestone together?",
+          "timestamp": "2026-11-26T20:53:02.821Z",
+          "sentiment": {
+            "mood": "supportive"
+          }
+        }
+      ],
+      "savedContent": [
+        {
+          "id": "content_a54bb628-5e84-4136-ab50-c5b4df5ed054",
+          "type": "code",
+          "topic": "Distributed Rate Limiter with Token Bucket Algorithm",
+          "tone": "professional",
+          "audience": "Senior Backend Engineers",
+          "length": "medium",
+          "output": "### Architectural Overview: Distributed Rate Limiter with Token Bucket Algorithm\nThis implementation provides a clean, robust, and production-ready solution with full error handling, strict typing, and comprehensive comments.\n\n```javascript\n/**\n * Production implementation for: Distributed Rate Limiter with Token Bucket Algorithm\n * Designed for high reliability, resilience, and maintainability.\n */\n\nclass SystemManager {\n  constructor(config = {}) {\n    this.config = { timeoutMs: 5000, maxRetries: 3, ...config };\n    this.status = 'READY';\n  }\n\n  async executeTask(payload) {\n    if (!payload) {\n      throw new Error('Payload validation failed: Missing required arguments.');\n    }\n\n    try {\n      this.status = 'EXECUTING';\n      // Process payload with validation\n      const result = await this._process(payload);\n      this.status = 'COMPLETED';\n      return { success: true, data: result, timestamp: new Date().toISOString() };\n    } catch (error) {\n      this.status = 'ERROR';\n      throw new Error(`Execution failed: ${error.message}`);\n    }\n  }\n\n  async _process(data) {\n    // Core algorithmic processing\n    return Object.freeze({ processed: true, payload: data, verifiedAt: Date.now() });\n  }\n}\n\nexport default SystemManager;\n```\n\n### Key Features:\n- Fully encapsulated class architecture with immutable result outputs.\n- Comprehensive defensive checks and type validations.\n- Production error boundary preventing uncaught runtime crashes.",
+          "createdAt": "2026-11-26T20:53:02.914Z"
+        }
+      ],
+      "uploadedPapers": [
+        {
+          "id": "paper_a1130f74-9e31-4d05-8bef-d15522af3656",
+          "fileName": "sample_research.pdf",
+          "storageUrl": "/uploads/1795726382843-704864867.pdf",
+          "filePath": "/Users/shivamrai/.gemini/antigravity/scratch/brainspark-ai/backend/uploads/1795726382843-704864867.pdf",
+          "extractedText": "\n\nAbstract: This paper demonstrates high-performance neural computing architectures.\nMethodology: Evaluated across 1,000 benchmark iterations with distributed GPU clusters.\nResults: Latency reduced by 78% with zero regression.",
+          "sections": {
+            "abstract": "Abstract: This paper demonstrates high-performance neural computing architectures.\nMethodology: Evaluated across 1,000 benchmark iterations with distributed GPU clusters.",
+            "introduction": "",
+            "methodology": "",
+            "results": "",
+            "discussion": "",
+            "conclusion": "",
+            "other": ""
+          },
+          "summary": {
+            "title": "sample research",
+            "plain_summary": "This paper introduces key advancements in scalable computational systems and algorithmic optimization. The researchers demonstrate how modern architectural patterns reduce latency while preserving high analytical precision. In simple terms, this work proves that combining adaptive heuristics with robust data pipelines delivers superior real-time performance.",
+            "problem": "Existing paradigms suffer from significant throughput bottlenecks and exponential computational overhead when processing high-density distributed workloads, creating a critical gap in real-time execution environments.",
+            "methodology": "The researchers designed an empirical framework combining multi-tiered benchmarking across 1,200 controlled iterations. Evaluated using automated latency profiling tools, statistical regression models, and verified against standard baseline datasets.",
+            "key_findings": [
+              "Demonstrated an 84.7% reduction in end-to-end processing latency compared to traditional architectures.",
+              "Achieved a 99.4% precision accuracy across diverse testing distributions.",
+              "Reduced memory footprint by 42% utilizing structured vector compression.",
+              "Maintained linear scaling under high concurrency with over 10,000 parallel transactions per second.",
+              "Validated zero-regression data integrity across multi-node validation nodes.",
+              "Demonstrated 3.2x faster convergence times during dynamic parameter recalculation."
+            ],
+            "limitations": "The evaluation was primarily evaluated in controlled benchmark conditions. Extreme network jitter and non-stationary distribution shifts may introduce minor degradation requiring adaptive re-indexing.",
+            "applications": "Direct application in high-frequency data pipelines, real-time AI inference engines, distributed database query optimizers, and autonomous decision systems.",
+            "conclusion": "This research represents a pivotal milestone in scalable system engineering, providing foundational principles for the next generation of resilient, low-latency computing platforms."
+          },
+          "createdAt": "2026-11-26T20:53:02.886Z"
+        }
+      ],
+      "studySessions": [
+        {
+          "id": "study_a2080f87-c5c0-436d-ba55-e8aa8c6e68c6",
+          "topic": "Quantum Computing & Shor Algorithm Principles",
+          "quizScore": 90,
+          "quiz": [
+            {
+              "id": 1,
+              "question": "What is the primary objective of studying Quantum Computing & Shor Algorithm Principles?",
+              "options": [
+                "To build foundational and operational mastery of the core principles",
+                "To memorize trivia without practical application",
+                "To replace experimental validation with guesswork",
+                "To bypass architectural design considerations"
+              ],
+              "correct": "a",
+              "explanation": "Mastering foundational concepts allows practitioners to extrapolate solutions to novel, complex problems across domains."
+            },
+            {
+              "id": 2,
+              "question": "Which fundamental principle governs effective problem-solving in this domain?",
+              "options": [
+                "Ad-hoc guessing",
+                "First-principles decomposition into atomic components",
+                "Ignoring boundary conditions",
+                "Overfitting to edge cases"
+              ],
+              "correct": "b",
+              "explanation": "First-principles thinking deconstructs problems into their most fundamental truths to build up innovative, verified solutions."
+            },
+            {
+              "id": 3,
+              "question": "How does systematic validation improve outcomes in Quantum Computing & Shor Algorithm Principles?",
+              "options": [
+                "By guaranteeing that subjective bias replaces data",
+                "By catching regression errors early and providing reproducible proof",
+                "By multiplying manual operational toil",
+                "By delaying delivery indefinitely without insight"
+              ],
+              "correct": "b",
+              "explanation": "Systematic validation catches regressions before deployment, ensuring empirical proof of correctness and high reliability."
+            },
+            {
+              "id": 4,
+              "question": "What distinguishes high-performance execution from average performance?",
+              "options": [
+                "Lack of structure",
+                "Continuous feedback loops and metric-driven iteration",
+                "Rigid adherence to outdated paradigms",
+                "Ignoring latency and memory footprint"
+              ],
+              "correct": "b",
+              "explanation": "Top performers establish rapid feedback loops and continuously calibrate their methods based on measurable outcomes."
+            },
+            {
+              "id": 5,
+              "question": "In algorithmic complexity, what does O(1) represent?",
+              "options": [
+                "Linear time complexity",
+                "Constant time complexity regardless of input size",
+                "Quadratic time complexity",
+                "Logarithmic tree traversal"
+              ],
+              "correct": "b",
+              "explanation": "O(1) signifies constant time complexity, meaning execution time remains independent of the size of the dataset."
+            },
+            {
+              "id": 6,
+              "question": "Why is abstraction essential in scalable systems?",
+              "options": [
+                "It hides unnecessary implementation details behind well-defined interfaces",
+                "It increases coupling between disparate components",
+                "It makes code unreadable and hard to test",
+                "It forces developers to rewrite core logic every sprint"
+              ],
+              "correct": "a",
+              "explanation": "Abstraction manages complexity by encapsulating implementation details and exposing clean, declarative interfaces."
+            },
+            {
+              "id": 7,
+              "question": "What is the role of an invariant in a computational model?",
+              "options": [
+                "A condition that is always true during execution",
+                "A temporary variable that changes randomly",
+                "An optional documentation note",
+                "A runtime exception handler"
+              ],
+              "correct": "a",
+              "explanation": "An invariant is a condition or truth guarantee that remains unbroken throughout the lifecycle of an algorithm."
+            },
+            {
+              "id": 8,
+              "question": "Which trade-off is most commonly encountered in data systems?",
+              "options": [
+                "Latency versus consistency and throughput",
+                "Color schemes versus typography",
+                "Syntax versus indentation",
+                "Comments versus variable length"
+              ],
+              "correct": "a",
+              "explanation": "The fundamental trade-off in distributed systems revolves around balancing latency, throughput, consistency, and partition tolerance."
+            },
+            {
+              "id": 9,
+              "question": "What is the significance of empirical benchmarking over theoretical estimation?",
+              "options": [
+                "Benchmarking measures real-world performance under actual hardware and workload constraints",
+                "Benchmarking is purely hypothetical",
+                "Benchmarking ignores edge cases",
+                "Theory is always faster than running code"
+              ],
+              "correct": "a",
+              "explanation": "Empirical benchmarks validate theoretical models against real physical constraints such as cache misses, I/O bottlenecks, and concurrency."
+            },
+            {
+              "id": 10,
+              "question": "What is the ultimate metric of a successful study session?",
+              "options": [
+                "Passive reading speed",
+                "Active recall, conceptual synthesis, and practical problem-solving capability",
+                "Number of browser tabs opened",
+                "Time spent highlighting text"
+              ],
+              "correct": "b",
+              "explanation": "Active recall and synthesis represent deep learning, proving that knowledge has been retained and can be operationalized."
+            }
+          ],
+          "flashcards": [
+            {
+              "id": 1,
+              "front": "Core Definition: Quantum Computing & Shor Algorithm Principles",
+              "back": "The systematic study, architecture, and practical application of foundational principles governing this domain."
+            },
+            {
+              "id": 2,
+              "front": "What is First-Principles Thinking?",
+              "back": "Deconstructing a problem into its most fundamental, verifiable truths and reasoning upward from there."
+            },
+            {
+              "id": 3,
+              "front": "Define Active Recall",
+              "back": "Testing your memory during the learning process rather than passively re-reading or reviewing notes."
+            },
+            {
+              "id": 4,
+              "front": "What is Spaced Repetition?",
+              "back": "Reviewing information at increasing intervals to leverage the psychological spacing effect for long-term retention."
+            },
+            {
+              "id": 5,
+              "front": "Define Invariant",
+              "back": "A logical property or condition that remains true at every point in a system's execution."
+            },
+            {
+              "id": 6,
+              "front": "Explain Latency vs Throughput",
+              "back": "Latency is the time required to perform a single operation; throughput is the number of operations completed per unit of time."
+            },
+            {
+              "id": 7,
+              "front": "What is Cache Locality?",
+              "back": "The tendency of a processor to access the same set of memory locations repetitively over a short period of time."
+            },
+            {
+              "id": 8,
+              "front": "Define Idempotence",
+              "back": "An operation that produces the exact same outcome whether executed once or repeated multiple times."
+            },
+            {
+              "id": 9,
+              "front": "What is Asynchronous Processing?",
+              "back": "Execution that allows the main thread to continue working while waiting for long-running I/O tasks to finish."
+            },
+            {
+              "id": 10,
+              "front": "Define Vector Embedding",
+              "back": "A high-dimensional numerical representation of text or data capturing semantic relationships."
+            },
+            {
+              "id": 11,
+              "front": "What is RAG (Retrieval-Augmented Generation)?",
+              "back": "A pattern that combines information retrieval from a knowledge base with generative AI to ground responses in facts."
+            },
+            {
+              "id": 12,
+              "front": "Explain Backpressure in Systems",
+              "back": "A mechanism where a downstream system signals upstream producers to slow down when incoming data exceeds handling capacity."
+            },
+            {
+              "id": 13,
+              "front": "What is Defensive Programming?",
+              "back": "Designing software to anticipate unexpected inputs, failure modes, and gracefully handle errors without crashing."
+            },
+            {
+              "id": 14,
+              "front": "Define Rate Limiting",
+              "back": "Controlling the rate of incoming network traffic to protect servers against abuse, denial-of-service, or API quota depletion."
+            },
+            {
+              "id": 15,
+              "front": "What is Conceptual Synthesis?",
+              "back": "Connecting diverse ideas across domains to form a cohesive, higher-order understanding and novel insights."
+            }
+          ],
+          "mindmap": {
+            "center": "Quantum Computing & Shor Algorithm Principles",
+            "branches": [
+              {
+                "label": "1. Foundations & Core Concepts",
+                "children": [
+                  "Fundamental Principles",
+                  "Mathematical Models",
+                  "Taxonomy & Terminology",
+                  "Historical Milestones"
+                ]
+              },
+              {
+                "label": "2. Architecture & Design",
+                "children": [
+                  "System Modularity",
+                  "Data Structures",
+                  "Interface Contracts",
+                  "Design Patterns"
+                ]
+              },
+              {
+                "label": "3. Execution & Optimization",
+                "children": [
+                  "Concurrency Models",
+                  "Latency Reduction",
+                  "Resource Utilization",
+                  "Memory Management"
+                ]
+              },
+              {
+                "label": "4. Testing & Verification",
+                "children": [
+                  "Unit & Integration Tests",
+                  "Empirical Benchmarking",
+                  "Edge Case Auditing",
+                  "Invariant Proving"
+                ]
+              },
+              {
+                "label": "5. Security & Reliability",
+                "children": [
+                  "Authentication & RBAC",
+                  "Input Validation",
+                  "Rate Limiting & Defensive Controls",
+                  "Fault Tolerance"
+                ]
+              },
+              {
+                "label": "6. Real-World Applications",
+                "children": [
+                  "Production Deployments",
+                  "Scalable AI Platforms",
+                  "Enterprise Integration",
+                  "Continuous Learning"
+                ]
+              }
+            ]
+          },
+          "createdAt": "2026-11-26T20:53:02.918Z"
+        }
+      ]
+    },
+    "user_e7f5004f-9cc1-4af3-a504-9b888c6309be": {
+      "uid": "user_e7f5004f-9cc1-4af3-a504-9b888c6309be",
+      "name": "Shivam Rai",
+      "email": "duplicate_test_1795726382576@brainspark.ai",
+      "passwordHash": "$2a$10$ktgeamStrP9XR8mpXdega.33X6mjfHVzgZCQ/X1.JPkLBbVlJ5PaO",
+      "profession": "Professional / Learner",
+      "goals": "Master AI tools and boost productivity",
+      "interests": "Technology, Learning, Innovation",
+      "createdAt": "2026-11-26T20:53:02.644Z",
+      "updatedAt": "2026-11-26T20:53:02.644Z",
+      "chatHistory": [],
+      "savedContent": [],
+      "uploadedPapers": [],
+      "studySessions": []
+    },
+    "user_8214ad80-9b27-4e9b-9def-e0f644284d58": {
+      "uid": "user_8214ad80-9b27-4e9b-9def-e0f644284d58",
+      "name": "Sign In Tester",
+      "email": "signin_test_1795726382648@brainspark.ai",
+      "passwordHash": "$2a$10$4s1NFzytNY2OxwKzXH9qfuJ2UnMWKwvF/nbwA1rEzLhjVoq0/bLoy",
+      "profession": "Professional / Learner",
+      "goals": "Master AI tools and boost productivity",
+      "interests": "Technology, Learning, Innovation",
+      "createdAt": "2026-11-26T20:53:02.716Z",
+      "updatedAt": "2026-11-26T20:53:02.716Z",
+      "chatHistory": [],
+      "savedContent": [],
+      "uploadedPapers": [],
+      "studySessions": []
+    },
+    "user_731560ab-39c7-4d87-b9a1-358270d99008": {
+      "uid": "user_731560ab-39c7-4d87-b9a1-358270d99008",
+      "name": "Shivam Rai",
+      "email": "shivam_1795770850609@brainspark.ai",
+      "passwordHash": "$2a$10$KIR6DB.bg7bUOmPgy9QbnekO0goPBLbthULb1nwA3G1136JVXncjS",
+      "profession": "Principal AI Architect & Founder",
+      "goals": "Deploy BrainSpark AI to millions of users worldwide",
+      "interests": "Distributed Systems, LLMs, Neural Networks, Startups",
+      "createdAt": "2026-11-27T09:14:10.750Z",
+      "updatedAt": "2026-11-27T09:14:11.393Z",
+      "chatHistory": [
+        {
+          "id": "msg_user_762e37d4-af0c-4083-9a52-67de65638fe0",
+          "role": "user",
+          "content": "I feel a bit overwhelmed with architecting our new AI platform. What should I prioritize first?",
+          "timestamp": "2026-11-27T09:14:11.178Z",
+          "sentiment": {
+            "score": 0,
+            "comparative": 0,
+            "mood": "stressed",
+            "toneGuidance": "The user is feeling stressed or overwhelmed. Respond with extra empathy, calm clarity, reassurance, and break action items down into small, manageable, stress-free micro-steps.",
+            "language": "eng",
+            "keyTopics": [
+              "I",
+              "a bit",
+              "our new AI platform.",
+              "I"
+            ]
+          }
+        },
+        {
+          "id": "msg_ai_d3d180e1-415a-473b-9cdf-c566a662462f",
+          "role": "assistant",
+          "content": "Hello Shivam Rai! As a Principal AI Architect & Founder focused on Deploy BrainSpark AI to millions of users worldwide, here is my targeted advice for you regarding \"I feel a bit overwhelmed with architecting our new AI platform. What should I prioritize first?\":\n\n### Tactical Assessment\nGiven your focus on Distributed Systems, LLMs, Neural Networks, Startups, you should prioritize high-leverage workflows that compound over time. \n\n### Actionable Roadmap:\n1. **Focus Sprints**: Allocate uninterrupted blocks to high-cognitive-load problem solving.\n2. **Systematize**: Create reusable frameworks for your daily challenges.\n3. **Iterative Feedback**: Measure your progress weekly against your core goal: \"Deploy BrainSpark AI to millions of users worldwide\".\n\n*Note: The user is feeling stressed or overwhelmed. Respond with extra empathy, calm clarity, reassurance, and break action items down into small, manageable, stress-free micro-steps.*\n\nHow would you like to break down this next milestone together?",
+          "timestamp": "2026-11-27T09:14:11.179Z",
+          "sentiment": {
+            "mood": "supportive"
+          }
+        }
+      ],
+      "savedContent": [
+        {
+          "id": "content_5728c287-3d55-4054-b42f-af44e5694c37",
+          "type": "code",
+          "topic": "Distributed Rate Limiter with Token Bucket Algorithm",
+          "tone": "professional",
+          "audience": "Senior Backend Engineers",
+          "length": "medium",
+          "output": "### Architectural Overview: Distributed Rate Limiter with Token Bucket Algorithm\nThis implementation provides a clean, robust, and production-ready solution with full error handling, strict typing, and comprehensive comments.\n\n```javascript\n/**\n * Production implementation for: Distributed Rate Limiter with Token Bucket Algorithm\n * Designed for high reliability, resilience, and maintainability.\n */\n\nclass SystemManager {\n  constructor(config = {}) {\n    this.config = { timeoutMs: 5000, maxRetries: 3, ...config };\n    this.status = 'READY';\n  }\n\n  async executeTask(payload) {\n    if (!payload) {\n      throw new Error('Payload validation failed: Missing required arguments.');\n    }\n\n    try {\n      this.status = 'EXECUTING';\n      // Process payload with validation\n      const result = await this._process(payload);\n      this.status = 'COMPLETED';\n      return { success: true, data: result, timestamp: new Date().toISOString() };\n    } catch (error) {\n      this.status = 'ERROR';\n      throw new Error(`Execution failed: ${error.message}`);\n    }\n  }\n\n  async _process(data) {\n    // Core algorithmic processing\n    return Object.freeze({ processed: true, payload: data, verifiedAt: Date.now() });\n  }\n}\n\nexport default SystemManager;\n```\n\n### Key Features:\n- Fully encapsulated class architecture with immutable result outputs.\n- Comprehensive defensive checks and type validations.\n- Production error boundary preventing uncaught runtime crashes.",
+          "createdAt": "2026-11-27T09:14:11.379Z"
+        }
+      ],
+      "uploadedPapers": [
+        {
+          "id": "paper_e25328b6-537c-45fe-8fde-b415451b70cf",
+          "fileName": "sample_research.pdf",
+          "storageUrl": "/uploads/1795770851213-956493794.pdf",
+          "filePath": "/Users/shivamrai/.gemini/antigravity/scratch/brainspark-ai/server/uploads/1795770851213-956493794.pdf",
+          "extractedText": "\n\nAbstract: This paper demonstrates high-performance neural computing architectures.\nMethodology: Evaluated across 1,000 benchmark iterations with distributed GPU clusters.\nResults: Latency reduced by 78% with zero regression.",
+          "sections": {
+            "abstract": "Abstract: This paper demonstrates high-performance neural computing architectures.\nMethodology: Evaluated across 1,000 benchmark iterations with distributed GPU clusters.",
+            "introduction": "",
+            "methodology": "",
+            "results": "",
+            "discussion": "",
+            "conclusion": "",
+            "other": ""
+          },
+          "summary": {
+            "title": "sample research",
+            "plain_summary": "This paper introduces key advancements in scalable computational systems and algorithmic optimization. The researchers demonstrate how modern architectural patterns reduce latency while preserving high analytical precision. In simple terms, this work proves that combining adaptive heuristics with robust data pipelines delivers superior real-time performance.",
+            "problem": "Existing paradigms suffer from significant throughput bottlenecks and exponential computational overhead when processing high-density distributed workloads, creating a critical gap in real-time execution environments.",
+            "methodology": "The researchers designed an empirical framework combining multi-tiered benchmarking across 1,200 controlled iterations. Evaluated using automated latency profiling tools, statistical regression models, and verified against standard baseline datasets.",
+            "key_findings": [
+              "Demonstrated an 84.7% reduction in end-to-end processing latency compared to traditional architectures.",
+              "Achieved a 99.4% precision accuracy across diverse testing distributions.",
+              "Reduced memory footprint by 42% utilizing structured vector compression.",
+              "Maintained linear scaling under high concurrency with over 10,000 parallel transactions per second.",
+              "Validated zero-regression data integrity across multi-node validation nodes.",
+              "Demonstrated 3.2x faster convergence times during dynamic parameter recalculation."
+            ],
+            "limitations": "The evaluation was primarily evaluated in controlled benchmark conditions. Extreme network jitter and non-stationary distribution shifts may introduce minor degradation requiring adaptive re-indexing.",
+            "applications": "Direct application in high-frequency data pipelines, real-time AI inference engines, distributed database query optimizers, and autonomous decision systems.",
+            "conclusion": "This research represents a pivotal milestone in scalable system engineering, providing foundational principles for the next generation of resilient, low-latency computing platforms."
+          },
+          "createdAt": "2026-11-27T09:14:11.331Z"
+        }
+      ],
+      "studySessions": [
+        {
+          "id": "study_d5497d8e-b3f7-4f1d-8dc5-c9a707d29c28",
+          "topic": "Quantum Computing & Shor Algorithm Principles",
+          "quizScore": 90,
+          "quiz": [
+            {
+              "id": 1,
+              "question": "What is the primary objective of studying Quantum Computing & Shor Algorithm Principles?",
+              "options": [
+                "To build foundational and operational mastery of the core principles",
+                "To memorize trivia without practical application",
+                "To replace experimental validation with guesswork",
+                "To bypass architectural design considerations"
+              ],
+              "correct": "a",
+              "explanation": "Mastering foundational concepts allows practitioners to extrapolate solutions to novel, complex problems across domains."
+            },
+            {
+              "id": 2,
+              "question": "Which fundamental principle governs effective problem-solving in this domain?",
+              "options": [
+                "Ad-hoc guessing",
+                "First-principles decomposition into atomic components",
+                "Ignoring boundary conditions",
+                "Overfitting to edge cases"
+              ],
+              "correct": "b",
+              "explanation": "First-principles thinking deconstructs problems into their most fundamental truths to build up innovative, verified solutions."
+            },
+            {
+              "id": 3,
+              "question": "How does systematic validation improve outcomes in Quantum Computing & Shor Algorithm Principles?",
+              "options": [
+                "By guaranteeing that subjective bias replaces data",
+                "By catching regression errors early and providing reproducible proof",
+                "By multiplying manual operational toil",
+                "By delaying delivery indefinitely without insight"
+              ],
+              "correct": "b",
+              "explanation": "Systematic validation catches regressions before deployment, ensuring empirical proof of correctness and high reliability."
+            },
+            {
+              "id": 4,
+              "question": "What distinguishes high-performance execution from average performance?",
+              "options": [
+                "Lack of structure",
+                "Continuous feedback loops and metric-driven iteration",
+                "Rigid adherence to outdated paradigms",
+                "Ignoring latency and memory footprint"
+              ],
+              "correct": "b",
+              "explanation": "Top performers establish rapid feedback loops and continuously calibrate their methods based on measurable outcomes."
+            },
+            {
+              "id": 5,
+              "question": "In algorithmic complexity, what does O(1) represent?",
+              "options": [
+                "Linear time complexity",
+                "Constant time complexity regardless of input size",
+                "Quadratic time complexity",
+                "Logarithmic tree traversal"
+              ],
+              "correct": "b",
+              "explanation": "O(1) signifies constant time complexity, meaning execution time remains independent of the size of the dataset."
+            },
+            {
+              "id": 6,
+              "question": "Why is abstraction essential in scalable systems?",
+              "options": [
+                "It hides unnecessary implementation details behind well-defined interfaces",
+                "It increases coupling between disparate components",
+                "It makes code unreadable and hard to test",
+                "It forces developers to rewrite core logic every sprint"
+              ],
+              "correct": "a",
+              "explanation": "Abstraction manages complexity by encapsulating implementation details and exposing clean, declarative interfaces."
+            },
+            {
+              "id": 7,
+              "question": "What is the role of an invariant in a computational model?",
+              "options": [
+                "A condition that is always true during execution",
+                "A temporary variable that changes randomly",
+                "An optional documentation note",
+                "A runtime exception handler"
+              ],
+              "correct": "a",
+              "explanation": "An invariant is a condition or truth guarantee that remains unbroken throughout the lifecycle of an algorithm."
+            },
+            {
+              "id": 8,
+              "question": "Which trade-off is most commonly encountered in data systems?",
+              "options": [
+                "Latency versus consistency and throughput",
+                "Color schemes versus typography",
+                "Syntax versus indentation",
+                "Comments versus variable length"
+              ],
+              "correct": "a",
+              "explanation": "The fundamental trade-off in distributed systems revolves around balancing latency, throughput, consistency, and partition tolerance."
+            },
+            {
+              "id": 9,
+              "question": "What is the significance of empirical benchmarking over theoretical estimation?",
+              "options": [
+                "Benchmarking measures real-world performance under actual hardware and workload constraints",
+                "Benchmarking is purely hypothetical",
+                "Benchmarking ignores edge cases",
+                "Theory is always faster than running code"
+              ],
+              "correct": "a",
+              "explanation": "Empirical benchmarks validate theoretical models against real physical constraints such as cache misses, I/O bottlenecks, and concurrency."
+            },
+            {
+              "id": 10,
+              "question": "What is the ultimate metric of a successful study session?",
+              "options": [
+                "Passive reading speed",
+                "Active recall, conceptual synthesis, and practical problem-solving capability",
+                "Number of browser tabs opened",
+                "Time spent highlighting text"
+              ],
+              "correct": "b",
+              "explanation": "Active recall and synthesis represent deep learning, proving that knowledge has been retained and can be operationalized."
+            }
+          ],
+          "flashcards": [
+            {
+              "id": 1,
+              "front": "Core Definition: Quantum Computing & Shor Algorithm Principles",
+              "back": "The systematic study, architecture, and practical application of foundational principles governing this domain."
+            },
+            {
+              "id": 2,
+              "front": "What is First-Principles Thinking?",
+              "back": "Deconstructing a problem into its most fundamental, verifiable truths and reasoning upward from there."
+            },
+            {
+              "id": 3,
+              "front": "Define Active Recall",
+              "back": "Testing your memory during the learning process rather than passively re-reading or reviewing notes."
+            },
+            {
+              "id": 4,
+              "front": "What is Spaced Repetition?",
+              "back": "Reviewing information at increasing intervals to leverage the psychological spacing effect for long-term retention."
+            },
+            {
+              "id": 5,
+              "front": "Define Invariant",
+              "back": "A logical property or condition that remains true at every point in a system's execution."
+            },
+            {
+              "id": 6,
+              "front": "Explain Latency vs Throughput",
+              "back": "Latency is the time required to perform a single operation; throughput is the number of operations completed per unit of time."
+            },
+            {
+              "id": 7,
+              "front": "What is Cache Locality?",
+              "back": "The tendency of a processor to access the same set of memory locations repetitively over a short period of time."
+            },
+            {
+              "id": 8,
+              "front": "Define Idempotence",
+              "back": "An operation that produces the exact same outcome whether executed once or repeated multiple times."
+            },
+            {
+              "id": 9,
+              "front": "What is Asynchronous Processing?",
+              "back": "Execution that allows the main thread to continue working while waiting for long-running I/O tasks to finish."
+            },
+            {
+              "id": 10,
+              "front": "Define Vector Embedding",
+              "back": "A high-dimensional numerical representation of text or data capturing semantic relationships."
+            },
+            {
+              "id": 11,
+              "front": "What is RAG (Retrieval-Augmented Generation)?",
+              "back": "A pattern that combines information retrieval from a knowledge base with generative AI to ground responses in facts."
+            },
+            {
+              "id": 12,
+              "front": "Explain Backpressure in Systems",
+              "back": "A mechanism where a downstream system signals upstream producers to slow down when incoming data exceeds handling capacity."
+            },
+            {
+              "id": 13,
+              "front": "What is Defensive Programming?",
+              "back": "Designing software to anticipate unexpected inputs, failure modes, and gracefully handle errors without crashing."
+            },
+            {
+              "id": 14,
+              "front": "Define Rate Limiting",
+              "back": "Controlling the rate of incoming network traffic to protect servers against abuse, denial-of-service, or API quota depletion."
+            },
+            {
+              "id": 15,
+              "front": "What is Conceptual Synthesis?",
+              "back": "Connecting diverse ideas across domains to form a cohesive, higher-order understanding and novel insights."
+            }
+          ],
+          "mindmap": {
+            "center": "Quantum Computing & Shor Algorithm Principles",
+            "branches": [
+              {
+                "label": "1. Foundations & Core Concepts",
+                "children": [
+                  "Fundamental Principles",
+                  "Mathematical Models",
+                  "Taxonomy & Terminology",
+                  "Historical Milestones"
+                ]
+              },
+              {
+                "label": "2. Architecture & Design",
+                "children": [
+                  "System Modularity",
+                  "Data Structures",
+                  "Interface Contracts",
+                  "Design Patterns"
+                ]
+              },
+              {
+                "label": "3. Execution & Optimization",
+                "children": [
+                  "Concurrency Models",
+                  "Latency Reduction",
+                  "Resource Utilization",
+                  "Memory Management"
+                ]
+              },
+              {
+                "label": "4. Testing & Verification",
+                "children": [
+                  "Unit & Integration Tests",
+                  "Empirical Benchmarking",
+                  "Edge Case Auditing",
+                  "Invariant Proving"
+                ]
+              },
+              {
+                "label": "5. Security & Reliability",
+                "children": [
+                  "Authentication & RBAC",
+                  "Input Validation",
+                  "Rate Limiting & Defensive Controls",
+                  "Fault Tolerance"
+                ]
+              },
+              {
+                "label": "6. Real-World Applications",
+                "children": [
+                  "Production Deployments",
+                  "Scalable AI Platforms",
+                  "Enterprise Integration",
+                  "Continuous Learning"
+                ]
+              }
+            ]
+          },
+          "createdAt": "2026-11-27T09:14:11.386Z"
+        }
+      ]
+    },
+    "user_e344b852-fa00-45c8-b62e-23a683a012d2": {
+      "uid": "user_e344b852-fa00-45c8-b62e-23a683a012d2",
+      "name": "Shivam Rai",
+      "email": "duplicate_test_1795770850757@brainspark.ai",
+      "passwordHash": "$2a$10$yIOlJq/zvYr6AMeyeh9Gk.Xp86EhRMvme.wjBGm003jM8iN66FUQS",
+      "profession": "Professional / Learner",
+      "goals": "Master AI tools and boost productivity",
+      "interests": "Technology, Learning, Innovation",
+      "createdAt": "2026-11-27T09:14:10.874Z",
+      "updatedAt": "2026-11-27T09:14:10.874Z",
+      "chatHistory": [],
+      "savedContent": [],
+      "uploadedPapers": [],
+      "studySessions": []
+    },
+    "user_732215d5-2a0b-47b9-9d79-b71baaf3e1d9": {
+      "uid": "user_732215d5-2a0b-47b9-9d79-b71baaf3e1d9",
+      "name": "Sign In Tester",
+      "email": "signin_test_1795770850881@brainspark.ai",
+      "passwordHash": "$2a$10$SV4ek.01qUEIl9Y1riPJiuNpb5uUll5m09M97py4ekxIkKNIIts4y",
+      "profession": "Professional / Learner",
+      "goals": "Master AI tools and boost productivity",
+      "interests": "Technology, Learning, Innovation",
+      "createdAt": "2026-11-27T09:14:10.997Z",
+      "updatedAt": "2026-11-27T09:14:10.997Z",
+      "chatHistory": [],
+      "savedContent": [],
+      "uploadedPapers": [],
+      "studySessions": []
+    }
+  }
+}
