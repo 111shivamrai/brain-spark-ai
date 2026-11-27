@@ -6,6 +6,7 @@ import helmet from 'helmet';
 import morgan from 'morgan';
 import session from 'express-session';
 import path from 'path';
+import fs from 'fs';
 import { fileURLToPath } from 'url';
 
 import { config } from './config/env.js';
@@ -38,6 +39,7 @@ setupChatSocket(io);
 
 // Security & Utility Middlewares
 app.use(helmet({
+  contentSecurityPolicy: false,
   crossOriginResourcePolicy: false,
 }));
 app.use(cors({
@@ -61,14 +63,24 @@ app.use(
   })
 );
 
-// Apply Rate Limiter to all API routes
+// Apply Rate Limiter to API routes only
 app.use('/api', apiRateLimiter);
 
 // Serve static uploaded files
 app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
 
+// Serve Client Web Application Static Build if present
+const clientDistPath = path.join(__dirname, '../../client/dist');
+if (fs.existsSync(clientDistPath)) {
+  app.use(express.static(clientDistPath));
+}
+
 // Health Check Endpoint
 app.get('/api/health', (req, res) => {
+  // If visited directly in a web browser, redirect to the web application home
+  if (req.headers.accept && req.headers.accept.includes('text/html') && !req.query.json) {
+    return res.redirect('/');
+  }
   res.status(200).json({
     status: 'healthy',
     service: 'BrainSpark AI Platform API',
@@ -86,7 +98,19 @@ app.use('/api/paper', paperRouter);
 app.use('/api/content', contentRouter);
 app.use('/api/study', studyRouter);
 
-// 404 Route Handler
+// Fallback: SPA routing (serves index.html for any frontend client route)
+app.get('*', (req, res, next) => {
+  if (req.originalUrl.startsWith('/api') || req.originalUrl.startsWith('/uploads')) {
+    return next();
+  }
+  const indexPath = path.join(clientDistPath, 'index.html');
+  if (fs.existsSync(indexPath)) {
+    return res.sendFile(indexPath);
+  }
+  next();
+});
+
+// 404 Route Handler for unmatched API routes
 app.use((req, res) => {
   res.status(404).json({
     success: false,
