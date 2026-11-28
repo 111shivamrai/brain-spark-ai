@@ -15,7 +15,6 @@ import {
   Target,
   Compass,
 } from 'lucide-react';
-import { FcGoogle } from 'react-icons/fc';
 import { useAuthStore } from '../store/useAuthStore.js';
 import { ThemeToggle } from '../components/ThemeToggle.jsx';
 import toast from 'react-hot-toast';
@@ -23,7 +22,7 @@ import toast from 'react-hot-toast';
 export const Auth = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const { user, login, signup, googleAuth, updateProfile, isLoading } = useAuthStore();
+  const { user, login, signup, updateProfile, isLoading } = useAuthStore();
 
   const initialMode = searchParams.get('mode') === 'signup' ? 'signup' : 'signin';
   const [tab, setTab] = useState(initialMode);
@@ -79,19 +78,6 @@ export const Auth = () => {
     }
   };
 
-  const handleGoogleSignIn = async () => {
-    try {
-      const randomSuffix = Math.random().toString(36).substring(2, 7);
-      await googleAuth({
-        email: email || `user_${randomSuffix}@gmail.com`,
-        name: name || 'Google Verified User',
-        uid: `google_${Date.now()}`,
-      });
-      navigate('/dashboard');
-    } catch (err) {
-      // Handled in store
-    }
-  };
 
   const handleSaveOnboarding = async () => {
     try {
@@ -354,25 +340,7 @@ export const Auth = () => {
             </button>
           </form>
 
-          {/* Divider */}
-          <div className="relative flex py-2 items-center">
-            <div className="flex-grow border-t border-theme-border" />
-            <span className="flex-shrink mx-3 text-xs text-theme-textSecondary font-semibold uppercase tracking-wider">
-              — OR —
-            </span>
-            <div className="flex-grow border-t border-theme-border" />
-          </div>
 
-          {/* Continue with Google */}
-          <button
-            type="button"
-            onClick={handleGoogleSignIn}
-            disabled={isLoading}
-            className="w-full py-2.5 px-4 rounded-xl border border-theme-border bg-theme-surface hover:bg-theme-glass text-theme-text text-sm font-semibold flex items-center justify-center space-x-3 transition-colors shadow-sm"
-          >
-            <FcGoogle className="w-5 h-5" />
-            <span>Continue with Google</span>
-          </button>
         </div>
       </div>
 

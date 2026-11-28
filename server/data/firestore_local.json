@@ -1454,6 +1454,809 @@
       "savedContent": [],
       "uploadedPapers": [],
       "studySessions": []
+    },
+    "google_1795806917698": {
+      "uid": "google_1795806917698",
+      "name": "Google Verified User",
+      "email": "user_c37hv@gmail.com",
+      "passwordHash": null,
+      "profession": "Professional / Tech Creator",
+      "goals": "Harness AI for research, coding, and creative synthesis",
+      "interests": "Artificial Intelligence, Science, Productivity",
+      "createdAt": "2026-11-27T19:15:17.746Z",
+      "updatedAt": "2026-11-27T19:15:30.603Z",
+      "chatHistory": [
+        {
+          "id": "msg_user_ef34aed8-66be-4830-9b14-fd0e65505bd5",
+          "role": "user",
+          "content": "What skills should I focus on this month?",
+          "timestamp": "2026-11-27T19:15:28.072Z",
+          "sentiment": {
+            "score": 0,
+            "comparative": 0,
+            "mood": "curious",
+            "toneGuidance": "The user is curious and inquiring. Deliver deep, precise, first-principles explanations accompanied by practical real-world examples.",
+            "language": "sco",
+            "keyTopics": [
+              "skills",
+              "I",
+              "this month?"
+            ]
+          }
+        },
+        {
+          "id": "msg_ai_36177fc3-3f84-4696-84b0-63eb5378d473",
+          "role": "assistant",
+          "content": "Hello Google Verified User! As a Professional / Tech Creator focused on Harness AI for research, coding, and creative synthesis, here is my targeted advice for you regarding \"What skills should I focus on this month?\":\n\n### Tactical Assessment\nGiven your focus on Artificial Intelligence, Science, Productivity, you should prioritize high-leverage workflows that compound over time. \n\n### Actionable Roadmap:\n1. **Focus Sprints**: Allocate uninterrupted blocks to high-cognitive-load problem solving.\n2. **Systematize**: Create reusable frameworks for your daily challenges.\n3. **Iterative Feedback**: Measure your progress weekly against your core goal: \"Harness AI for research, coding, and creative synthesis\".\n\n*Note: The user is curious and inquiring. Deliver deep, precise, first-principles explanations accompanied by practical real-world examples.*\n\nHow would you like to break down this next milestone together? ",
+          "timestamp": "2026-11-27T19:15:30.603Z",
+          "sentiment": {
+            "mood": "supportive"
+          }
+        }
+      ],
+      "savedContent": [],
+      "uploadedPapers": [],
+      "studySessions": []
+    },
+    "user_1dda3474-4c2a-4cd2-859d-3acf4466020f": {
+      "uid": "user_1dda3474-4c2a-4cd2-859d-3acf4466020f",
+      "name": "Shivam Rai",
+      "email": "testshivam@brainspark.ai",
+      "passwordHash": "$2a$10$WKDPdGFw1uqpYvPi0VENjuHpqiDxgprUI/lTQWkqgaH7J4mGKyElW",
+      "profession": "AI Founder",
+      "goals": "Build real AI products",
+      "interests": "LLMs, System Architecture",
+      "createdAt": "2026-11-27T19:30:27.704Z",
+      "updatedAt": "2026-11-27T19:36:08.512Z",
+      "chatHistory": [
+        {
+          "id": "msg_user_ec5faa17-13ed-4465-9ba3-c01519358ae6",
+          "role": "user",
+          "content": "Give me 3 concrete steps to scale an AI startup MVP into production",
+          "timestamp": "2026-11-27T19:30:34.696Z",
+          "sentiment": {
+            "score": 0,
+            "comparative": 0,
+            "mood": "neutral",
+            "toneGuidance": "Maintain an insightful, structured, and constructive tone.",
+            "language": "eng",
+            "keyTopics": [
+              "me 3 concrete steps",
+              "an AI startup MVP",
+              "production"
+            ]
+          }
+        },
+        {
+          "id": "msg_user_88df49db-9eb8-45ef-be20-89252741448e",
+          "role": "user",
+          "content": "Give me 3 concrete steps to scale an AI startup MVP into production",
+          "timestamp": "2026-11-27T19:30:49.271Z",
+          "sentiment": {
+            "score": 0,
+            "comparative": 0,
+            "mood": "neutral",
+            "toneGuidance": "Maintain an insightful, structured, and constructive tone.",
+            "language": "eng",
+            "keyTopics": [
+              "me 3 concrete steps",
+              "an AI startup MVP",
+              "production"
+            ]
+          }
+        },
+        {
+          "id": "msg_user_c5f11a8c-8b93-4546-a69e-8b0f4e4fa6fa",
+          "role": "user",
+          "content": "What are 3 critical architecture decisions when building an AI startup on Node.js and Gemini?",
+          "timestamp": "2026-11-27T19:31:50.844Z",
+          "sentiment": {
+            "score": 0,
+            "comparative": 0,
+            "mood": "curious",
+            "toneGuidance": "The user is curious and inquiring. Deliver deep, precise, first-principles explanations accompanied by practical real-world examples.",
+            "language": "sco",
+            "keyTopics": [
+              "3 critical architecture decisions",
+              "an AI startup",
+              "Node.js and Gemini?"
+            ]
+          }
+        },
+        {
+          "id": "msg_user_7a308e21-5c59-4f53-bd58-cfe8e8686595",
+          "role": "user",
+          "content": "What are 3 critical architecture decisions when building an AI startup on Node.js and Gemini?",
+          "timestamp": "2026-11-27T19:34:49.386Z",
+          "sentiment": {
+            "score": 0,
+            "comparative": 0,
+            "mood": "curious",
+            "toneGuidance": "The user is curious and inquiring. Deliver deep, precise, first-principles explanations accompanied by practical real-world examples.",
+            "language": "sco",
+            "keyTopics": [
+              "3 critical architecture decisions",
+              "an AI startup",
+              "Node.js and Gemini?"
+            ]
+          }
+        },
+        {
+          "id": "msg_ai_4ba817cd-52ec-4054-b677-3a9c78f612b4",
+          "role": "assistant",
+          "content": "Shivam, building an AI startup on a Node.js backend while leveraging Gemini requires deliberate architectural guardrails. Node's single-threaded event loop handles I/O brilliantly, but it will choke if you handle heavy AI workloads synchronously. Furthermore, Gemini's massive context windows and multimodal capabilities demand a specific data-flow design.\n\nHere are 3 critical architecture decisions you need to lock down right now to scale from MVP to production:\n\n---\n\n### 1. Implement Event-Driven Streaming via WebSockets/SSE (Not Synchronous HTTP)\n* **The Decision:** Decouple the client-server boundary for LLM inference. Never hold a standard HTTP connection open waiting for a complete Gemini response, and never block the Node.js event loop with synchronous SDK calls.\n* **Why it matters for Node.js + Gemini:** Gemini's streaming APIs (`generateContentStream`) return chunks of text or multimodal tokens rapidly. If you use standard Express/Fastify request-response cycles, your server resources are tied up waiting for token generation, destroying your concurrency limits. \n* **Production Implementation:**\n  * Use **Server-Sent Events (SSE)** for unidirectional streaming from Node to the client (simpler and more robust than WebSockets for standard LLM chat interfaces).\n  * Wrap your Gemini API calls in worker queues or background jobs (using **BullMQ** backed by Redis) if you are processing heavy multimodal inputs (like analyzing long videos or massive codebases) before streaming the synthesized output.\n\n### 2. Isolate State and Context Management via Redis (Stateless Node.js Layer)\n* **The Decision:** Treat your Node.js backend instances as entirely stateless compute engines, delegating chat history, user session state, and semantic caching to **Redis**.\n* **Why it matters for Node.js + Gemini:** Gemini’s standout feature is its massive context window (up to 2M tokens). However, blindly passing the entire conversation history from the client on every request will inflate your payload sizes, spike your latency, and burn through tokens unnecessarily. \n* **Production Implementation:**\n  * Store sliding-window conversation histories in Redis. \n  * Implement **Semantic Caching** in Redis: Before hitting the Gemini API for standard queries, generate a cheap embedding of the user's prompt, check it against recent queries in Redis, and return cached outputs instantly to slash latency and API costs.\n\n### 3. Build a Modular LLM Gateway Abstracting the SDK\n* **The Decision:** Do not scatter raw `@google/genai` SDK calls throughout your service controllers. Instead, build a dedicated **LLM Gateway Service** layer within your Node.js monorepo.\n* **Why it matters for Node.js + Gemini:** AI infrastructure changes fast. You will eventually need to swap model versions (e.g., Gemini 1.5 Pro to Flash or future iterations), implement fallback providers, enforce strict rate-limiting per user tier, and handle structured JSON output parsing (`responseMimeType: \"application/json\"`). \n* **Production Implementation:**\n  * Create a centralized abstraction class (`GeminiService.ts`) that handles authentication, automatic retries with exponential backoff (crucial for handling Google API 429/503 errors), and Zod schema validation for structured outputs.\n  * This ensures that when your startup needs to pivot or optimize inference costs, you only refactor one file instead of ripping through your entire codebase.\n\n---\n\n**Bottom line for your stack:** Keep Node.js doing what it does best—routing, auth, and fast async I/O—while offloading heavy state to Redis and streaming Gemini tokens directly through an isolated gateway layer. \n\nWhat core product feature are you building with Gemini right now? Let's drill down into the data flow for it.",
+          "timestamp": "2026-11-27T19:34:53.357Z",
+          "sentiment": {
+            "mood": "supportive"
+          }
+        },
+        {
+          "id": "msg_user_947b5799-f3d7-4f43-a57d-6a5a58b26472",
+          "role": "user",
+          "content": "Recommend 2 high-impact books for an AI startup founder",
+          "timestamp": "2026-11-27T19:35:49.295Z",
+          "sentiment": {
+            "score": 2,
+            "comparative": 0.2222222222222222,
+            "mood": "neutral",
+            "toneGuidance": "Maintain an insightful, structured, and constructive tone.",
+            "language": "dan",
+            "keyTopics": [
+              "2 high-impact",
+              "an AI startup founder"
+            ]
+          }
+        },
+        {
+          "id": "msg_ai_1520e00f-7ffd-48cd-af1e-744d06693eed",
+          "role": "assistant",
+          "content": "Shivam, as an AI founder building real products with a heavy focus on LLMs and system architecture, you don't need high-level theory or generic startup fluff. You need blueprints on how to operationalize AI, design scalable systems, and build defensible products in a market moving at breakneck speed.\n\nHere are 2 high-impact books tailored directly to your current execution phase:\n\n---\n\n### 1. *Designing Data-Intensive Applications* by Martin Kleppmann\n* **Why it’s a non-negotiable read for you:** While not strictly an \"AI book,\" this is the absolute holy grail for system architecture. As you scale your Node.js and Gemini-powered stack, your biggest bottlenecks won't be the LLM itself—they will be your data pipelines, state management, caching layers, and handling eventual consistency. \n* **The AI Startup Application:** Kleppmann breaks down the mechanics of distributed systems, replication, partitioning, and stream processing. When you are building multimodal AI products that require low-latency vector searches, real-time context streaming, and resilient worker queues (like BullMQ/Redis), this book gives you the mental models to design systems that won't fall over when you hit your first wave of hyper-growth.\n\n### 2. *Building Successful AI Products* by Uday Kamath and Colleen Delivering \n* **Why it’s a non-negotiable read for you:** Most software founders fail at AI startups because they treat machine learning like traditional deterministic software. This book bridges the gap between raw AI research/APIs (like Gemini) and production-grade product delivery.\n* **The AI Startup Application:** It tackles the realities of model evaluation, handling probabilistic outputs, managing feature stores, and architecting feedback loops directly into your UX. For an AI founder, it provides a structured framework to transition from a clever MVP script into a reliable, enterprise-ready AI product that users actually trust and retain.\n\n---\n\nBoth of these will keep you anchored where it matters: robust systems architecture on the backend and reliable product delivery on the front. \n\nWhich of these do you want to tackle first based on your current engineering bottlenecks?",
+          "timestamp": "2026-11-27T19:35:52.033Z",
+          "sentiment": {
+            "mood": "supportive"
+          }
+        }
+      ],
+      "savedContent": [],
+      "uploadedPapers": [],
+      "studySessions": [
+        {
+          "id": "study_751c65f8-9b99-48b5-86eb-243832788654",
+          "topic": "Quantum Computing Basics",
+          "quizScore": null,
+          "quiz": [
+            {
+              "id": 1,
+              "question": "What is the fundamental unit of quantum information, analogous to the classical bit?",
+              "options": [
+                "Quark",
+                "Qubit",
+                "Quant",
+                "Quantum byte"
+              ],
+              "correct": "b",
+              "explanation": "A qubit, or quantum bit, is the basic unit of quantum information, capable of existing in a superposition of states unlike classical bits which are strictly 0 or 1."
+            },
+            {
+              "id": 2,
+              "question": "Which quantum mechanical phenomenon allows a qubit to exist in a linear combination of both 0 and 1 simultaneously?",
+              "options": [
+                "Entanglement",
+                "Superposition",
+                "Interference",
+                "Tunneling"
+              ],
+              "correct": "b",
+              "explanation": "Superposition is the principle that allows a quantum system to be in multiple states at the same time until it is measured."
+            },
+            {
+              "id": 3,
+              "question": "What phenomenon describes when two or more qubits become interconnected such that the state of one instantly dictates the state of another, regardless of distance?",
+              "options": [
+                "Superposition",
+                "Decoherence",
+                "Entanglement",
+                "Phase kickback"
+              ],
+              "correct": "c",
+              "explanation": "Quantum entanglement is a phenomenon where quantum particles become inextricably linked, forming a unified state regardless of physical separation."
+            },
+            {
+              "id": 4,
+              "question": "What is the term for the loss of quantum coherence due to interaction with the external environment, causing the quantum system to behave classically?",
+              "options": [
+                "Quantum degradation",
+                "Decoherence",
+                "Entropy collapse",
+                "Wavefunction dampening"
+              ],
+              "correct": "b",
+              "explanation": "Quantum decoherence occurs when a qubit interacts with its environment, destroying its superposition and causing it to lose its quantum properties."
+            },
+            {
+              "id": 5,
+              "question": "Which gate is commonly used in quantum computing to create an equal superposition state from a basis state like |0⟩?",
+              "options": [
+                "Pauli-X gate",
+                "CNOT gate",
+                "Hadamard gate",
+                "Phase gate"
+              ],
+              "correct": "c",
+              "explanation": "The Hadamard (H) gate maps the basis state |0⟩ to (|0⟩ + |1⟩)/√2, creating a superposition of both states with equal probability amplitudes."
+            },
+            {
+              "id": 6,
+              "question": "What is the primary function of a CNOT (Controlled-NOT) gate in a quantum circuit?",
+              "options": [
+                "To invert the phase of a single qubit",
+                "To entangle two qubits by flipping the target qubit if the control qubit is |1⟩",
+                "To measure the exact state of a qubit without disturbance",
+                "To reset all qubits to the |0⟩ state"
+              ],
+              "correct": "b",
+              "explanation": "The CNOT gate is a two-qubit entangling gate that performs a NOT operation on the target qubit only when the control qubit is in the state |1⟩."
+            },
+            {
+              "id": 7,
+              "question": "Which famous algorithm demonstrated an exponential speedup for finding prime factors of large numbers using a quantum computer?",
+              "options": [
+                "Grover's Algorithm",
+                "Shor's Algorithm",
+                "Deutsch-Jozsa Algorithm",
+                "VQE Algorithm"
+              ],
+              "correct": "b",
+              "explanation": "Shor's algorithm, developed by Peter Shor in 1994, can factor large integers in polynomial time on a quantum computer, posing a threat to RSA encryption."
+            },
+            {
+              "id": 8,
+              "question": "What does Grover's Algorithm provide for unstructured database searches?",
+              "options": [
+                "Quadratic speedup",
+                "Exponential speedup",
+                "Constant time search",
+                "Linear speedup"
+              ],
+              "correct": "a",
+              "explanation": "Grover's algorithm provides a quadratic speedup for searching unstructured databases, reducing the number of queries from O(N) to O(√N)."
+            },
+            {
+              "id": 9,
+              "question": "Why do most quantum computers require extreme cryogenic temperatures close to absolute zero to operate?",
+              "options": [
+                "To increase the speed of light within the processor",
+                "To minimize thermal noise and prevent premature quantum decoherence",
+                "To charge the superconducting circuits with infinite voltage",
+                "To compress the physical size of the qubits"
+              ],
+              "correct": "b",
+              "explanation": "Thermal fluctuations cause environmental interference leading to decoherence. Cryogenic cooling keeps thermal energy extremely low to preserve fragile quantum states."
+            },
+            {
+              "id": 10,
+              "question": "What is 'Quantum Supremacy' (or Quantum Advantage)?",
+              "options": [
+                "The point in time when quantum computers completely replace classical computers",
+                "The demonstration that a programmable quantum device can solve a problem that no classical computer can feasibly solve in a reasonable timeframe",
+                "The ability to violate the laws of quantum mechanics",
+                "The creation of a fault-tolerant quantum error-correcting code"
+              ],
+              "correct": "b",
+              "explanation": "Quantum supremacy refers to the milestone where a quantum processor successfully performs a computation that is practically impossible for any classical supercomputer to complete."
+            }
+          ],
+          "flashcards": [
+            {
+              "id": 1,
+              "front": "Qubit",
+              "back": "The basic unit of quantum information, capable of existing in a superposition of states |0⟩ and |1⟩."
+            },
+            {
+              "id": 2,
+              "front": "Superposition",
+              "back": "A quantum principle where a system can exist in a linear combination of multiple states simultaneously until measured."
+            },
+            {
+              "id": 3,
+              "front": "Quantum Entanglement",
+              "back": "A phenomenon where quantum particles become correlated such that the state of one instantly determines the state of another, regardless of distance."
+            },
+            {
+              "id": 4,
+              "front": "Decoherence",
+              "back": "The loss of quantum coherence due to environmental interaction, causing the quantum system to lose its superposition and behave classically."
+            },
+            {
+              "id": 5,
+              "front": "Hadamard Gate",
+              "back": "A single-qubit quantum gate that creates superposition by transforming basis states into equal mixtures of |0⟩ and |1⟩."
+            },
+            {
+              "id": 6,
+              "front": "CNOT Gate",
+              "back": "A two-qubit logic gate that acts as a conditional NOT, essential for generating entanglement between qubits."
+            },
+            {
+              "id": 7,
+              "front": "Shor's Algorithm",
+              "back": "A quantum algorithm for integer factorization that offers an exponential speedup over the best known classical algorithms."
+            },
+            {
+              "id": 8,
+              "front": "Grover's Algorithm",
+              "back": "A quantum algorithm providing a quadratic speedup for searching through unstructured databases or unsorted lists."
+            },
+            {
+              "id": 9,
+              "front": "Bloch Sphere",
+              "back": "A geometrical representation of the pure state space of a two-level quantum mechanical system (qubit)."
+            },
+            {
+              "id": 10,
+              "front": "Quantum Measurement",
+              "back": "The process of observing a qubit, which forces its wavefunction to collapse into one of its definite basis states (|0⟩ or |1⟩)."
+            },
+            {
+              "id": 11,
+              "front": "No-Cloning Theorem",
+              "back": "A fundamental theorem of quantum mechanics stating that it is impossible to create an identical copy of an arbitrary unknown quantum state."
+            },
+            {
+              "id": 12,
+              "front": "Quantum Supremacy",
+              "back": "The milestone where a quantum computer solves a problem that is computationally intractable for classical supercomputers."
+            },
+            {
+              "id": 13,
+              "front": "Cryogenic Cooling",
+              "back": "The use of ultra-low temperatures (near absolute zero) in quantum hardware to reduce thermal noise and maintain coherence."
+            },
+            {
+              "id": 14,
+              "front": "Quantum Error Correction",
+              "back": "Methods used in quantum computing to protect quantum information from errors due to decoherence and noise by spreading data across multiple physical qubits."
+            },
+            {
+              "id": 15,
+              "front": "Phase Shift Gate",
+              "back": "A family of single-qubit gates that leave the amplitude of the basis states unchanged while modifying the phase relationship between them."
+            }
+          ],
+          "mindmap": {
+            "center": "Quantum Computing Basics",
+            "branches": [
+              {
+                "label": "Core Principles",
+                "children": [
+                  "Superposition",
+                  "Entanglement",
+                  "Quantum Interference"
+                ]
+              },
+              {
+                "label": "Hardware Components",
+                "children": [
+                  "Qubits",
+                  "Cryogenic Systems",
+                  "Control Electronics"
+                ]
+              },
+              {
+                "label": "Quantum Gates",
+                "children": [
+                  "Hadamard Gate",
+                  "CNOT Gate",
+                  "Phase Gates"
+                ]
+              },
+              {
+                "label": "Famous Algorithms",
+                "children": [
+                  "Shor's Algorithm",
+                  "Grover's Algorithm",
+                  "Deutsch-Jozsa Algorithm"
+                ]
+              },
+              {
+                "label": "Challenges & Limitations",
+                "children": [
+                  "Decoherence",
+                  "No-Cloning Theorem",
+                  "Noise and Error Correction"
+                ]
+              },
+              {
+                "label": "Applications & Impact",
+                "children": [
+                  "Cryptography and RSA",
+                  "Molecular Modeling",
+                  "Optimization Problems"
+                ]
+              }
+            ]
+          },
+          "createdAt": "2026-11-27T19:36:08.512Z"
+        }
+      ]
+    },
+    "user_e7b2921a-a9a2-4783-b46c-84577c0ce5c4": {
+      "uid": "user_e7b2921a-a9a2-4783-b46c-84577c0ce5c4",
+      "name": "Shivam Rai",
+      "email": "shivam_1795808174523@brainspark.ai",
+      "passwordHash": "$2a$10$ubMd3Hj91m9YxsEY6HN8GOVGZ7tU0/FXRTE1bI6Bzc8sC29Pyxupy",
+      "profession": "Principal AI Architect & Founder",
+      "goals": "Deploy BrainSpark AI to millions of users worldwide",
+      "interests": "Distributed Systems, LLMs, Neural Networks, Startups",
+      "createdAt": "2026-11-27T19:36:14.600Z",
+      "updatedAt": "2026-11-27T19:36:33.778Z",
+      "chatHistory": [
+        {
+          "id": "msg_user_45e6fa15-bac7-4df1-8887-0a661105d0e0",
+          "role": "user",
+          "content": "I feel a bit overwhelmed with architecting our new AI platform. What should I prioritize first?",
+          "timestamp": "2026-11-27T19:36:14.845Z",
+          "sentiment": {
+            "score": 0,
+            "comparative": 0,
+            "mood": "stressed",
+            "toneGuidance": "The user is feeling stressed or overwhelmed. Respond with extra empathy, calm clarity, reassurance, and break action items down into small, manageable, stress-free micro-steps.",
+            "language": "eng",
+            "keyTopics": [
+              "I",
+              "a bit",
+              "our new AI platform.",
+              "I"
+            ]
+          }
+        },
+        {
+          "id": "msg_ai_ba7a227e-6b8c-4eba-82d4-2170bdb3d78a",
+          "role": "assistant",
+          "content": "Hey Shivam. Take a deep breath. It is completely normal to feel this weight right now—you’re carrying a massive vision with BrainSpark AI, and architectural paralysis is something every elite systems architect hits when the stakes are this high. Let's quiet the noise together. \n\nWhen everything feels like a priority, nothing is. As a Principal AI Architect, your superpower isn't writing every line of code; it's designing the fault lines so the system can scale to millions of users without collapsing under its own weight. \n\nLet’s strip away the complexity and shrink the mountain into three tiny, completely stress-free micro-steps for today. You don't need to solve the whole platform right now. Just focus here:\n\n### 1. Define the Single Core Bottleneck (Inference vs. State)\nInstead of looking at the whole distributed system, pick *one* component that keeps you up at night—likely LLM inference latency or state management across nodes. \n* **Your micro-step:** Write down on a single sticky note what the absolute max throughput needs to be for BrainSpark's first 100k users. Ignore the million-user mark for 24 hours. Just anchor to this baseline.\n\n### 2. Lock Down the API Contract First\nDon't get bogged down in internal neural network orchestration or microservice mesh details yet. \n* **Your micro-step:** Sketch out the core API request/response payload for your primary LLM pipeline. Once the edge contract is frozen, everything behind the curtain can evolve independently without giving you architectural migraines.\n\n### 3. Step Away from the IDE\nYou’ve been staring at architecture diagrams for too long. \n* **Your micro-step:** Close your laptop for 20 minutes. Go for a walk or grab a coffee. Let your subconscious background-process the distributed state machine while you disconnect. \n\n---\n\nShivam, BrainSpark AI is going to change how millions interact with intelligent systems, but it doesn't have to be built in a day. You have the exact technical depth needed to pull this off. \n\nWhich of these three micro-steps feels the easiest to tackle right now? Let's just focus on that one.",
+          "timestamp": "2026-11-27T19:36:17.324Z",
+          "sentiment": {
+            "mood": "supportive"
+          }
+        }
+      ],
+      "savedContent": [
+        {
+          "id": "content_bb915ab3-dc81-4c77-82cc-9530197804fc",
+          "type": "code",
+          "topic": "Distributed Rate Limiter with Token Bucket Algorithm",
+          "tone": "professional",
+          "audience": "Senior Backend Engineers",
+          "length": "medium",
+          "output": "### Architectural Overview\n\nThis module implements a production-grade, distributed rate limiter utilizing the **Token Bucket Algorithm**, backed by **Redis** and **Lua scripting**. \n\n#### Why Token Bucket?\nUnlike Fixed or Sliding Windows, the Token Bucket algorithm allows for a burst of traffic up to a defined capacity while enforcing a strict average rate over time. This makes it ideal for APIs serving fluctuating client loads without sacrificing system stability.\n\n#### Distributed Concurrency & Atomicity\nIn a distributed environment, checking the current token count, calculating the time delta, updating tokens, and evaluating the rate limit must occur within a single atomic transaction. Doing this via multiple round-trips to Redis creates race conditions (TOCTOU bugs). \nTo solve this, we encapsulate the logic in an **atomic Redis Lua script**. Redis executes Lua scripts sequentially and atomically, ensuring zero race conditions across multi-instance backend deployments.\n\n```\n[Client Request] \n       │\n       ▼\n[Node.js API Server] ──( EVALSHA )──► [Redis Cluster / Single Instance]\n                                              │ (Atomic Lua Script)\n                                              ├── 1. Read Bucket State\n                                              ├── 2. Replenish Tokens (based on Δt)\n                                              ├── 3. Deduct Cost if Available\n                                              └── 4. Persist & Return Metadata\n```\n\n---\n\n### Production-Ready Implementation\n\n```typescript\nimport Redis, { RedisOptions } from 'ioredis';\n\n/**\n * Configuration options for the Distributed Token Bucket Rate Limiter.\n */\ninterface RateLimiterConfig {\n  /** Maximum number of tokens the bucket can hold (Burst capacity). */\n  capacity: number;\n  /** Rate at which tokens are replenished per second. */\n  refillRate: number;\n  /** Redis connection configuration or an existing ioredis instance. */\n  redis: Redis | RedisOptions;\n  /** Optional key prefix to avoid namespace collisions. */\n  keyPrefix?: string;\n}\n\n/**\n * Result returned after evaluating a rate limit request.\n */\ninterface RateLimitResult {\n  /** Whether the request is allowed to proceed. */\n  allowed: boolean;\n  /** Current number of tokens remaining in the bucket. */\n  remainingTokens: number;\n  /** Total maximum capacity of the bucket. */\n  capacity: number;\n  /** Unix timestamp (in seconds) when the bucket will be fully replenished. */\n  resetTimeEpochSeconds: number;\n  /** Time in milliseconds the client should wait before retrying (if limited). */\n  retryAfterMs: number;\n}\n\n/**\n * Atomic Lua script for Token Bucket evaluation.\n * \n * KEYS[1]: Redis key for the bucket tokens.\n * KEYS[2]: Redis key for the last updated timestamp.\n * ARGV[1]: Capacity (max tokens).\n * ARGV[2]: Refill rate per second.\n * ARGV[3]: Current timestamp (epoch seconds with millisecond precision).\n * ARGV[4]: Cost of the current request (default 1).\n * \n * Returns an array: { allowed (1/0), remaining_tokens, reset_time_epoch, retry_after_ms }\n */\nconst TOKEN_BUCKET_LUA_SCRIPT = `\nlocal tokensKey = KEYS[1]\nlocal timestampKey = KEYS[2]\n\nlocal capacity = tonumber(ARGV[1])\nlocal refillRate = tonumber(ARGV[2])\nlocal now = tonumber(ARGV[3])\nlocal requestedCost = tonumber(ARGV[4])\n\n-- Retrieve current state or initialize to capacity if non-existent\nlocal lastTokens = tonumber(redis.call('get', tokensKey))\nlocal lastUpdated = tonumber(redis.call('get', timestampKey))\n\nif lastTokens == nil then\n    lastTokens = capacity\n    lastUpdated = now\nend\n\n-- Calculate delta and token replenishment\nlocal delta = math.max(0, now - lastUpdated)\nlocal tokensToAdd = delta * refillRate\nlocal currentTokens = math.min(capacity, lastTokens + tokensToAdd)\n\nlocal allowed = 0\nlocal retryAfterMs = 0\n\nif currentTokens >= requestedCost then\n    currentTokens = currentTokens - requestedCost\n    allowed = 1\n    -- Update timestamp only when tokens are consumed or bucket is leveled off\n    lastUpdated = now\nelse\n    allowed = 0\n    -- Calculate time needed to accumulate enough tokens for the requested cost\n    local deficit = requestedCost - currentTokens\n    local secondsToWait = deficit / refillRate\n    retryAfterMs = math.ceil(secondsToWait * 1000)\nend\n\n-- Calculate time until full capacity is reached (for rate-limit headers)\nlocal tokensNeededForFull = capacity - currentTokens\nlocal secondsToFull = tokensNeededForFull / refillRate\nlocal resetTimeEpoch = math.ceil(now + secondsToFull)\n\n-- Persist state with a TTL to prevent memory leaks (TTL = time to fully refill + safety buffer)\nlocal ttlSeconds = math.ceil(capacity / refillRate) + 60\n\nredis.call('set', tokensKey, currentTokens, 'EX', ttlSeconds)\nredis.call('set', timestampKey, lastUpdated, 'EX', ttlSeconds)\n\nreturn { allowed, currentTokens, resetTimeEpoch, retryAfterMs }\n`;\n\nexport class DistributedTokenBucketRateLimiter {\n  private redis: Redis;\n  private luaSha: string | null = null;\n  private capacity: number;\n  private refillRate: number;\n  private keyPrefix: string;\n\n  constructor(config: RateLimiterConfig) {\n    this.validateConfig(config);\n    \n    this.capacity = config.capacity;\n    this.refillRate = config.refillRate;\n    this.keyPrefix = config.keyPrefix ?? 'rate_limiter';\n\n    if (config.redis instanceof Redis) {\n      this.redis = config.redis;\n    } else {\n      this.redis = new Redis(config.redis);\n    }\n  }\n\n  /**\n   * Validates configuration parameters at instantiation.\n   */\n  private validateConfig(config: RateLimiterConfig): void {\n    if (config.capacity <= 0) {\n      throw new Error('RateLimiter capacity must be greater than 0.');\n    }\n    if (config.refillRate <= 0) {\n      throw new Error('RateLimiter refillRate must be greater than 0.');\n    }\n  }\n\n  /**\n   * Consumes tokens from the specified identifier's bucket.\n   * \n   * @param identifier Unique identifier (e.g., User ID, IP Address, API Key).\n   * @param cost Number of tokens to consume (default: 1).\n   */\n  public async consume(identifier: string, cost: number = 1): void {\n    if (!identifier || typeof identifier !== 'string') {\n      throw new Error('A valid string identifier is required for rate limiting.');\n    }\n    if (cost <= 0) {\n      throw new Error('Consumption cost must be greater than 0.');\n    }\n    if (cost > this.capacity) {\n      // Edge case: Request cost exceeds total bucket capacity; can never pass.\n      return {\n        allowed: false,\n        remainingTokens: 0,\n        capacity: this.capacity,\n        resetTimeEpochSeconds: Math.ceil(Date.now() / 1000),\n        retryAfterMs: Math.ceil((cost / this.refillRate) * 1000),\n      };\n    }\n\n    const tokensKey = `${this.keyPrefix}:${identifier}:tokens`;\n    const timestampKey = `${this.keyPrefix}:${identifier}:ts`;\n    \n    // High-resolution timestamp in seconds (e.g., 1689254321.1234)\n    const now = Date.now() / 1000;\n\n    try {\n      // Lazy load script caching (EVALSHA optimization)\n      if (!this.luaSha) {\n        this.luaSha = await this.redis.script('LOAD', TOKEN_BUCKET_LUA_SCRIPT) as string;\n      }\n\n      let result: any;\n      try {\n        result = await this.redis.evalsha(\n          this.luaSha,\n          2, // Number of keys\n          tokensKey,\n          timestampKey,\n          this.capacity,\n          this.refillRate,\n          now,\n          cost\n        );\n      } catch (evalshaError: any) {\n        // Fallback: If Redis flushed scripts or cluster topology shifted, script might be missing (NOSCRIPT)\n        if (evalshaError.message && evalshaError.message.includes('NOSCRIPT')) {\n          this.luaSha = await this.redis.script('LOAD', TOKEN_BUCKET_LUA_SCRIPT) as string;\n          result = await this.redis.evalsha(\n            this.luaSha,\n            2,\n            tokensKey,\n            timestampKey,\n            this.capacity,\n            this.refillRate,\n            now,\n            cost\n          );\n        } else {\n          throw evalshaError;\n        }\n      }\n\n      const [allowed, remainingTokens, resetTimeEpochSeconds, retryAfterMs] = result as [number, number, number, number];\n\n      return {\n        allowed: allowed === 1,\n        remainingTokens: Number(remainingTokens),\n        capacity: this.capacity,\n        resetTimeEpochSeconds: Number(resetTimeEpochSeconds),\n        retryAfterMs: Number(retryAfterMs),\n      };\n\n    } catch (error) {\n      // Fail-Open Resilience Pattern:\n      // In high-availability architectures, if Redis goes down, we log the error \n      // and allow the request through rather than taking down the entire downstream service.\n      console.error('[RateLimiter] Redis failure encountered. Failing open.', error);\n      \n      return {\n        allowed: true,\n        remainingTokens: this.capacity,\n        capacity: this.capacity,\n        resetTimeEpochSeconds: Math.ceil(Date.now() / 1000),\n        retryAfterMs: 0,\n      };\n    }\n  }\n\n  /**\n   * Gracefully close underlying Redis connections if instantiated locally.\n   */\n  public async close(): Promise<void> {\n    await this.redis.quit();\n  }\n}\n```\n\n---\n\n### Usage Example\n\n```typescript\nasync function bootstrap() {\n  const limiter = new DistributedTokenBucketRateLimiter({\n    capacity: 10,       // Max 10 burst requests\n    refillRate: 2,      // Refills 2 tokens per second\n    redis: {\n      host: 'localhost',\n      port: 6379,\n    },\n    keyPrefix: 'myapp:limiter',\n  });\n\n  const clientId = 'user_123456';\n\n  // Simulating consecutive incoming requests\n  for (let i = 1; i <= 12; i++) {\n    const result = await limiter.consume(clientId, 1);\n    \n    console.log(`Request ${i}: Allowed = ${result.allowed} | Remaining = ${result.remainingTokens.toFixed(2)}`);\n    \n    if (!result.allowed) {\n      console.log(`-> Rate limited! Retry after ${result.retryAfterMs}ms`);\n    }\n  }\n\n  await limiter.close();\n}\n\n// bootstrap();\n```",
+          "createdAt": "2026-11-27T19:36:26.534Z"
+        }
+      ],
+      "uploadedPapers": [
+        {
+          "id": "paper_8f2eab66-6973-45bb-a3ff-86ada58034ea",
+          "fileName": "sample_research.pdf",
+          "storageUrl": "/uploads/1795808177359-290383918.pdf",
+          "filePath": "/Users/shivamrai/.gemini/antigravity/scratch/brainspark-ai/server/uploads/1795808177359-290383918.pdf",
+          "extractedText": "\n\nAbstract: This paper demonstrates high-performance neural computing architectures.\nMethodology: Evaluated across 1,000 benchmark iterations with distributed GPU clusters.\nResults: Latency reduced by 78% with zero regression.",
+          "sections": {
+            "abstract": "Abstract: This paper demonstrates high-performance neural computing architectures.\nMethodology: Evaluated across 1,000 benchmark iterations with distributed GPU clusters.",
+            "introduction": "",
+            "methodology": "",
+            "results": "",
+            "discussion": "",
+            "conclusion": "",
+            "other": ""
+          },
+          "summary": {
+            "title": "High-Performance Neural Computing Architectures (Authors not specified)",
+            "plain_summary": "This research paper explores advanced computer systems designed to make artificial intelligence and neural networks run much faster. The authors developed a new computing architecture that drastically speeds up processing times without sacrificing accuracy. By utilizing this system, tasks that normally take a long time can be completed almost instantly, which is a major leap forward for AI technology.",
+            "problem": "Traditional neural computing architectures suffer from high latency and inefficiencies when scaling, creating bottlenecks for high-performance artificial intelligence applications.",
+            "methodology": "The research was conducted by evaluating the proposed neural computing architecture across 1,000 benchmark iterations using distributed GPU clusters to measure performance metrics.",
+            "key_findings": [
+              "Achieved a latency reduction of 78% across the evaluated benchmarks",
+              "Maintained zero performance regression during the high-load testing",
+              "Successfully scaled operations across distributed GPU clusters",
+              "Completed 1,000 rigorous benchmark iterations to validate system stability",
+              "Demonstrated high-performance execution capacity for neural computing tasks"
+            ],
+            "limitations": "The study does not detail energy consumption, hardware cost, real-world deployment challenges outside of benchmark environments, or performance on diverse, non-standard neural network topologies.",
+            "applications": "Real-time artificial intelligence processing, large-scale machine learning training, autonomous vehicle navigation systems, cloud-based neural network inference, and high-frequency data analytics.",
+            "conclusion": "This research proves that distributed neural computing architectures can dramatically lower latency while maintaining system integrity, paving the way for faster, more efficient next-generation artificial intelligence deployment."
+          },
+          "createdAt": "2026-11-27T19:36:17.408Z"
+        }
+      ],
+      "studySessions": [
+        {
+          "id": "study_3e627e0f-baeb-4d40-ac39-ccce3d2b4a1f",
+          "topic": "Quantum Computing & Shor Algorithm Principles",
+          "quizScore": 90,
+          "quiz": [
+            {
+              "id": 1,
+              "question": "What is the primary computational advantage of Shor's algorithm over the best known classical algorithms for integer factorization?",
+              "options": [
+                "It provides a polynomial-time solution, reducing exponential complexity to polynomial complexity.",
+                "It operates deterministically without any probabilistic elements.",
+                "It requires exponentially less memory despite having the same time complexity.",
+                "It exclusively runs on classical hardware augmented with quantum memory."
+              ],
+              "correct": "a",
+              "explanation": "Shor's algorithm solves the integer factorization problem in polynomial time (specifically O((log N)^3)), which represents an exponential speedup over the most efficient known classical factoring algorithms like the General Number Field Sieve."
+            },
+            {
+              "id": 2,
+              "question": "How does Shor's algorithm transform the problem of factoring an integer N into a different mathematical problem?",
+              "options": [
+                "Into a discrete logarithm problem over finite fields",
+                "Into a period-finding problem for a modular exponential function",
+                "Into an NP-complete graph coloring problem",
+                "Into a continuous optimization problem using quantum annealing"
+              ],
+              "correct": "b",
+              "explanation": "Shor's algorithm cleverly reduces the problem of finding the prime factors of N into finding the period r of the function f(x) = a^x mod N, where a is randomly chosen coprime to N."
+            },
+            {
+              "id": 3,
+              "question": "Which quantum mechanical phenomenon is fundamentally responsible for extracting the period in Shor's algorithm?",
+              "options": [
+                "Quantum tunneling",
+                "Quantum entanglement",
+                "Quantum Fourier Transform (QFT)",
+                "Zeno effect"
+              ],
+              "correct": "c",
+              "explanation": "The Quantum Fourier Transform (QFT) is the quantum analogue of the discrete Fourier transform and is used to efficiently find the periodicity of amplitudes, allowing the algorithm to extract the period r."
+            },
+            {
+              "id": 4,
+              "question": "What is the role of the modular exponentiation step in Shor's quantum circuit?",
+              "options": [
+                "To measure the exact prime factors directly",
+                "To create a superposition of states encoding f(x) = a^x mod N",
+                "to collapse the wave function into a single deterministic output",
+                "To correct bit-flip errors introduced by environmental noise"
+              ],
+              "correct": "b",
+              "explanation": "Modular exponentiation evaluates f(x) = a^x mod N for a superposition of inputs x, entangling the input register with the output register to prepare the state for period extraction via QFT."
+            },
+            {
+              "id": 5,
+              "question": "Why is the period-finding subroutine considered probabilistic in Shor's algorithm?",
+              "options": [
+                "Because quantum gates inherently introduce random logical errors",
+                "Because the measurement of the quantum state yields a multiple of the inverse period with some probability distribution",
+                "Because the choice of the random base 'a' cannot be verified classically",
+                "Because the QFT only succeeds 50% of the time due to phase damping"
+              ],
+              "correct": "b",
+              "explanation": "Measuring the register after QFT yields a value close to a multiple of q/r (where q is the size of the Hilbert space). Continued fraction expansion is used to recover r, but it may yield a factor of r or a trivial value, requiring repetition."
+            },
+            {
+              "id": 6,
+              "question": "What classical post-processing technique is used to determine the period r from the measured output of the Quantum Fourier Transform?",
+              "options": [
+                "Gaussian elimination",
+                "Continued fractions algorithm",
+                "Euclidean greatest common divisor algorithm",
+                "Newton-Raphson root finding"
+              ],
+              "correct": "b",
+              "explanation": "The continued fractions algorithm allows us to efficiently approximate the measured phase (which is a fraction close to s/r) to retrieve the exact denominator, which corresponds to the period r."
+            },
+            {
+              "id": 7,
+              "question": "Once the period r is successfully found, how are the non-trivial factors of N finally computed?",
+              "options": [
+                "By calculating the greatest common divisor (GCD) of N and a^(r/2) ± 1",
+                "By squaring the period and subtracting N",
+                "By dividing N by r and checking for remainders",
+                "By applying the RSA decryption exponent to r"
+              ],
+              "correct": "a",
+              "explanation": "If r is even and a^(r/2) is not congruent to -1 mod N, then gcd(a^(r/2) ± 1, N) will yield non-trivial factors of N with high probability."
+            },
+            {
+              "id": 8,
+              "question": "What is the asymptotic gate complexity of Shor's algorithm for factoring an n-bit number N using standard quantum circuits?",
+              "options": [
+                "O(2^n)",
+                "O(n^3)",
+                "O(n log n)",
+                "O(sqrt(n))"
+              ],
+              "correct": "b",
+              "explanation": "Shor's algorithm requires O((log N)^3) or O(n^3) elementary quantum gates, making it exceptionally efficient compared to classical exponential algorithms."
+            },
+            {
+              "id": 9,
+              "question": "Which cryptographic system is directly threatened by a fully fault-tolerant implementation of Shor's algorithm?",
+              "options": [
+                "AES-256",
+                "SHA-3",
+                "RSA and Elliptic Curve Cryptography (ECC)",
+                "HMAC-SHA256"
+              ],
+              "correct": "c",
+              "explanation": "RSA relies on the difficulty of integer factorization, and ECC relies on the discrete logarithm problem. Both can be solved in polynomial time by variants of Shor's algorithm."
+            },
+            {
+              "id": 10,
+              "question": "In the context of quantum circuit implementation for Shor's algorithm, what presents the most significant engineering hurdle today?",
+              "options": [
+                "The lack of mathematical proof for period-finding",
+                "The requirement for physical quantum error correction due to noise and decoherence",
+                "The inability to construct quantum gates that are unitary",
+                "The limitation that classical computers cannot simulate QFT"
+              ],
+              "correct": "b",
+              "explanation": "While the mathematics of Shor's algorithm is sound, physical realization requires thousands to millions of physical qubits with very low error rates, necessitating deep quantum error correction architectures."
+            }
+          ],
+          "flashcards": [
+            {
+              "id": 1,
+              "front": "What is Shor's Algorithm?",
+              "back": "A quantum algorithm formulated by Peter Shor in 1994 that solves the integer factorization and discrete logarithm problems in polynomial time."
+            },
+            {
+              "id": 2,
+              "front": "What is the core mathematical reduction in Shor's algorithm?",
+              "back": "It reduces the problem of factoring an integer N to the problem of finding the period r of the function f(x) = a^x mod N."
+            },
+            {
+              "id": 3,
+              "front": "What is the Quantum Fourier Transform (QFT)?",
+              "back": "The quantum equivalent of the discrete Fourier transform, operating on the amplitudes of a quantum state to reveal periodicity."
+            },
+            {
+              "id": 4,
+              "front": "Why is modular exponentiation important in Shor's algorithm?",
+              "back": "It efficiently computes f(x) = a^x mod N across a superposition of states, entangling the input register with the output register."
+            },
+            {
+              "id": 5,
+              "front": "What is the role of Continued Fractions in Shor's algorithm?",
+              "back": "A classical post-processing algorithm used to convert the measured numerical phase from the QFT into the exact period r."
+            },
+            {
+              "id": 6,
+              "front": "How are factors extracted after finding the period r?",
+              "back": "By computing the greatest common divisor (GCD) of N and a^(r/2) ± 1, provided r is even and a^(r/2) != -1 mod N."
+            },
+            {
+              "id": 7,
+              "front": "What is the time complexity of Shor's algorithm?",
+              "back": "Polynomial time, specifically O((log N)^3), offering an exponential speedup over classical factoring methods."
+            },
+            {
+              "id": 8,
+              "front": "Which modern cryptographic algorithms are broken by Shor's algorithm?",
+              "back": "Asymmetric encryption standards like RSA, Diffie-Hellman, and Elliptic Curve Cryptography (ECC)."
+            },
+            {
+              "id": 9,
+              "front": "What is 'Phase Estimation' in the context of Shor's algorithm?",
+              "back": "A quantum subroutine used to estimate the eigenvalues of a unitary operator, which forms the core mechanism of the period-finding step."
+            },
+            {
+              "id": 10,
+              "front": "What condition must be met by the randomly chosen base 'a' in Shor's algorithm?",
+              "back": "The base 'a' must be strictly less than N and coprime to N (i.e., gcd(a, N) = 1)."
+            },
+            {
+              "id": 11,
+              "front": "What is the main physical bottleneck in running Shor's algorithm on current quantum computers?",
+              "back": "Quantum noise, decoherence, and the extreme resource overhead required for quantum error correction."
+            },
+            {
+              "id": 12,
+              "front": "Does Shor's algorithm solve NP-complete problems?",
+              "back": "No. Factoring is in NP, but it is not known to be NP-complete. Shor's algorithm does not provide a general polynomial-time solution for all NP-complete problems."
+            },
+            {
+              "id": 13,
+              "front": "What is a 'qubit register' used for in the algorithm?",
+              "back": "Registers hold the superposition of input indices x and the corresponding modular exponentiation outputs f(x)."
+            },
+            {
+              "id": 14,
+              "front": "What happens if the period r found by the algorithm is odd?",
+              "back": "If r is odd, the algorithm fails to yield useful factors, and the process must be repeated with a different randomly chosen base 'a'."
+            },
+            {
+              "id": 15,
+              "front": "What is Post-Quantum Cryptography (PQC)?",
+              "back": "Cryptographic algorithms (such as lattice-based or hash-based cryptography) designed to be secure against both classical and quantum computers running Shor's algorithm."
+            }
+          ],
+          "mindmap": {
+            "center": "Quantum Computing & Shor's Algorithm",
+            "branches": [
+              {
+                "label": "Mathematical Foundations",
+                "children": [
+                  "Reduction of factorization to period-finding",
+                  "Modular arithmetic and coprime integers",
+                  "Euler's totient and multiplicative groups"
+                ]
+              },
+              {
+                "label": "Quantum Subroutines",
+                "children": [
+                  "Superposition via Hadamard gates",
+                  "Modular exponentiation circuits",
+                  "Quantum Fourier Transform (QFT)"
+                ]
+              },
+              {
+                "label": "Classical Post-Processing",
+                "children": [
+                  "Continued fractions expansion algorithm",
+                  "Greatest Common Divisor (GCD) calculations",
+                  "Verification and retry logic for odd periods"
+                ]
+              },
+              {
+                "label": "Complexity & Performance",
+                "children": [
+                  "Polynomial time complexity O((log N)^3)",
+                  "Exponential speedup over General Number Field Sieve",
+                  "Qubit resource scaling requirements"
+                ]
+              },
+              {
+                "label": "Cryptographic Impact",
+                "children": [
+                  "Vulnerability of RSA and ECC",
+                  "Threat to digital signatures and key exchange",
+                  "Transition to Post-Quantum Cryptography (PQC)"
+                ]
+              },
+              {
+                "label": "Hardware & Implementation Challenges",
+                "children": [
+                  "Quantum decoherence and gate fidelity",
+                  "Fault-tolerant quantum error correction",
+                  "Scalable physical qubit architectures"
+                ]
+              }
+            ]
+          },
+          "createdAt": "2026-11-27T19:36:33.767Z"
+        }
+      ]
+    },
+    "user_a22fe91e-19e2-4dca-9ee2-caec29078a02": {
+      "uid": "user_a22fe91e-19e2-4dca-9ee2-caec29078a02",
+      "name": "Shivam Rai",
+      "email": "duplicate_test_1795808174604@brainspark.ai",
+      "passwordHash": "$2a$10$QJq3jgnYOO9J1m8dGr62ieQvGPVJ69gZwpSF.aA4nmV2KeLRtXbNC",
+      "profession": "Professional / Learner",
+      "goals": "Master AI tools and boost productivity",
+      "interests": "Technology, Learning, Innovation",
+      "createdAt": "2026-11-27T19:36:14.670Z",
+      "updatedAt": "2026-11-27T19:36:14.670Z",
+      "chatHistory": [],
+      "savedContent": [],
+      "uploadedPapers": [],
+      "studySessions": []
+    },
+    "user_b9edeb01-3743-4e5f-bbdd-3eed78572385": {
+      "uid": "user_b9edeb01-3743-4e5f-bbdd-3eed78572385",
+      "name": "Sign In Tester",
+      "email": "signin_test_1795808174676@brainspark.ai",
+      "passwordHash": "$2a$10$eWk20JQtvNlzxtg0guyu/e/Dlh5HSgWHdMFxE8zQwlX9NxeD2s582",
+      "profession": "Professional / Learner",
+      "goals": "Master AI tools and boost productivity",
+      "interests": "Technology, Learning, Innovation",
+      "createdAt": "2026-11-27T19:36:14.741Z",
+      "updatedAt": "2026-11-27T19:36:14.741Z",
+      "chatHistory": [],
+      "savedContent": [],
+      "uploadedPapers": [],
+      "studySessions": []
     }
   }
 }

@@ -7,10 +7,11 @@ export const config = {
   jwtSecret: process.env.JWT_SECRET || 'brainspark_super_secret_jwt_key_2025_secure_entropy_key',
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
   frontendUrl: process.env.FRONTEND_URL || 'http://localhost:3000',
+  mongodbUri: process.env.MONGODB_URI || '',
   gemini: {
     apiKey: process.env.GEMINI_API_KEY || '',
-    model: process.env.GEMINI_MODEL || 'gemini-1.5-pro',
-    fallbackModel: process.env.GEMINI_FALLBACK_MODEL || 'gemini-1.5-flash',
+    model: process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
+    fallbackModel: process.env.GEMINI_FALLBACK_MODEL || 'gemini-3.8-flash',
   },
   firebase: {
     projectId: process.env.FIREBASE_PROJECT_ID || '',

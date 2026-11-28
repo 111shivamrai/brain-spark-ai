@@ -13,6 +13,7 @@ const router = Router();
 router.use(verifyAuth);
 
 router.post('/send', sendMessage);
+router.get('/history', fetchHistory);
 router.get('/history/:uid', fetchHistory);
 router.delete('/clear/:uid', clearHistory);
 router.put('/profile', updateChatProfile);

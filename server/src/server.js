@@ -11,6 +11,7 @@ import { fileURLToPath } from 'url';
 
 import { config } from './config/env.js';
 import { logger } from './config/logger.js';
+import { connectDB, isMongoDBConnected } from './config/db.js';
 import { apiRateLimiter } from './middleware/rateLimiter.js';
 import { errorHandler } from './middleware/errorHandler.js';
 
@@ -87,7 +88,7 @@ app.get('/api/health', (req, res) => {
     version: '1.0.0',
     timestamp: new Date().toISOString(),
     geminiConfigured: Boolean(config.gemini.apiKey),
-    firebaseConfigured: Boolean(config.firebase.projectId),
+    database: isMongoDBConnected() ? 'MongoDB Atlas' : 'Persistent Local Datastore',
   });
 });
 
@@ -123,9 +124,11 @@ app.use(errorHandler);
 
 // Start Server
 if (process.env.NODE_ENV !== 'test') {
-  server.listen(config.port, () => {
-    logger.info(`⚡ BrainSpark AI Backend running on port ${config.port} [${config.nodeEnv}]`);
-    logger.info(`Health check available at http://localhost:${config.port}/api/health`);
+  connectDB().then(() => {
+    server.listen(config.port, () => {
+      logger.info(`⚡ BrainSpark AI Backend running on port ${config.port} [${config.nodeEnv}]`);
+      logger.info(`Health check available at http://localhost:${config.port}/api/health`);
+    });
   });
 }
 

@@ -1,7 +1,27 @@
 import { getFirestore, FieldValue } from '../config/firebase.js';
+import { isMongoDBConnected } from '../config/db.js';
+import { User } from '../models/User.model.js';
 import { logger } from '../config/logger.js';
 
 export const createUserProfile = async (uid, data) => {
+  if (isMongoDBConnected()) {
+    const newUser = await User.create({
+      uid,
+      name: data.name || 'Anonymous User',
+      email: data.email.toLowerCase(),
+      passwordHash: data.passwordHash || null,
+      profession: data.profession || 'Professional / Learner',
+      goals: data.goals || 'Expand knowledge and leverage AI productivity',
+      interests: data.interests || 'Artificial Intelligence, Science, Growth',
+      chatHistory: [],
+      savedContent: [],
+      uploadedPapers: [],
+      studySessions: [],
+    });
+    logger.info(`MongoDB user document created for uid: ${uid}`);
+    return newUser.toObject();
+  }
+
   const db = getFirestore();
   const userRef = db.collection('users').doc(uid);
 
@@ -22,11 +42,16 @@ export const createUserProfile = async (uid, data) => {
   };
 
   await userRef.set(newProfile);
-  logger.info(`Firestore user document created for uid: ${uid}`);
+  logger.info(`Persistent user document created for uid: ${uid}`);
   return newProfile;
 };
 
 export const getUserProfile = async (uid) => {
+  if (isMongoDBConnected()) {
+    const user = await User.findOne({ uid }).lean();
+    return user || null;
+  }
+
   const db = getFirestore();
   const doc = await db.collection('users').doc(uid).get();
   if (!doc.exists) {
@@ -36,6 +61,11 @@ export const getUserProfile = async (uid) => {
 };
 
 export const getUserByEmail = async (email) => {
+  if (isMongoDBConnected()) {
+    const user = await User.findOne({ email: email.toLowerCase() }).lean();
+    return user || null;
+  }
+
   const db = getFirestore();
   const usersRef = db.collection('users');
   const snapshot = await usersRef.get();
@@ -49,6 +79,15 @@ export const getUserByEmail = async (email) => {
 };
 
 export const updateUserProfile = async (uid, updates) => {
+  if (isMongoDBConnected()) {
+    const updated = await User.findOneAndUpdate(
+      { uid },
+      { $set: updates },
+      { new: true }
+    ).lean();
+    return updated;
+  }
+
   const db = getFirestore();
   const userRef = db.collection('users').doc(uid);
   const dataToUpdate = {
@@ -64,16 +103,21 @@ export const updateUserProfile = async (uid, updates) => {
 // ==========================================
 
 export const appendChatHistory = async (uid, message) => {
-  const db = getFirestore();
-  const userRef = db.collection('users').doc(uid);
   const entry = {
     id: message.id || `msg_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
-    role: message.role, // 'user' | 'assistant'
+    role: message.role,
     content: message.content,
     timestamp: message.timestamp || new Date().toISOString(),
     sentiment: message.sentiment || null,
   };
 
+  if (isMongoDBConnected()) {
+    await User.updateOne({ uid }, { $push: { chatHistory: entry } });
+    return entry;
+  }
+
+  const db = getFirestore();
+  const userRef = db.collection('users').doc(uid);
   await userRef.update({
     chatHistory: FieldValue.arrayUnion(entry),
     updatedAt: new Date().toISOString(),
@@ -85,11 +129,15 @@ export const appendChatHistory = async (uid, message) => {
 export const getChatHistory = async (uid, limitCount = 30) => {
   const profile = await getUserProfile(uid);
   if (!profile || !profile.chatHistory) return [];
-  const history = profile.chatHistory;
-  return history.slice(-limitCount);
+  return profile.chatHistory.slice(-limitCount);
 };
 
 export const clearChatHistory = async (uid) => {
+  if (isMongoDBConnected()) {
+    await User.updateOne({ uid }, { $set: { chatHistory: [] } });
+    return true;
+  }
+
   const db = getFirestore();
   const userRef = db.collection('users').doc(uid);
   await userRef.update({
@@ -104,8 +152,6 @@ export const clearChatHistory = async (uid) => {
 // ==========================================
 
 export const appendSavedContent = async (uid, contentItem) => {
-  const db = getFirestore();
-  const userRef = db.collection('users').doc(uid);
   const entry = {
     id: contentItem.id || `content_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
     type: contentItem.type,
@@ -117,6 +163,13 @@ export const appendSavedContent = async (uid, contentItem) => {
     createdAt: new Date().toISOString(),
   };
 
+  if (isMongoDBConnected()) {
+    await User.updateOne({ uid }, { $push: { savedContent: entry } });
+    return entry;
+  }
+
+  const db = getFirestore();
+  const userRef = db.collection('users').doc(uid);
   await userRef.update({
     savedContent: FieldValue.arrayUnion(entry),
     updatedAt: new Date().toISOString(),
@@ -131,6 +184,11 @@ export const getSavedContent = async (uid) => {
 };
 
 export const deleteSavedContent = async (uid, contentId) => {
+  if (isMongoDBConnected()) {
+    await User.updateOne({ uid }, { $pull: { savedContent: { id: contentId } } });
+    return true;
+  }
+
   const db = getFirestore();
   const profile = await getUserProfile(uid);
   if (!profile) return false;
@@ -148,8 +206,6 @@ export const deleteSavedContent = async (uid, contentId) => {
 // ==========================================
 
 export const appendUploadedPaper = async (uid, paperItem) => {
-  const db = getFirestore();
-  const userRef = db.collection('users').doc(uid);
   const entry = {
     id: paperItem.id || `paper_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
     fileName: paperItem.fileName,
@@ -161,6 +217,13 @@ export const appendUploadedPaper = async (uid, paperItem) => {
     createdAt: new Date().toISOString(),
   };
 
+  if (isMongoDBConnected()) {
+    await User.updateOne({ uid }, { $push: { uploadedPapers: entry } });
+    return entry;
+  }
+
+  const db = getFirestore();
+  const userRef = db.collection('users').doc(uid);
   await userRef.update({
     uploadedPapers: FieldValue.arrayUnion(entry),
     updatedAt: new Date().toISOString(),
@@ -170,6 +233,15 @@ export const appendUploadedPaper = async (uid, paperItem) => {
 };
 
 export const updatePaperSummary = async (uid, paperId, summary) => {
+  if (isMongoDBConnected()) {
+    await User.updateOne(
+      { uid, 'uploadedPapers.id': paperId },
+      { $set: { 'uploadedPapers.$.summary': summary } }
+    );
+    const updated = await getUserProfile(uid);
+    return updated?.uploadedPapers?.find((p) => p.id === paperId);
+  }
+
   const db = getFirestore();
   const profile = await getUserProfile(uid);
   if (!profile) return null;
@@ -201,6 +273,11 @@ export const getUploadedPaperById = async (uid, paperId) => {
 };
 
 export const deleteUploadedPaper = async (uid, paperId) => {
+  if (isMongoDBConnected()) {
+    await User.updateOne({ uid }, { $pull: { uploadedPapers: { id: paperId } } });
+    return true;
+  }
+
   const db = getFirestore();
   const profile = await getUserProfile(uid);
   if (!profile) return false;
@@ -218,8 +295,6 @@ export const deleteUploadedPaper = async (uid, paperId) => {
 // ==========================================
 
 export const appendStudySession = async (uid, sessionItem) => {
-  const db = getFirestore();
-  const userRef = db.collection('users').doc(uid);
   const entry = {
     id: sessionItem.id || `study_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
     topic: sessionItem.topic,
@@ -230,6 +305,13 @@ export const appendStudySession = async (uid, sessionItem) => {
     createdAt: new Date().toISOString(),
   };
 
+  if (isMongoDBConnected()) {
+    await User.updateOne({ uid }, { $push: { studySessions: entry } });
+    return entry;
+  }
+
+  const db = getFirestore();
+  const userRef = db.collection('users').doc(uid);
   await userRef.update({
     studySessions: FieldValue.arrayUnion(entry),
     updatedAt: new Date().toISOString(),
@@ -239,6 +321,15 @@ export const appendStudySession = async (uid, sessionItem) => {
 };
 
 export const updateStudySessionScore = async (uid, sessionId, quizScore) => {
+  if (isMongoDBConnected()) {
+    await User.updateOne(
+      { uid, 'studySessions.id': sessionId },
+      { $set: { 'studySessions.$.quizScore': quizScore } }
+    );
+    const updated = await getUserProfile(uid);
+    return updated?.studySessions?.find((s) => s.id === sessionId);
+  }
+
   const db = getFirestore();
   const profile = await getUserProfile(uid);
   if (!profile) return null;
@@ -265,6 +356,11 @@ export const getStudySessions = async (uid) => {
 };
 
 export const deleteStudySession = async (uid, sessionId) => {
+  if (isMongoDBConnected()) {
+    await User.updateOne({ uid }, { $pull: { studySessions: { id: sessionId } } });
+    return true;
+  }
+
   const db = getFirestore();
   const profile = await getUserProfile(uid);
   if (!profile) return false;
