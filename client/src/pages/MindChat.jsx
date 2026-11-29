@@ -58,7 +58,8 @@ export const MindChat = () => {
     loadChatHistory();
 
     // Setup socket
-    const socket = io({
+    const socketBase = import.meta.env.VITE_SOCKET_URL || (import.meta.env.VITE_API_BASE_URL ? import.meta.env.VITE_API_BASE_URL.replace(/\/api\/?$/, '') : '');
+    const socket = io(socketBase || undefined, {
       auth: { token },
       transports: ['websocket', 'polling'],
     });
