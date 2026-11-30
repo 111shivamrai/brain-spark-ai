@@ -17,6 +17,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
+import { API_BASE_URL } from '../utils/api.js';
 import {
   apiUploadPaper,
   apiAnalyzePaper,
@@ -78,7 +79,7 @@ export const PaperBrainView = () => {
     setCurrentPaperId(paperId);
     setQaHistory([]);
     try {
-      const res = await fetch(`/api/paper/summary/${paperId}`, {
+      const res = await fetch(`${API_BASE_URL}/paper/summary/${paperId}`, {
         headers: { Authorization: `Bearer ${localStorage.getItem('brainspark_token')}` },
       });
       const data = await res.json();

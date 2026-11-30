@@ -1,4 +1,4 @@
-const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
+import { API_BASE_URL as API_BASE } from '../utils/api.js';
 
 const getHeaders = (isMultipart = false) => {
   const token = localStorage.getItem('brainspark_token');

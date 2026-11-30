@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { apiGetChatHistory, apiClearChatHistory } from '../services/api.js';
+import { API_BASE_URL, BACKEND_ORIGIN } from '../utils/api.js';
 
 export const MindChatView = ({ onOpenProfile }) => {
   const { user, token } = useAuth();
@@ -54,8 +55,7 @@ export const MindChatView = ({ onOpenProfile }) => {
     loadHistory();
 
     // Establish real-time streaming socket connection
-    const socketBase = import.meta.env.VITE_SOCKET_URL || (import.meta.env.VITE_API_BASE_URL ? import.meta.env.VITE_API_BASE_URL.replace(/\/api\/?$/, '') : '');
-    const socket = io(socketBase || undefined, {
+    const socket = io(BACKEND_ORIGIN || undefined, {
       auth: { token },
       transports: ['websocket', 'polling'],
     });
@@ -136,7 +136,7 @@ export const MindChatView = ({ onOpenProfile }) => {
       });
     } else {
       // Fallback to HTTP endpoint if socket is reconnecting
-      fetch('/api/chat/send', {
+      fetch(`${API_BASE_URL}/chat/send`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

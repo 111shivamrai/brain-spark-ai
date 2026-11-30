@@ -1,7 +1,24 @@
 import axios from 'axios';
 
+const isProd =
+  typeof window !== 'undefined' &&
+  window.location.hostname !== 'localhost' &&
+  window.location.hostname !== '127.0.0.1';
+
+export const BACKEND_ORIGIN =
+  import.meta.env.VITE_SOCKET_URL ||
+  (import.meta.env.VITE_API_BASE_URL
+    ? import.meta.env.VITE_API_BASE_URL.replace(/\/api\/?$/, '')
+    : isProd
+      ? 'https://brain-spark-ai.onrender.com'
+      : '');
+
+export const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL ||
+  (isProd ? 'https://brain-spark-ai.onrender.com/api' : '/api');
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || '/api',
+  baseURL: API_BASE_URL,
   headers: {
     'Content-Type': 'application/json',
   },

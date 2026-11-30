@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import axios from 'axios';
+import api from '../utils/api.js';
 import toast from 'react-hot-toast';
 
 export const useAuthStore = create(
@@ -22,7 +22,7 @@ export const useAuthStore = create(
       login: async (email, password) => {
         set({ isLoading: true });
         try {
-          const res = await axios.post('/api/auth/signin', { email, password });
+          const res = await api.post('/auth/signin', { email, password });
           if (res.data.success && res.data.token) {
             set({ user: res.data.user, token: res.data.token, isLoading: false });
             localStorage.setItem('brainspark_token', res.data.token);
@@ -41,7 +41,7 @@ export const useAuthStore = create(
       signup: async (formData) => {
         set({ isLoading: true });
         try {
-          const res = await axios.post('/api/auth/signup', formData);
+          const res = await api.post('/auth/signup', formData);
           if (res.data.success && res.data.token) {
             set({ user: res.data.user, token: res.data.token, isLoading: false });
             localStorage.setItem('brainspark_token', res.data.token);
@@ -60,7 +60,7 @@ export const useAuthStore = create(
       googleAuth: async (googlePayload) => {
         set({ isLoading: true });
         try {
-          const res = await axios.post('/api/auth/google', googlePayload);
+          const res = await api.post('/auth/google', googlePayload);
           if (res.data.success && res.data.token) {
             set({ user: res.data.user, token: res.data.token, isLoading: false });
             localStorage.setItem('brainspark_token', res.data.token);
@@ -86,7 +86,7 @@ export const useAuthStore = create(
         const token = get().token || localStorage.getItem('brainspark_token');
         if (!token) return;
         try {
-          const res = await axios.get('/api/auth/me', {
+          const res = await api.get('/auth/me', {
             headers: { Authorization: `Bearer ${token}` },
           });
           if (res.data.success && res.data.user) {
@@ -102,7 +102,7 @@ export const useAuthStore = create(
       updateProfile: async (updates) => {
         const token = get().token || localStorage.getItem('brainspark_token');
         try {
-          const res = await axios.put('/api/auth/profile', updates, {
+          const res = await api.put('/auth/profile', updates, {
             headers: { Authorization: `Bearer ${token}` },
           });
           if (res.data.success && res.data.user) {

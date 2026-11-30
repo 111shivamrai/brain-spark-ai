@@ -16,7 +16,7 @@ import {
   ChevronLeft,
 } from 'lucide-react';
 import { useAuthStore } from '../store/useAuthStore.js';
-import api from '../utils/api.js';
+import api, { BACKEND_ORIGIN } from '../utils/api.js';
 import toast from 'react-hot-toast';
 
 export const MindChat = () => {
@@ -58,8 +58,7 @@ export const MindChat = () => {
     loadChatHistory();
 
     // Setup socket
-    const socketBase = import.meta.env.VITE_SOCKET_URL || (import.meta.env.VITE_API_BASE_URL ? import.meta.env.VITE_API_BASE_URL.replace(/\/api\/?$/, '') : '');
-    const socket = io(socketBase || undefined, {
+    const socket = io(BACKEND_ORIGIN || undefined, {
       auth: { token },
       transports: ['websocket', 'polling'],
     });
