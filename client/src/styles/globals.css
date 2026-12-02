@@ -15,21 +15,16 @@
     font-size: 15px;
     line-height: 1.75;
     overflow-x: hidden;
-    transition: background-color 0.25s ease, color 0.25s ease;
-  }
-  .light body {
-    font-size: 16px;
-    letter-spacing: 0.015em;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Space Grotesk', sans-serif;
-    letter-spacing: -0.02em;
   }
 }
 
-/* Surface Cards — Dark uses depth layers, Light uses crisp editorial shadows (no blur) */
+/* Surfaces & Cards — Zero glassmorphism, zero backdrop-filter */
 .surface-card {
-  background-color: var(--bg-2);
+  background-color: var(--surface-1);
   border: 1px solid var(--color-border);
   box-shadow: var(--card-shadow);
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
@@ -45,12 +40,14 @@
 .btn-primary {
   background-color: var(--color-primary);
   color: #FFFFFF;
+  border-radius: 7px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
   transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
 .btn-primary:hover:not(:disabled) {
   background-color: var(--color-primary-hover);
   transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(124, 111, 255, 0.28);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
 }
 .btn-primary:active:not(:disabled) {
   transform: translateY(0);
@@ -59,49 +56,62 @@
 .btn-ghost {
   background-color: transparent;
   border: 1px solid var(--color-border);
-  color: var(--color-text-secondary);
-  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  color: var(--color-text-primary);
+  border-radius: 7px;
+  transition: border-color 0.15s ease, color 0.15s ease;
 }
 .btn-ghost:hover:not(:disabled) {
   border-color: var(--color-primary);
   color: var(--color-primary);
 }
 
-/* Animated Underline Link */
+/* Animated Underline Link (scaleX from left) */
 .link-underline {
   position: relative;
   display: inline-block;
-  transition: color 0.2s ease;
+  transition: color 0.15s ease;
 }
 .link-underline::after {
   content: '';
   position: absolute;
   left: 0;
   bottom: -2px;
-  width: 0%;
+  width: 100%;
   height: 1.5px;
   background-color: var(--color-primary);
-  transition: width 0.2s ease;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s ease;
+}
+.link-underline:hover {
+  color: var(--color-primary);
 }
 .link-underline:hover::after {
-  width: 100%;
+  transform: scaleX(1);
 }
 
 /* Input Micro-interactions */
 .input-field {
-  background-color: var(--bg-3);
+  background-color: var(--surface-2);
   border: 1px solid var(--color-border);
   color: var(--color-text-primary);
-  border-radius: 10px;
+  border-radius: 6px;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.light .input-field {
+  background-color: var(--surface-1);
+}
+.input-field::placeholder {
+  color: var(--color-text-muted);
 }
 .input-field:focus {
   outline: none;
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(124, 111, 255, 0.15);
+  border-color: #2563EB;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
 .input-error {
-  border-color: #EF4444 !important;
+  border-color: #E11D48 !important;
+  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.1) !important;
   animation: shake 0.3s ease;
 }
 
@@ -110,21 +120,6 @@
   25% { transform: translateX(-4px); }
   50% { transform: translateX(4px); }
   75% { transform: translateX(-3px); }
-}
-
-@keyframes drift {
-  0% { transform: translateY(0px); }
-  100% { transform: translateY(-8px); }
-}
-
-.animate-drift-1 {
-  animation: drift 4s ease-in-out infinite alternate;
-}
-.animate-drift-2 {
-  animation: drift 4.5s ease-in-out 0.6s infinite alternate;
-}
-.animate-drift-3 {
-  animation: drift 5s ease-in-out 1.2s infinite alternate;
 }
 
 /* Typing dots stagger */
@@ -138,20 +133,13 @@
 
 /* Skeleton Shimmer */
 .skeleton {
-  background: linear-gradient(90deg, var(--bg-2) 25%, var(--bg-3) 50%, var(--bg-2) 75%);
+  background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface-3) 50%, var(--surface-2) 75%);
   background-size: 200% 100%;
-  animation: skeleton-loading 1.5s ease infinite;
+  animation: skeleton-loading 1.4s ease infinite;
 }
 @keyframes skeleton-loading {
   0% { background-position: 200% 0; }
   100% { background-position: -200% 0; }
-}
-
-/* Gradient Text */
-.gradient-text {
-  background: var(--hero-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
 }
 
 /* Custom Scrollbars */
@@ -193,7 +181,7 @@
 .markdown-body h1, .markdown-body h2 {
   font-family: 'Space Grotesk', sans-serif;
   color: var(--color-text-primary);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 20px;
   margin-top: 1.5rem;
   margin-bottom: 0.75rem;
@@ -201,7 +189,7 @@
 .markdown-body h3 {
   font-family: 'Space Grotesk', sans-serif;
   color: var(--color-text-primary);
-  font-weight: 600;
+  font-weight: 500;
   font-size: 17px;
   margin-top: 1.25rem;
   margin-bottom: 0.5rem;
@@ -210,17 +198,17 @@
   margin-bottom: 0.9rem;
 }
 .markdown-body code {
-  background: var(--code-bg);
-  color: var(--color-primary);
+  background: var(--surface-3);
+  color: var(--color-text-primary);
   padding: 0.15rem 0.4rem;
-  border-radius: 0.375rem;
+  border-radius: 4px;
   font-family: 'JetBrains Mono', monospace;
   font-size: 13px;
 }
 .markdown-body pre {
-  background: var(--bg-1);
+  background: var(--surface-2);
   border: 1px solid var(--color-border);
-  border-radius: 0.75rem;
+  border-radius: 8px;
   padding: 1rem;
   overflow-x: auto;
   margin: 1rem 0;
@@ -233,7 +221,7 @@
   margin-bottom: 0.4rem;
 }
 .markdown-body blockquote {
-  border-left: 3px solid var(--color-primary);
+  border-left: 3px solid var(--color-teal);
   padding-left: 1rem;
   margin: 1rem 0;
   color: var(--color-text-secondary);

@@ -1,69 +1,59 @@
 :root, .dark {
   --bg-0: #07070C;
-  --bg-1: #0C0C15;
-  --bg-2: #131320;
-  --bg-3: #1A1A2C;
+  --surface-1: #0D0D18;
+  --surface-2: #121220;
+  --surface-3: #191930;
 
   --color-bg: #07070C;
-  --color-surface: #0C0C15;
-  --color-card: #131320;
-  --color-input: #1A1A2C;
+  --color-surface: #0D0D18;
+  --color-card: #121220;
+  --color-input: #121220;
 
   --color-border: rgba(255, 255, 255, 0.06);
-  --color-border-hover: rgba(124, 111, 255, 0.3);
-  --color-border-active: rgba(124, 111, 255, 0.6);
+  --color-border-hover: rgba(255, 255, 255, 0.11);
+  --color-border-active: #2563EB;
 
-  --color-primary: #7C6FFF;
-  --color-primary-hover: #6B5CE7;
-  --color-secondary: #00D8FF;
-  --color-accent: #FF6B9D;
-  --color-success: #00E5A0;
-  --color-warning: #F59E0B;
+  --color-primary: #2563EB;
+  --color-primary-hover: #1D4ED8;
+  --color-teal: #0D9488;
+  --color-amber: #D97706;
+  --color-rose: #E11D48;
+  --color-success: #059669;
 
-  --color-text-primary: #F0F0FF;
+  --color-text-primary: #EEEEFF;
   --color-text-secondary: #7A7A9A;
-  --color-text-muted: #4A4A6A;
+  --color-text-muted: #4A4A66;
 
-  --code-bg: rgba(124, 111, 255, 0.1);
-  --tag-bg: rgba(0, 216, 255, 0.08);
-  --color-glass: #131320;
-  --color-glow: rgba(124, 111, 255, 0.12);
-  --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-  --card-hover-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(124, 111, 255, 0.2);
-  --hero-gradient: linear-gradient(135deg, #7C6FFF, #00D8FF);
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  --card-hover-shadow: 0 4px 20px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(37, 99, 235, 0.3);
 }
 
 .light {
   --bg-0: #FAFAFA;
-  --bg-1: #F3F3FA;
-  --bg-2: #FFFFFF;
-  --bg-3: #F8F8FF;
+  --surface-1: #FFFFFF;
+  --surface-2: #F4F4FA;
+  --surface-3: #ECEEF8;
 
   --color-bg: #FAFAFA;
-  --color-surface: #F3F3FA;
+  --color-surface: #FFFFFF;
   --color-card: #FFFFFF;
-  --color-input: #F8F8FF;
+  --color-input: #ECEEF8;
 
   --color-border: #E2E2EE;
-  --color-border-hover: #B8B4F0;
-  --color-border-active: #7C6FFF;
+  --color-border-hover: #B8B8D8;
+  --color-border-active: #2563EB;
 
-  --color-primary: #5B52E8;
-  --color-primary-hover: #4B42D6;
-  --color-secondary: #2B6CB0;
-  --color-accent: #E05A5A;
-  --color-success: #2D7D46;
-  --color-warning: #B45309;
+  --color-primary: #2563EB;
+  --color-primary-hover: #1D4ED8;
+  --color-teal: #0D9488;
+  --color-amber: #D97706;
+  --color-rose: #E11D48;
+  --color-success: #059669;
 
-  --color-text-primary: #111128;
+  --color-text-primary: #0F0F1E;
   --color-text-secondary: #4A4A70;
-  --color-text-muted: #8888A8;
+  --color-text-muted: #9090A8;
 
-  --code-bg: #EFEFFE;
-  --tag-bg: #EBF5FF;
-  --color-glass: #FFFFFF;
-  --color-glow: rgba(91, 82, 232, 0.08);
-  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 4px 16px rgba(0, 0, 0, 0.04);
-  --card-hover-shadow: 0 4px 24px rgba(0, 0, 0, 0.12), 0 1px 4px rgba(0, 0, 0, 0.08);
-  --hero-gradient: linear-gradient(135deg, #5B52E8, #2B6CB0);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 2px 8px rgba(0, 0, 0, 0.04);
+  --card-hover-shadow: 0 4px 16px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.06);
 }
