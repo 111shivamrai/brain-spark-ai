@@ -4,25 +4,13 @@ import { motion } from 'framer-motion';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import {
-  Brain,
-  Zap,
+  MessageSquare,
   SendHorizontal,
   Trash2,
-  Copy,
-  Check,
 } from 'lucide-react';
 import { useAuthStore } from '../store/useAuthStore.js';
 import api, { BACKEND_ORIGIN } from '../utils/api.js';
 import toast from 'react-hot-toast';
-
-const SUGGESTION_CHIPS = [
-  'What skills should I focus on this month?',
-  'Give me a weekly productivity plan',
-  'How can I communicate technical ideas better?',
-  'What habits should I build over 30 days?',
-  'Help me prepare for a job interview',
-  'Recommend 3 books based on my goals',
-];
 
 export const MindChat = () => {
   const { user, token } = useAuthStore();
@@ -30,10 +18,18 @@ export const MindChat = () => {
   const [loadingHistory, setLoadingHistory] = useState(true);
   const [inputValue, setInputValue] = useState('');
   const [isStreaming, setIsStreaming] = useState(false);
-  const [copiedId, setCopiedId] = useState(null);
 
   const socketRef = useRef(null);
   const messagesEndRef = useRef(null);
+
+  const suggestions = [
+    'What should I focus on this month?',
+    'Give me a 7-day productivity plan',
+    'How can I improve professionally?',
+    'What habits should I build?',
+    `Help me prepare for ${user?.goals ? user.goals.slice(0, 28) : 'my next milestone'}`,
+    'Recommend something based on my interests',
+  ];
 
   useEffect(() => {
     if (!user?.uid) {
@@ -155,44 +151,36 @@ export const MindChat = () => {
     }
   };
 
-  const handleCopy = (content, id) => {
-    navigator.clipboard.writeText(content);
-    setCopiedId(id);
-    setTimeout(() => setCopiedId(null), 2000);
-  };
-
   const formatTime = (ts) => {
     if (!ts) return '';
     return new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   };
 
-  const firstName = user?.name ? user.name.split(' ')[0] : 'there';
-
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3 }}
+      transition={{ duration: 0.25, ease: 'easeOut' }}
       className="h-[calc(100vh-4rem)] md:h-screen flex flex-col bg-theme-bg"
     >
-      {/* Header Bar */}
-      <header className="h-16 px-5 sm:px-8 border-b border-theme-border flex items-center justify-between shrink-0 bg-theme-bg">
+      {/* Top Bar */}
+      <header className="h-[60px] px-5 sm:px-8 border-b border-theme-border flex items-center justify-between shrink-0 bg-theme-bg">
         <div className="flex items-center space-x-2.5">
-          <Brain className="w-5 h-5 text-theme-primary" />
-          <h1 className="font-heading font-semibold text-[18px] text-theme-text">
+          <MessageSquare className="w-4 h-4 text-[#2563EB]" />
+          <h1 className="font-heading font-semibold text-[16px] text-theme-text">
             MindChat
           </h1>
         </div>
 
         <div className="flex items-center space-x-3">
-          <span className="px-3 py-1 rounded-full text-[12px] font-medium bg-theme-codeBg text-theme-primary">
-            Personalized to {firstName}
+          <span className="px-2.5 py-1 rounded-[4px] text-[11px] font-medium bg-theme-s2 border border-theme-border text-theme-textSecondary">
+            Personalized to {user?.profession || 'your profile'}
           </span>
           {messages.length > 0 && (
             <button
               type="button"
               onClick={handleClearHistory}
-              className="p-2 rounded-lg text-theme-textSecondary hover:text-[#FF6B9D] transition-colors"
+              className="p-1.5 rounded-[6px] text-theme-textSecondary hover:text-[#E11D48] transition-colors"
               title="Clear chat history"
             >
               <Trash2 className="w-4 h-4" />
@@ -201,29 +189,34 @@ export const MindChat = () => {
         </div>
       </header>
 
-      {/* Chat Messages Area */}
+      {/* Chat Area */}
       <div className="flex-1 overflow-y-auto px-4 sm:px-8 py-6">
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-[760px] mx-auto h-full">
           {loadingHistory ? (
             <div className="space-y-4">
-              <div className="h-14 w-2/3 rounded-2xl skeleton ml-auto" />
-              <div className="h-24 w-3/4 rounded-2xl skeleton" />
-              <div className="h-12 w-1/2 rounded-2xl skeleton ml-auto" />
+              <div className="h-12 w-2/3 rounded-[10px] skeleton ml-auto" />
+              <div className="h-24 w-3/4 rounded-[10px] skeleton" />
+              <div className="h-12 w-1/2 rounded-[10px] skeleton ml-auto" />
             </div>
           ) : messages.length === 0 ? (
-            /* Empty State with 3x2 Suggestion Chips */
-            <div className="py-12 sm:py-20 text-center space-y-8">
-              <h2 className="font-heading font-semibold text-[20px] text-theme-text max-w-md mx-auto leading-snug">
-                Hi {firstName}. I know your goals and your past conversations. What&apos;s on your mind?
-              </h2>
+            /* Empty State */
+            <div className="h-full flex flex-col items-center justify-center text-center py-12">
+              <MessageSquare className="w-8 h-8 text-theme-textMuted mb-4" />
+              <h3 className="font-heading font-semibold text-[20px] text-theme-text">
+                Start a conversation
+              </h3>
+              <p className="mt-2 text-[14px] text-theme-textSecondary max-w-md leading-[1.7]">
+                MindChat knows your profession and goals. Ask for advice, a plan, or anything on
+                your mind.
+              </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-left">
-                {SUGGESTION_CHIPS.map((chip) => (
+              <div className="mt-6 flex flex-wrap justify-center gap-2 max-w-2xl">
+                {suggestions.map((chip) => (
                   <button
                     key={chip}
                     type="button"
                     onClick={() => handleSendMessage(chip)}
-                    className="px-4 py-3 rounded-[20px] bg-theme-bg2 border border-theme-border text-[13px] font-medium text-theme-text hover:border-theme-primary transition-colors text-left leading-snug"
+                    className="bg-theme-s2 light:bg-white border border-theme-border hover:border-[#2563EB] text-[13px] font-medium text-theme-text px-[14px] py-[6px] rounded-full transition-colors"
                   >
                     {chip}
                   </button>
@@ -231,7 +224,7 @@ export const MindChat = () => {
               </div>
             </div>
           ) : (
-            <div className="space-y-6">
+            <div className="space-y-4 pb-4">
               {messages.map((msg) => {
                 const isUser = msg.role === 'user';
                 return (
@@ -240,47 +233,20 @@ export const MindChat = () => {
                     className={`flex flex-col ${isUser ? 'items-end' : 'items-start'}`}
                   >
                     {isUser ? (
-                      <div className="max-w-[70%]">
-                        <div className="bg-theme-primary text-white px-[18px] py-[14px] rounded-[16px] rounded-br-[4px] text-[15px] leading-relaxed">
+                      <div className="max-w-[72%]">
+                        <div className="bg-[#2563EB] text-white px-[14px] py-[10px] rounded-[10px_10px_2px_10px] text-[15px] leading-[1.7]">
                           {msg.content}
                         </div>
-                        <p className="text-[11px] text-theme-textSecondary text-right mt-1.5">
+                        <p className="text-[11px] text-theme-textMuted text-right mt-1">
                           {formatTime(msg.timestamp)}
                         </p>
                       </div>
                     ) : (
-                      <div className="flex items-start space-x-2.5 max-w-[85%] group">
-                        <div className="w-6 h-6 rounded-full bg-theme-codeBg flex items-center justify-center shrink-0 mt-1">
-                          <Zap className="w-3 h-3 text-theme-primary" />
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <div className="bg-theme-bg2 border border-theme-border px-[18px] py-[14px] rounded-[16px] rounded-bl-[4px] text-theme-text markdown-body">
-                            <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                              {msg.content}
-                            </ReactMarkdown>
-                          </div>
-                          <div className="flex items-center space-x-3 mt-1.5">
-                            <span className="text-[11px] text-theme-textSecondary">
-                              {formatTime(msg.timestamp)}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => handleCopy(msg.content, msg.id)}
-                              className="opacity-0 group-hover:opacity-100 text-[11px] text-theme-textSecondary hover:text-theme-primary inline-flex items-center space-x-1 transition-opacity"
-                            >
-                              {copiedId === msg.id ? (
-                                <>
-                                  <Check className="w-3 h-3" />
-                                  <span>Copied</span>
-                                </>
-                              ) : (
-                                <>
-                                  <Copy className="w-3 h-3" />
-                                  <span>Copy</span>
-                                </>
-                              )}
-                            </button>
-                          </div>
+                      <div className="max-w-[72%]">
+                        <div className="bg-theme-s2 text-theme-text px-[14px] py-[10px] rounded-[10px_10px_10px_2px] text-[15px] markdown-body">
+                          <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                            {msg.content}
+                          </ReactMarkdown>
                         </div>
                       </div>
                     )}
@@ -288,16 +254,13 @@ export const MindChat = () => {
                 );
               })}
 
-              {/* Typing Indicator (3 dots with staggered scale animation) */}
+              {/* Typing Indicator */}
               {isStreaming && messages[messages.length - 1]?.role === 'user' && (
-                <div className="flex items-start space-x-2.5">
-                  <div className="w-6 h-6 rounded-full bg-theme-codeBg flex items-center justify-center shrink-0 mt-1">
-                    <Zap className="w-3 h-3 text-theme-primary" />
-                  </div>
-                  <div className="bg-theme-bg2 border border-theme-border px-4 py-3.5 rounded-[16px] rounded-bl-[4px] flex items-center space-x-1.5">
-                    <span className="w-2 h-2 rounded-full bg-theme-primary typing-dot-1" />
-                    <span className="w-2 h-2 rounded-full bg-theme-primary typing-dot-2" />
-                    <span className="w-2 h-2 rounded-full bg-theme-primary typing-dot-3" />
+                <div className="flex items-start">
+                  <div className="bg-theme-s2 px-[14px] py-[12px] rounded-[10px_10px_10px_2px] flex items-center space-x-1.5">
+                    <span className="w-2 h-2 rounded-full bg-[#2563EB] typing-dot-1" />
+                    <span className="w-2 h-2 rounded-full bg-[#2563EB] typing-dot-2" />
+                    <span className="w-2 h-2 rounded-full bg-[#2563EB] typing-dot-3" />
                   </div>
                 </div>
               )}
@@ -309,13 +272,13 @@ export const MindChat = () => {
       </div>
 
       {/* Bottom Input Bar */}
-      <div className="border-t border-theme-border bg-theme-bg px-4 sm:px-8 py-4 shrink-0">
+      <div className="border-t border-theme-border bg-theme-bg p-4 shrink-0">
         <form
           onSubmit={(e) => {
             e.preventDefault();
             handleSendMessage();
           }}
-          className="max-w-3xl mx-auto flex items-center space-x-3"
+          className="max-w-[760px] mx-auto flex items-center space-x-2.5"
         >
           <input
             type="text"
@@ -323,12 +286,12 @@ export const MindChat = () => {
             onChange={(e) => setInputValue(e.target.value)}
             placeholder="Ask anything..."
             disabled={isStreaming}
-            className="input-field flex-1 px-4 py-2.5 rounded-[12px] text-[15px]"
+            className="input-field flex-1 px-[14px] py-[12px] text-[15px]"
           />
           <button
             type="submit"
             disabled={!inputValue.trim() || isStreaming}
-            className="btn-primary w-10 h-10 rounded-[10px] flex items-center justify-center shrink-0 disabled:opacity-40 disabled:cursor-not-allowed"
+            className="w-9 h-9 rounded-[6px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white flex items-center justify-center shrink-0 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
             aria-label="Send message"
           >
             <SendHorizontal className="w-4 h-4" />
