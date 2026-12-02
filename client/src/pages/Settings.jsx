@@ -1,18 +1,11 @@
 import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
-  User,
-  Briefcase,
-  Target,
-  Compass,
-  Palette,
-  Shield,
   Download,
   Trash2,
-  Save,
-  CheckCircle,
-  Sun,
-  Moon,
-  Key,
+  AlertTriangle,
+  Check,
+  KeyRound,
 } from 'lucide-react';
 import { useAuthStore } from '../store/useAuthStore.js';
 import { useThemeStore } from '../store/useThemeStore.js';
@@ -21,13 +14,16 @@ import toast from 'react-hot-toast';
 
 export const Settings = () => {
   const { user, updateProfile, logout } = useAuthStore();
-  const { theme, toggleTheme, setTheme } = useThemeStore();
+  const { theme, setTheme } = useThemeStore();
 
   const [name, setName] = useState('');
   const [profession, setProfession] = useState('');
   const [goals, setGoals] = useState('');
   const [interests, setInterests] = useState('');
   const [isSaving, setIsSaving] = useState(false);
+
+  // Destructive confirmation modal: null | 'clear_chats' | 'delete_account'
+  const [confirmAction, setConfirmAction] = useState(null);
 
   useEffect(() => {
     if (user) {
@@ -42,13 +38,8 @@ export const Settings = () => {
     e.preventDefault();
     setIsSaving(true);
     try {
-      await updateProfile({
-        name,
-        profession,
-        goals,
-        interests,
-      });
-    } catch (e) {
+      await updateProfile({ name, profession, goals, interests });
+    } catch {
       // Handled in store
     } finally {
       setIsSaving(false);
@@ -65,46 +56,67 @@ export const Settings = () => {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `brainspark_backup_${user.uid}.json`;
+      a.download = `brainspark_data_${user.uid}.json`;
       document.body.appendChild(a);
       a.click();
       a.remove();
-      toast.success('Your complete data archive has been downloaded!');
-    } catch (e) {
-      toast.error('Failed to export data');
+      toast.success('JSON export downloaded.');
+    } catch {
+      toast.error('Could not export your data.');
     }
   };
 
-  const handleClearAllChats = async () => {
-    if (!window.confirm('Delete all your MindChat history permanently?')) return;
-    try {
-      await api.delete(`/chat/clear/${user.uid}`);
-      toast.success('All chat records deleted from Firestore.');
-    } catch (e) {
-      toast.error('Failed to clear chat history');
+  const handleConfirmDestructive = async () => {
+    if (confirmAction === 'clear_chats') {
+      try {
+        await api.delete(`/chat/clear/${user.uid}`);
+        toast.success('All MindChat messages deleted.');
+      } catch {
+        toast.error('Failed to clear chat history.');
+      }
+    } else if (confirmAction === 'delete_account') {
+      logout();
+      toast.success('Signed out. Contact support to purge cloud records.');
     }
+    setConfirmAction(null);
   };
+
+  const initials = name
+    ? name
+        .split(' ')
+        .map((n) => n[0])
+        .join('')
+        .slice(0, 2)
+        .toUpperCase()
+    : 'SR';
 
   return (
-    <div className="space-y-8 max-w-4xl mx-auto pb-12">
-      {/* Header */}
-      <div className="glass-card p-6 rounded-2xl border border-theme-border">
-        <h2 className="text-2xl font-heading font-extrabold text-theme-text">System & Account Settings</h2>
-        <p className="text-xs text-theme-textSecondary mt-1">
-          Configure your personal AI advisor preferences, appearance, and data governance.
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.3 }}
+      className="max-w-3xl mx-auto px-5 sm:px-8 py-8 sm:py-10 space-y-10"
+    >
+      <div>
+        <h1 className="font-heading font-bold text-[24px] text-theme-text">Settings</h1>
+        <p className="text-[14px] text-theme-textSecondary mt-1">
+          Update what MindChat knows about you, switch themes, or export your data.
         </p>
       </div>
 
-      {/* SECTION 1: PROFILE PREFERENCES */}
-      <div className="glass-card p-6 sm:p-8 rounded-2xl border border-theme-border space-y-6">
-        <div className="flex items-center space-x-3 pb-3 border-b border-theme-border">
-          <div className="w-8 h-8 rounded-xl bg-theme-primary/10 text-theme-primary flex items-center justify-center">
-            <User className="w-4 h-4" />
+      {/* 1. PROFILE */}
+      <section className="surface-card rounded-2xl p-6 sm:p-8 space-y-6">
+        <div className="flex items-center space-x-4 pb-5 border-b border-theme-border">
+          <div
+            className="w-12 h-12 rounded-full flex items-center justify-center text-white font-semibold text-base shrink-0"
+            style={{ background: 'linear-gradient(135deg, #7C6FFF, #00D8FF)' }}
+          >
+            {initials}
           </div>
           <div>
-            <h3 className="font-heading font-bold text-base text-theme-text">1. Advisor Profile & Context</h3>
-            <p className="text-[11px] text-theme-textSecondary">
-              MindChat injects these parameters into its Gemini system prompt.
+            <h2 className="font-heading font-semibold text-[18px] text-theme-text">Profile</h2>
+            <p className="text-[13px] text-theme-textSecondary">
+              MindChat reads these fields before answering your questions.
             </p>
           </div>
         </div>
@@ -112,186 +124,247 @@ export const Settings = () => {
         <form onSubmit={handleSaveProfile} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-theme-text mb-1">Full Name</label>
+              <label className="block text-[12px] font-semibold uppercase tracking-wider text-theme-textSecondary mb-1.5">
+                Name
+              </label>
               <input
                 type="text"
-                required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl bg-theme-surface border border-theme-border text-xs text-theme-text focus:outline-none focus:border-theme-primary transition-colors"
+                className="input-field w-full px-3.5 py-2.5 text-[14px]"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-theme-text mb-1">Profession / Role</label>
+              <label className="block text-[12px] font-semibold uppercase tracking-wider text-theme-textSecondary mb-1.5">
+                Profession
+              </label>
               <input
                 type="text"
                 value={profession}
                 onChange={(e) => setProfession(e.target.value)}
-                placeholder="e.g. Senior Software Architect"
-                className="w-full px-4 py-2.5 rounded-xl bg-theme-surface border border-theme-border text-xs text-theme-text focus:outline-none focus:border-theme-primary transition-colors"
+                className="input-field w-full px-3.5 py-2.5 text-[14px]"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-theme-text mb-1">Primary Goals</label>
+            <label className="block text-[12px] font-semibold uppercase tracking-wider text-theme-textSecondary mb-1.5">
+              Goals
+            </label>
             <textarea
               rows={2}
               value={goals}
               onChange={(e) => setGoals(e.target.value)}
-              placeholder="e.g. Master high-scale distributed systems and ship production AI"
-              className="w-full p-3 rounded-xl bg-theme-surface border border-theme-border text-xs text-theme-text focus:outline-none focus:border-theme-primary resize-none"
+              className="input-field w-full px-3.5 py-2.5 text-[14px] resize-none"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-theme-text mb-1">Topics of Interest</label>
+            <label className="block text-[12px] font-semibold uppercase tracking-wider text-theme-textSecondary mb-1.5">
+              Interests
+            </label>
             <textarea
               rows={2}
               value={interests}
               onChange={(e) => setInterests(e.target.value)}
-              placeholder="e.g. Distributed Consensus, LLMs, Neural Architectures"
-              className="w-full p-3 rounded-xl bg-theme-surface border border-theme-border text-xs text-theme-text focus:outline-none focus:border-theme-primary resize-none"
+              className="input-field w-full px-3.5 py-2.5 text-[14px] resize-none"
             />
           </div>
 
-          <div className="pt-2 flex justify-end">
+          <div className="pt-2">
             <button
               type="submit"
               disabled={isSaving}
-              className="gradient-btn px-6 py-2.5 rounded-xl text-xs font-heading font-bold flex items-center space-x-2 shadow-md disabled:opacity-50"
+              className="btn-primary px-5 py-2.5 rounded-lg text-[13px] font-semibold disabled:opacity-50"
             >
-              <Save className="w-3.5 h-3.5" />
-              <span>{isSaving ? 'Saving...' : 'Save Profile Preferences'}</span>
+              {isSaving ? 'Saving...' : 'Save changes'}
             </button>
           </div>
         </form>
-      </div>
+      </section>
 
-      {/* SECTION 2: APPEARANCE */}
-      <div className="glass-card p-6 sm:p-8 rounded-2xl border border-theme-border space-y-6">
-        <div className="flex items-center space-x-3 pb-3 border-b border-theme-border">
-          <div className="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center">
-            <Palette className="w-4 h-4" />
-          </div>
-          <div>
-            <h3 className="font-heading font-bold text-base text-theme-text">2. Appearance & Themes</h3>
-            <p className="text-[11px] text-theme-textSecondary">
-              Switch between Dark Glassmorphism and White Premium themes.
-            </p>
-          </div>
+      {/* 2. APPEARANCE */}
+      <section className="surface-card rounded-2xl p-6 sm:p-8 space-y-5">
+        <div>
+          <h2 className="font-heading font-semibold text-[18px] text-theme-text">Appearance</h2>
+          <p className="text-[13px] text-theme-textSecondary mt-0.5">
+            Two distinct themes — dark developer depth or crisp editorial light.
+          </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div
-            onClick={() => setTheme('dark')}
-            className={`p-4 rounded-xl border cursor-pointer transition-all flex items-center space-x-3 ${
-              theme === 'dark'
-                ? 'bg-theme-surface border-theme-primary shadow-lg shadow-[#7C6FFF]/15'
-                : 'bg-theme-surface/60 border-theme-border text-theme-textSecondary hover:border-theme-border'
-            }`}
-          >
-            <div className="w-10 h-10 rounded-xl bg-[#09090F] border border-white/10 flex items-center justify-center text-[#7C6FFF]">
-              <Moon className="w-5 h-5" />
-            </div>
-            <div>
-              <p className="text-xs font-bold text-theme-text">Dark Glassmorphism</p>
-              <p className="text-[10px] text-theme-textSecondary">Deep dark #09090F with neon glows</p>
-            </div>
-          </div>
-
-          <div
-            onClick={() => setTheme('light')}
-            className={`p-4 rounded-xl border cursor-pointer transition-all flex items-center space-x-3 ${
-              theme === 'light'
-                ? 'bg-theme-surface border-theme-primary shadow-lg shadow-[#5B52E8]/15'
-                : 'bg-theme-surface/60 border-theme-border text-theme-textSecondary hover:border-theme-border'
-            }`}
-          >
-            <div className="w-10 h-10 rounded-xl bg-[#F5F5FF] border border-indigo-200 flex items-center justify-center text-[#5B52E8]">
-              <Sun className="w-5 h-5" />
-            </div>
-            <div>
-              <p className="text-xs font-bold text-theme-text">White Premium</p>
-              <p className="text-[10px] text-theme-textSecondary">Clean #F5F5FF with subtle shadows</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* SECTION 3: ACCOUNT & AUTH */}
-      <div className="glass-card p-6 sm:p-8 rounded-2xl border border-theme-border space-y-6">
-        <div className="flex items-center space-x-3 pb-3 border-b border-theme-border">
-          <div className="w-8 h-8 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center">
-            <Shield className="w-4 h-4" />
-          </div>
-          <div>
-            <h3 className="font-heading font-bold text-base text-theme-text">3. Account Credentials</h3>
-            <p className="text-[11px] text-theme-textSecondary">
-              Your registered email and security settings.
-            </p>
-          </div>
-        </div>
-
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-theme-surface border border-theme-border">
-          <div>
-            <p className="text-xs font-semibold text-theme-text">Primary Email Address</p>
-            <p className="text-xs text-theme-textSecondary mt-0.5">{user?.email || 'user@brainspark.ai'}</p>
-          </div>
+          {/* Dark Preview Card */}
           <button
-            onClick={() => toast('Password reset link sent to your registered email.')}
-            className="px-4 py-2 rounded-xl border border-theme-border text-xs font-semibold text-theme-text hover:bg-theme-card flex items-center space-x-1.5 transition-colors self-start sm:self-auto"
+            type="button"
+            onClick={() => setTheme('dark')}
+            className={`relative text-left p-4 rounded-xl border-2 transition-all ${
+              theme === 'dark'
+                ? 'border-theme-primary'
+                : 'border-theme-border hover:border-theme-borderHover'
+            }`}
           >
-            <Key className="w-3.5 h-3.5" />
+            {theme === 'dark' && (
+              <span className="absolute top-3 right-3 w-5 h-5 rounded-full bg-theme-primary text-white flex items-center justify-center">
+                <Check className="w-3 h-3" />
+              </span>
+            )}
+            <div className="h-24 rounded-lg bg-[#07070C] border border-white/10 p-2.5 flex space-x-2 mb-3">
+              <div className="w-10 rounded bg-[#0C0C15] border border-white/5" />
+              <div className="flex-1 space-y-2">
+                <div className="h-3 w-1/2 rounded bg-[#131320]" />
+                <div className="h-10 rounded bg-[#131320] border border-white/5" />
+              </div>
+            </div>
+            <div className="font-heading font-semibold text-[14px] text-theme-text">Dark</div>
+            <div className="text-[12px] text-theme-textSecondary">
+              Deep layers with quiet purple accents
+            </div>
+          </button>
+
+          {/* Light Preview Card */}
+          <button
+            type="button"
+            onClick={() => setTheme('light')}
+            className={`relative text-left p-4 rounded-xl border-2 transition-all ${
+              theme === 'light'
+                ? 'border-theme-primary'
+                : 'border-theme-border hover:border-theme-borderHover'
+            }`}
+          >
+            {theme === 'light' && (
+              <span className="absolute top-3 right-3 w-5 h-5 rounded-full bg-theme-primary text-white flex items-center justify-center">
+                <Check className="w-3 h-3" />
+              </span>
+            )}
+            <div className="h-24 rounded-lg bg-[#FAFAFA] border border-[#E2E2EE] p-2.5 flex space-x-2 mb-3">
+              <div className="w-10 rounded bg-[#FFFFFF] border border-[#E2E2EE]" />
+              <div className="flex-1 space-y-2">
+                <div className="h-3 w-1/2 rounded bg-[#F3F3FA]" />
+                <div className="h-10 rounded bg-[#FFFFFF] border border-[#E2E2EE] shadow-sm" />
+              </div>
+            </div>
+            <div className="font-heading font-semibold text-[14px] text-theme-text">Light</div>
+            <div className="text-[12px] text-theme-textSecondary">
+              Warm editorial white with crisp shadows
+            </div>
+          </button>
+        </div>
+      </section>
+
+      {/* 3. ACCOUNT */}
+      <section className="surface-card rounded-2xl p-6 sm:p-8 space-y-4">
+        <h2 className="font-heading font-semibold text-[18px] text-theme-text">Account</h2>
+
+        <div>
+          <label className="block text-[12px] font-semibold uppercase tracking-wider text-theme-textSecondary mb-1.5">
+            Email
+          </label>
+          <input
+            type="email"
+            readOnly
+            value={user?.email || ''}
+            className="input-field w-full px-3.5 py-2.5 text-[14px] opacity-60 cursor-not-allowed"
+          />
+        </div>
+
+        <div className="pt-1">
+          <button
+            type="button"
+            onClick={() => toast('Password reset link sent to your email if registered.')}
+            className="btn-ghost px-4 py-2 rounded-lg text-[13px] font-medium inline-flex items-center space-x-2"
+          >
+            <KeyRound className="w-3.5 h-3.5" />
             <span>Change Password</span>
           </button>
         </div>
-      </div>
+      </section>
 
-      {/* SECTION 4: DATA GOVERNANCE */}
-      <div className="glass-card p-6 sm:p-8 rounded-2xl border border-theme-border space-y-6">
-        <div className="flex items-center space-x-3 pb-3 border-b border-theme-border">
-          <div className="w-8 h-8 rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center">
-            <Trash2 className="w-4 h-4" />
-          </div>
-          <div>
-            <h3 className="font-heading font-bold text-base text-theme-text">4. Data Governance & Export</h3>
-            <p className="text-[11px] text-theme-textSecondary">
-              Full control over your persistent Firestore cloud data.
-            </p>
-          </div>
+      {/* 4. DATA MANAGEMENT */}
+      <section className="surface-card rounded-2xl p-6 sm:p-8 space-y-4">
+        <div>
+          <h2 className="font-heading font-semibold text-[18px] text-theme-text">
+            Data management
+          </h2>
+          <p className="text-[13px] text-theme-textSecondary mt-0.5">
+            Download a copy of your saved data or remove records from your account.
+          </p>
         </div>
 
-        <div className="space-y-3">
-          <div className="flex items-center justify-between p-3.5 rounded-xl bg-theme-surface border border-theme-border">
-            <div>
-              <p className="text-xs font-semibold text-theme-text">Export Complete Account Data</p>
-              <p className="text-[10px] text-theme-textSecondary">Download a JSON snapshot of your papers, chats, and content.</p>
-            </div>
-            <button
-              onClick={handleExportData}
-              className="px-3.5 py-1.5 rounded-xl border border-theme-border text-xs font-semibold text-theme-text hover:bg-theme-card flex items-center space-x-1.5 transition-colors"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span>Export JSON</span>
-            </button>
-          </div>
+        <div className="flex flex-wrap gap-3 pt-1">
+          <button
+            type="button"
+            onClick={handleExportData}
+            className="btn-ghost px-4 py-2 rounded-lg text-[13px] font-medium inline-flex items-center space-x-2"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>Export My Data as JSON</span>
+          </button>
 
-          <div className="flex items-center justify-between p-3.5 rounded-xl bg-theme-surface border border-theme-border">
-            <div>
-              <p className="text-xs font-semibold text-rose-400">Clear All MindChat History</p>
-              <p className="text-[10px] text-theme-textSecondary">Removes every message across all sessions from Firestore.</p>
-            </div>
-            <button
-              onClick={handleClearAllChats}
-              className="px-3.5 py-1.5 rounded-xl border border-rose-500/30 text-rose-400 hover:bg-rose-500/10 text-xs font-semibold flex items-center space-x-1.5 transition-colors"
-            >
-              <Trash2 className="w-3.5 h-3.5" />
-              <span>Clear History</span>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setConfirmAction('clear_chats')}
+            className="btn-ghost px-4 py-2 rounded-lg text-[13px] font-medium text-red-500 hover:border-red-500 hover:text-red-500 inline-flex items-center space-x-2"
+          >
+            <Trash2 className="w-3.5 h-3.5" />
+            <span>Clear All Chat History</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setConfirmAction('delete_account')}
+            className="btn-ghost px-4 py-2 rounded-lg text-[13px] font-medium text-red-500 hover:border-red-500 hover:text-red-500 inline-flex items-center space-x-2"
+          >
+            <AlertTriangle className="w-3.5 h-3.5" />
+            <span>Delete Account</span>
+          </button>
         </div>
-      </div>
-    </div>
+      </section>
+
+      {/* CONFIRMATION MODAL */}
+      <AnimatePresence>
+        {confirmAction && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              className="surface-card rounded-[20px] p-6 w-full max-w-[420px] space-y-4"
+            >
+              <div className="w-10 h-10 rounded-full bg-[#F59E0B]/15 flex items-center justify-center">
+                <AlertTriangle className="w-5 h-5 text-[#F59E0B]" />
+              </div>
+
+              <div>
+                <h3 className="font-heading font-bold text-lg text-theme-text">
+                  Are you sure?
+                </h3>
+                <p className="text-[14px] text-theme-textSecondary mt-1 leading-relaxed">
+                  {confirmAction === 'clear_chats'
+                    ? 'This permanently deletes every message in your MindChat history. You cannot undo this.'
+                    : 'This signs you out and flags your account for removal. Export your JSON backup first if you need it.'}
+                </p>
+              </div>
+
+              <div className="pt-2 flex items-center justify-end space-x-3">
+                <button
+                  type="button"
+                  onClick={() => setConfirmAction(null)}
+                  className="btn-ghost px-4 py-2 rounded-lg text-xs font-medium"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  onClick={handleConfirmDestructive}
+                  className="px-4 py-2 rounded-lg text-xs font-semibold bg-red-600 hover:bg-red-700 text-white transition-colors"
+                >
+                  Yes, delete
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+    </motion.div>
   );
 };

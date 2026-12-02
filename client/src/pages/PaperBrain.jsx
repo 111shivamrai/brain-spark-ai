@@ -1,60 +1,81 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useDropzone } from 'react-dropzone';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   FileText,
   UploadCloud,
   ChevronDown,
-  ChevronUp,
   Download,
   Copy,
-  RotateCcw,
-  Send,
-  Sparkles,
-  CheckCircle,
-  HelpCircle,
-  AlertTriangle,
-  Lightbulb,
-  BookOpen,
-  ArrowRight,
-  Loader2,
+  Check,
+  SendHorizontal,
+  X,
   Trash2,
 } from 'lucide-react';
 import { useAuthStore } from '../store/useAuthStore.js';
 import api from '../utils/api.js';
 import toast from 'react-hot-toast';
 
+const SECTIONS = [
+  { key: 'title', num: 1, label: 'Title & Authors' },
+  { key: 'plain_summary', num: 2, label: 'Plain English Summary' },
+  { key: 'problem', num: 3, label: 'Problem & Research Gap' },
+  { key: 'methodology', num: 4, label: 'Methodology' },
+  { key: 'key_findings', num: 5, label: 'Key Findings' },
+  { key: 'limitations', num: 6, label: 'Limitations' },
+  { key: 'applications', num: 7, label: 'Applications' },
+  { key: 'conclusion', num: 8, label: 'Conclusion' },
+];
+
 export const PaperBrain = () => {
   const { user } = useAuthStore();
   const [papers, setPapers] = useState([]);
+  const [loadingPapers, setLoadingPapers] = useState(true);
   const [selectedPaperId, setSelectedPaperId] = useState(null);
   const [selectedFile, setSelectedFile] = useState(null);
   const [currentSummary, setCurrentSummary] = useState(null);
   const [isUploading, setIsUploading] = useState(false);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [analyzeStage, setAnalyzeStage] = useState(0);
+  const [copiedSummary, setCopiedSummary] = useState(false);
 
-  // Accordion state
   const [openSections, setOpenSections] = useState({
     title: true,
     plain_summary: true,
     problem: false,
     methodology: false,
-    key_findings: false,
+    key_findings: true,
     limitations: false,
     applications: false,
     conclusion: false,
   });
 
-  // Follow-up Q&A state
   const [question, setQuestion] = useState('');
   const [isAsking, setIsAsking] = useState(false);
   const [qaList, setQaList] = useState([]);
+  const qaInputRef = useRef(null);
 
-  // Load user papers
   useEffect(() => {
-    if (!user?.uid) return;
+    if (!user?.uid) {
+      setLoadingPapers(false);
+      return;
+    }
     loadPapers();
   }, [user]);
+
+  useEffect(() => {
+    if (!isUploading && !isAnalyzing) {
+      setAnalyzeStage(0);
+      return;
+    }
+    setAnalyzeStage(1);
+    const t1 = setTimeout(() => setAnalyzeStage(2), 1400);
+    const t2 = setTimeout(() => setAnalyzeStage(3), 2800);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+    };
+  }, [isUploading, isAnalyzing]);
 
   const loadPapers = async () => {
     try {
@@ -67,6 +88,8 @@ export const PaperBrain = () => {
       }
     } catch (e) {
       console.error(e);
+    } finally {
+      setLoadingPapers(false);
     }
   };
 
@@ -78,11 +101,10 @@ export const PaperBrain = () => {
       if (res.data.success && res.data.paper?.summary) {
         setCurrentSummary(res.data.paper.summary);
       } else {
-        // Trigger analysis
         runPaperAnalysis(paperId);
       }
-    } catch (err) {
-      toast.error('Failed to load paper details');
+    } catch {
+      toast.error('Could not load paper summary.');
     }
   };
 
@@ -90,7 +112,7 @@ export const PaperBrain = () => {
     if (acceptedFiles.length > 0) {
       const file = acceptedFiles[0];
       if (!file.name.toLowerCase().endsWith('.pdf')) {
-        toast.error('Only PDF files are supported');
+        toast.error('Only PDF files are supported.');
         return;
       }
       setSelectedFile(file);
@@ -103,6 +125,21 @@ export const PaperBrain = () => {
     maxSize: 20 * 1024 * 1024,
     multiple: false,
   });
+
+  const runPaperAnalysis = async (paperId) => {
+    setIsAnalyzing(true);
+    try {
+      const res = await api.post(`/paper/analyze/${paperId}`);
+      if (res.data.success && res.data.summary) {
+        setCurrentSummary(res.data.summary);
+        loadPapers();
+      }
+    } catch (err) {
+      toast.error(err.response?.data?.error || 'Could not analyze this paper.');
+    } finally {
+      setIsAnalyzing(false);
+    }
+  };
 
   const handleUploadAndAnalyze = async () => {
     if (!selectedFile) return;
@@ -117,52 +154,37 @@ export const PaperBrain = () => {
       if (uploadRes.data.success && uploadRes.data.paperId) {
         setSelectedPaperId(uploadRes.data.paperId);
         setSelectedFile(null);
+        setIsUploading(false);
         await runPaperAnalysis(uploadRes.data.paperId);
-        await loadPapers();
       }
     } catch (err) {
-      toast.error(err.response?.data?.error || 'Upload failed');
+      toast.error(err.response?.data?.error || 'Upload failed.');
     } finally {
       setIsUploading(false);
     }
   };
 
-  const runPaperAnalysis = async (paperId) => {
-    setIsAnalyzing(true);
-    try {
-      const res = await api.post(`/paper/analyze/${paperId}`);
-      if (res.data.success && res.data.summary) {
-        setCurrentSummary(res.data.summary);
-        toast.success('Paper analyzed with 8 structured sections!');
-      }
-    } catch (err) {
-      toast.error(err.response?.data?.error || 'Analysis failed');
-    } finally {
-      setIsAnalyzing(false);
-    }
-  };
-
-  const handleAsk = async (e) => {
+  const handleAskQuestion = async (e) => {
     e.preventDefault();
     if (!question.trim() || !selectedPaperId || isAsking) return;
 
-    const q = question.trim();
+    const qText = question.trim();
     setQuestion('');
     setIsAsking(true);
 
     try {
       const res = await api.post('/paper/ask', {
         paperId: selectedPaperId,
-        question: q,
+        question: qText,
       });
       if (res.data.success) {
         setQaList((prev) => [
           ...prev,
-          { question: q, answer: res.data.answer },
+          { question: qText, answer: res.data.answer },
         ]);
       }
     } catch (err) {
-      toast.error(err.response?.data?.error || 'Failed to get answer');
+      toast.error(err.response?.data?.error || 'Could not answer that question.');
     } finally {
       setIsAsking(false);
     }
@@ -174,47 +196,42 @@ export const PaperBrain = () => {
       const res = await api.get(`/paper/download/${selectedPaperId}`, {
         responseType: 'blob',
       });
-      const url = window.URL.createObjectURL(new Blob([res.data], { type: 'application/pdf' }));
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `${(currentSummary?.title || 'Paper_Summary').replace(/[^a-zA-Z0-9_-]/g, '_')}.pdf`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      toast.success('Formatted PDF downloaded!');
-    } catch (err) {
-      toast.error('Failed to download PDF');
+      const url = window.URL.createObjectURL(new Blob([res.data]));
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', `PaperBrain_${selectedPaperId}.pdf`);
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    } catch {
+      toast.error('PDF download failed.');
     }
   };
 
   const handleCopySummary = () => {
     if (!currentSummary) return;
-    const formatted = `TITLE: ${currentSummary.title}
-PLAIN SUMMARY: ${currentSummary.plain_summary}
-PROBLEM: ${currentSummary.problem}
-METHODOLOGY: ${currentSummary.methodology}
-KEY FINDINGS:
-${Array.isArray(currentSummary.key_findings) ? currentSummary.key_findings.map((f) => `- ${f}`).join('\n') : currentSummary.key_findings}
-LIMITATIONS: ${currentSummary.limitations}
-APPLICATIONS: ${currentSummary.applications}
-CONCLUSION: ${currentSummary.conclusion}`;
-
-    navigator.clipboard.writeText(formatted);
-    toast.success('Structured summary copied to clipboard');
+    const text = SECTIONS.map((s) => {
+      const val = currentSummary[s.key];
+      const formatted = Array.isArray(val) ? val.map((v) => `- ${v}`).join('\n') : val;
+      return `${s.num}. ${s.label}\n${formatted || ''}`;
+    }).join('\n\n');
+    navigator.clipboard.writeText(text);
+    setCopiedSummary(true);
+    setTimeout(() => setCopiedSummary(false), 2000);
   };
 
-  const handleDeletePaper = async (paperId) => {
-    if (!window.confirm('Delete this paper from your library?')) return;
+  const handleDeletePaper = async (e, id) => {
+    e.stopPropagation();
     try {
-      await api.delete(`/paper/${paperId}`);
-      if (selectedPaperId === paperId) {
+      await api.delete(`/paper/${id}`);
+      const next = papers.filter((p) => p.id !== id);
+      setPapers(next);
+      if (selectedPaperId === id) {
         setSelectedPaperId(null);
         setCurrentSummary(null);
       }
-      await loadPapers();
-      toast.success('Paper removed.');
-    } catch (err) {
-      toast.error('Failed to delete paper');
+    } catch {
+      toast.error('Could not remove paper.');
     }
   };
 
@@ -222,248 +239,338 @@ CONCLUSION: ${currentSummary.conclusion}`;
     setOpenSections((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
-  const accordionItems = [
-    { key: 'title', label: '📌 1. Title & Authors', icon: BookOpen, content: currentSummary?.title },
-    { key: 'plain_summary', label: '📝 2. Plain English Summary', icon: Sparkles, content: currentSummary?.plain_summary },
-    { key: 'problem', label: '❓ 3. Problem Statement & Research Gap', icon: AlertTriangle, content: currentSummary?.problem },
-    { key: 'methodology', label: '🔬 4. Research Methodology & Architecture', icon: Lightbulb, content: currentSummary?.methodology },
-    { key: 'key_findings', label: '💡 5. Key Findings & Empirical Data', icon: CheckCircle, content: currentSummary?.key_findings, isList: true },
-    { key: 'limitations', label: '⚠️ 6. Limitations & Study Weaknesses', icon: HelpCircle, content: currentSummary?.limitations },
-    { key: 'applications', label: '🌍 7. Real-World Applications', icon: ArrowRight, content: currentSummary?.applications },
-    { key: 'conclusion', label: '✅ 8. Academic Conclusion & Impact', icon: FileText, content: currentSummary?.conclusion },
-  ];
+  const renderSectionBody = (key, value) => {
+    if (!value) {
+      return <p className="text-[14px] text-theme-textSecondary">No data extracted for this section.</p>;
+    }
+
+    if (key === 'key_findings') {
+      const items = Array.isArray(value)
+        ? value
+        : String(value)
+            .split(/\n|•|- /)
+            .map((s) => s.trim())
+            .filter(Boolean);
+      return (
+        <ul className="space-y-2.5">
+          {items.map((item, idx) => (
+            <li key={idx} className="flex items-start space-x-2.5 text-[15px] leading-[1.8] text-theme-text">
+              <Check className="w-4 h-4 text-theme-primary shrink-0 mt-1.5" />
+              <span>{typeof item === 'string' ? item : JSON.stringify(item)}</span>
+            </li>
+          ))}
+        </ul>
+      );
+    }
+
+    if (key === 'applications') {
+      const items = Array.isArray(value)
+        ? value
+        : String(value)
+            .split(/\n/)
+            .map((s) => s.replace(/^\d+\.\s*/, '').trim())
+            .filter(Boolean);
+      return (
+        <div className="flex sm:grid sm:grid-cols-3 gap-3 overflow-x-auto pb-2 sm:pb-0">
+          {items.map((app, idx) => {
+            const parts = String(app).split(':');
+            const title = parts.length > 1 ? parts[0] : `Application ${idx + 1}`;
+            const desc = parts.length > 1 ? parts.slice(1).join(':').trim() : app;
+            return (
+              <div
+                key={idx}
+                className="min-w-[220px] sm:min-w-0 p-4 rounded-xl bg-theme-bg1 border border-theme-border"
+              >
+                <div className="text-[11px] font-mono text-[#00D8FF] mb-1">
+                  0{idx + 1}
+                </div>
+                <div className="font-heading font-semibold text-[14px] text-theme-text mb-1">
+                  {title}
+                </div>
+                <p className="text-[13px] text-theme-textSecondary leading-relaxed line-clamp-2">
+                  {desc}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      );
+    }
+
+    return (
+      <p className="text-[15px] text-theme-text leading-[1.8] whitespace-pre-line">
+        {Array.isArray(value) ? value.join('\n') : String(value)}
+      </p>
+    );
+  };
 
   return (
-    <div className="space-y-6 max-w-6xl mx-auto pb-12">
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.3 }}
+      className="max-w-5xl mx-auto px-5 sm:px-8 py-8 sm:py-10 space-y-8"
+    >
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 glass-card p-6 rounded-2xl border border-theme-border">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center space-x-2 text-xs font-bold text-purple-400 mb-1">
-            <FileText className="w-3.5 h-3.5" />
-            <span>PaperBrain Academic Synthesis</span>
-          </div>
-          <h2 className="text-2xl font-heading font-extrabold text-theme-text">Research Paper Deep Analyzer</h2>
-          <p className="text-xs text-theme-textSecondary mt-1">
-            Extracts 8 academic sections with zero vague summaries, powered by Gemini 1.5 Pro.
+          <h1 className="font-heading font-bold text-[24px] text-theme-text">
+            PaperBrain
+          </h1>
+          <p className="text-[14px] text-theme-textSecondary mt-1">
+            Upload a paper. You get an eight-section breakdown and follow-up Q&amp;A.
           </p>
         </div>
 
-        {currentSummary && (
-          <div className="flex items-center space-x-2">
-            <button
-              onClick={handleCopySummary}
-              className="px-3 py-2 rounded-xl border border-theme-border text-xs font-semibold text-theme-text hover:bg-theme-card flex items-center space-x-1.5 transition-colors"
-            >
-              <Copy className="w-3.5 h-3.5" />
-              <span>Copy Summary</span>
-            </button>
-            <button
-              onClick={handleDownloadPdf}
-              className="gradient-btn px-4 py-2 rounded-xl text-xs font-semibold flex items-center space-x-1.5 shadow-md"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span>Download PDF</span>
-            </button>
+        {papers.length > 0 && (
+          <div className="flex items-center gap-2 overflow-x-auto pb-1">
+            {papers.slice(0, 4).map((p) => (
+              <div
+                key={p.id}
+                onClick={() => handleSelectPaper(p.id)}
+                className={`cursor-pointer px-3 py-1.5 rounded-lg border text-xs font-medium inline-flex items-center space-x-2 shrink-0 transition-colors ${
+                  selectedPaperId === p.id
+                    ? 'border-[#00D8FF] bg-[#00D8FF]/10 text-theme-text'
+                    : 'border-theme-border bg-theme-bg2 text-theme-textSecondary hover:text-theme-text'
+                }`}
+              >
+                <FileText className="w-3.5 h-3.5 text-[#00D8FF]" />
+                <span className="max-w-[120px] truncate">{p.fileName}</span>
+                <button
+                  type="button"
+                  onClick={(e) => handleDeletePaper(e, p.id)}
+                  className="text-theme-textMuted hover:text-[#FF6B9D]"
+                >
+                  <Trash2 className="w-3 h-3" />
+                </button>
+              </div>
+            ))}
           </div>
         )}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-        {/* Left Column: Upload + Past Papers Sidebar */}
-        <div className="lg:col-span-1 space-y-4">
-          {/* Dropzone */}
+      {/* Upload Zone or Analyzing Stages */}
+      {isUploading || isAnalyzing ? (
+        <div className="surface-card rounded-2xl p-8 space-y-4">
           <div
-            {...getRootProps()}
-            className={`p-6 rounded-2xl border-2 border-dashed transition-all text-center cursor-pointer ${
-              isDragActive
-                ? 'border-theme-primary bg-theme-primary/10'
-                : 'border-theme-border hover:border-theme-primary/50 bg-theme-surface'
+            className={`flex items-center space-x-3 text-[15px] transition-opacity duration-300 ${
+              analyzeStage === 1 ? 'text-theme-text font-medium opacity-100' : 'text-theme-textSecondary opacity-50'
             }`}
           >
-            <input {...getInputProps()} />
-            <div className="w-12 h-12 rounded-2xl bg-purple-500/10 text-purple-400 flex items-center justify-center mx-auto mb-3">
-              {isUploading || isAnalyzing ? (
-                <Loader2 className="w-6 h-6 animate-spin" />
-              ) : (
-                <UploadCloud className="w-6 h-6" />
-              )}
+            <span className={`w-2 h-2 rounded-full ${analyzeStage === 1 ? 'bg-[#00D8FF] animate-pulse' : 'bg-theme-success'}`} />
+            <span>📖 Reading your document...</span>
+          </div>
+          <div
+            className={`flex items-center space-x-3 text-[15px] transition-opacity duration-300 ${
+              analyzeStage === 2 ? 'text-theme-text font-medium opacity-100' : analyzeStage > 2 ? 'text-theme-textSecondary opacity-50' : 'text-theme-textMuted opacity-40'
+            }`}
+          >
+            <span className={`w-2 h-2 rounded-full ${analyzeStage === 2 ? 'bg-[#00D8FF] animate-pulse' : analyzeStage > 2 ? 'bg-theme-success' : 'bg-theme-border'}`} />
+            <span>🔬 Identifying sections...</span>
+          </div>
+          <div
+            className={`flex items-center space-x-3 text-[15px] transition-opacity duration-300 ${
+              analyzeStage === 3 ? 'text-theme-text font-medium opacity-100' : 'text-theme-textMuted opacity-40'
+            }`}
+          >
+            <span className={`w-2 h-2 rounded-full ${analyzeStage === 3 ? 'bg-[#00D8FF] animate-pulse' : 'bg-theme-border'}`} />
+            <span>✍️ Generating analysis...</span>
+          </div>
+        </div>
+      ) : selectedFile ? (
+        <div className="surface-card rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-center space-x-3.5">
+            <div className="w-10 h-10 rounded-lg bg-[#00D8FF]/10 flex items-center justify-center">
+              <FileText className="w-5 h-5 text-[#00D8FF]" />
             </div>
-            <p className="text-xs font-bold text-theme-text">
-              {selectedFile ? selectedFile.name : 'Drop your PDF here or click to browse'}
-            </p>
-            <p className="text-[10px] text-theme-textSecondary mt-1">
-              Max 20MB · PDF only
-            </p>
+            <div>
+              <p className="text-[14px] font-semibold text-theme-text">{selectedFile.name}</p>
+              <p className="text-[12px] text-theme-textSecondary">
+                {(selectedFile.size / (1024 * 1024)).toFixed(2)} MB · PDF
+              </p>
+            </div>
           </div>
 
-          {selectedFile && !isUploading && !isAnalyzing && (
+          <div className="flex items-center space-x-3">
             <button
-              onClick={handleUploadAndAnalyze}
-              className="w-full gradient-btn py-2.5 rounded-xl text-xs font-heading font-bold shadow-md"
+              type="button"
+              onClick={() => setSelectedFile(null)}
+              className="btn-ghost px-3 py-2 rounded-lg text-xs font-medium inline-flex items-center space-x-1"
             >
-              Analyze Paper Now →
+              <X className="w-3.5 h-3.5" />
+              <span>Remove</span>
             </button>
-          )}
+            <button
+              type="button"
+              onClick={handleUploadAndAnalyze}
+              className="btn-primary px-5 py-2 rounded-lg text-xs font-semibold"
+            >
+              Analyze Paper →
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div
+          {...getRootProps()}
+          className={`h-[180px] rounded-[16px] border-2 border-dashed flex flex-col items-center justify-center cursor-pointer transition-all duration-200 ${
+            isDragActive
+              ? 'border-solid border-theme-primary bg-theme-codeBg'
+              : 'border-[#7C6FFF]/30 hover:border-solid hover:border-theme-primary hover:bg-theme-codeBg'
+          }`}
+        >
+          <input {...getInputProps()} />
+          <UploadCloud className="w-8 h-8 text-theme-textSecondary mb-2.5" />
+          <p className="text-[15px] text-theme-textSecondary">
+            Drop a PDF here, or click to browse
+          </p>
+          <p className="text-[12px] text-theme-textSecondary mt-1">
+            Max 20MB · PDF files only
+          </p>
+        </div>
+      )}
 
-          {/* Past Papers Sidebar */}
-          <div className="glass-card p-4 rounded-2xl border border-theme-border">
-            <h4 className="text-xs font-heading font-bold text-theme-text uppercase tracking-wider mb-3">
-              Past Papers ({papers.length})
-            </h4>
-            {papers.length === 0 ? (
-              <p className="text-xs text-theme-textSecondary py-2 text-center">No papers uploaded yet.</p>
-            ) : (
-              <div className="space-y-2 max-h-72 overflow-y-auto">
-                {papers.map((p) => (
-                  <div
-                    key={p.id}
-                    onClick={() => handleSelectPaper(p.id)}
-                    className={`p-2.5 rounded-xl border text-xs cursor-pointer flex items-center justify-between transition-colors ${
-                      selectedPaperId === p.id
-                        ? 'bg-purple-600/20 border-purple-500/40 text-purple-300 font-semibold'
-                        : 'bg-theme-surface border-theme-border text-theme-textSecondary hover:text-theme-text'
-                    }`}
+      {/* Results Loading Skeleton */}
+      {loadingPapers && !currentSummary && (
+        <div className="space-y-3">
+          <div className="h-14 rounded-xl skeleton" />
+          <div className="h-14 rounded-xl skeleton" />
+          <div className="h-14 rounded-xl skeleton" />
+        </div>
+      )}
+
+      {/* 8 Accordion Sections */}
+      {currentSummary && !isAnalyzing && (
+        <div className="space-y-8">
+          <div className="surface-card rounded-2xl overflow-hidden divide-y divide-theme-border">
+            {SECTIONS.map((sec) => {
+              const isOpen = openSections[sec.key];
+              return (
+                <div key={sec.key}>
+                  <button
+                    type="button"
+                    onClick={() => toggleSection(sec.key)}
+                    className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-black/[0.015] dark:hover:bg-white/[0.02] transition-colors"
                   >
-                    <div className="truncate mr-2">
-                      <p className="truncate">{p.title || p.fileName}</p>
-                      <span className="text-[10px] text-theme-textSecondary/70">
-                        {new Date(p.createdAt).toLocaleDateString()}
+                    <div className="flex items-center space-x-3.5">
+                      <span
+                        className={`w-6 h-6 rounded-full text-xs font-semibold flex items-center justify-center shrink-0 transition-colors ${
+                          isOpen
+                            ? 'bg-theme-primary text-white'
+                            : 'bg-theme-bg1 border border-theme-border text-theme-textSecondary'
+                        }`}
+                      >
+                        {sec.num}
+                      </span>
+                      <span className="font-heading font-semibold text-[15px] text-theme-text">
+                        {sec.label}
                       </span>
                     </div>
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleDeletePaper(p.id);
-                      }}
-                      className="text-theme-textSecondary hover:text-rose-400 p-1"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
+                    <ChevronDown
+                      className={`w-4 h-4 text-theme-textSecondary transition-transform duration-300 ${
+                        isOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+
+                  <div
+                    className={`overflow-hidden transition-all duration-300 ease-in-out ${
+                      isOpen ? 'max-h-[1200px] opacity-100' : 'max-h-0 opacity-0'
+                    }`}
+                  >
+                    <div className="px-6 pb-6 pt-1 pl-16">
+                      {renderSectionBody(sec.key, currentSummary[sec.key])}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Action Row Below Results */}
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={handleCopySummary}
+                className="btn-ghost px-4 py-2 rounded-lg text-xs font-medium inline-flex items-center space-x-1.5"
+              >
+                {copiedSummary ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                <span>{copiedSummary ? 'Copied' : 'Copy Summary'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleDownloadPdf}
+                className="btn-ghost px-4 py-2 rounded-lg text-xs font-medium inline-flex items-center space-x-1.5"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Download PDF</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setCurrentSummary(null);
+                  setSelectedPaperId(null);
+                  setSelectedFile(null);
+                }}
+                className="text-xs font-medium text-theme-textSecondary hover:text-theme-text px-2 py-1"
+              >
+                Analyze Another
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => qaInputRef.current?.focus()}
+              className="text-xs font-semibold text-theme-primary hover:underline"
+            >
+              Ask a question about this paper →
+            </button>
+          </div>
+
+          {/* Follow-up Q&A */}
+          <div className="pt-6 border-t border-theme-border space-y-5">
+            <h3 className="font-heading font-semibold text-[16px] text-theme-text">
+              Ask about this paper
+            </h3>
+
+            <form onSubmit={handleAskQuestion} className="flex items-center space-x-3">
+              <input
+                ref={qaInputRef}
+                type="text"
+                value={question}
+                onChange={(e) => setQuestion(e.target.value)}
+                placeholder="Ask a specific question about the findings or methods..."
+                disabled={isAsking}
+                className="input-field flex-1 px-4 py-2.5 rounded-[12px] text-[14px]"
+              />
+              <button
+                type="submit"
+                disabled={!question.trim() || isAsking}
+                className="btn-primary w-10 h-10 rounded-[10px] flex items-center justify-center shrink-0 disabled:opacity-40"
+              >
+                <SendHorizontal className="w-4 h-4" />
+              </button>
+            </form>
+
+            {qaList.length > 0 && (
+              <div className="space-y-4">
+                {qaList.map((qa, i) => (
+                  <div key={i} className="space-y-2">
+                    <p className="text-[13px] font-semibold text-theme-text">
+                      Q: {qa.question}
+                    </p>
+                    <div className="p-4 rounded-xl bg-theme-tagBg border border-theme-border border-l-[3px] border-l-[#00D8FF] text-[14px] leading-[1.75] text-theme-text">
+                      {qa.answer}
+                    </div>
                   </div>
                 ))}
               </div>
             )}
           </div>
         </div>
-
-        {/* Right Column: 8 Accordion Sections + Follow-up RAG */}
-        <div className="lg:col-span-3 space-y-6">
-          {isAnalyzing ? (
-            <div className="glass-card p-12 rounded-2xl border border-purple-500/30 text-center space-y-4">
-              <Loader2 className="w-10 h-10 text-purple-400 animate-spin mx-auto" />
-              <h4 className="text-lg font-heading font-bold text-theme-text">
-                Reading your paper... Analyzing structure... Generating insights...
-              </h4>
-              <p className="text-xs text-theme-textSecondary max-w-md mx-auto">
-                Extracting methodology, sample size, empirical findings, and synthesizing into 8 academic sections.
-              </p>
-            </div>
-          ) : !currentSummary ? (
-            <div className="glass-card p-12 rounded-2xl border border-theme-border text-center space-y-3">
-              <FileText className="w-12 h-12 text-theme-textSecondary mx-auto opacity-40" />
-              <h4 className="font-heading font-bold text-base text-theme-text">No Paper Analyzed</h4>
-              <p className="text-xs text-theme-textSecondary max-w-sm mx-auto">
-                Upload a research paper above or select one from your library to view the full 8-card breakdown.
-              </p>
-            </div>
-          ) : (
-            <>
-              {/* 8 Accordion Sections */}
-              <div className="space-y-3">
-                {accordionItems.map((item) => {
-                  const isOpen = openSections[item.key];
-                  return (
-                    <div
-                      key={item.key}
-                      className="glass-card rounded-xl border border-theme-border overflow-hidden transition-all"
-                    >
-                      <button
-                        onClick={() => toggleSection(item.key)}
-                        className="w-full px-5 py-3.5 flex items-center justify-between text-left hover:bg-theme-glass transition-colors"
-                      >
-                        <span className="text-xs sm:text-sm font-heading font-bold text-theme-text">
-                          {item.label}
-                        </span>
-                        {isOpen ? (
-                          <ChevronUp className="w-4 h-4 text-theme-textSecondary" />
-                        ) : (
-                          <ChevronDown className="w-4 h-4 text-theme-textSecondary" />
-                        )}
-                      </button>
-
-                      <AnimatePresence>
-                        {isOpen && (
-                          <motion.div
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: 'auto', opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.25 }}
-                            className="px-5 pb-4 pt-1 border-t border-theme-border text-xs sm:text-sm text-theme-textSecondary leading-relaxed"
-                          >
-                            {item.isList ? (
-                              <ul className="space-y-2 pl-4 list-disc marker:text-purple-400">
-                                {Array.isArray(item.content) ? (
-                                  item.content.map((point, i) => <li key={i}>{point}</li>)
-                                ) : (
-                                  <li>{item.content}</li>
-                                )}
-                              </ul>
-                            ) : (
-                              <p className="whitespace-pre-wrap">{item.content}</p>
-                            )}
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* Follow-up Q&A Box (RAG Powered) */}
-              <div className="glass-card p-6 rounded-2xl border border-theme-border space-y-4">
-                <div className="flex items-center space-x-2">
-                  <Sparkles className="w-4 h-4 text-purple-400" />
-                  <h4 className="font-heading font-bold text-sm text-theme-text">
-                    Ask a question about this paper (RAG Grounded)
-                  </h4>
-                </div>
-
-                {qaList.length > 0 && (
-                  <div className="space-y-3 pt-2">
-                    {qaList.map((qa, i) => (
-                      <div key={i} className="p-4 rounded-xl bg-theme-surface border border-theme-border space-y-2">
-                        <p className="text-xs font-bold text-purple-400">Q: {qa.question}</p>
-                        <div className="text-xs text-theme-textSecondary leading-relaxed pl-3 border-l-2 border-purple-500/40">
-                          {qa.answer}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                <form onSubmit={handleAsk} className="flex items-center space-x-2 pt-2">
-                  <input
-                    type="text"
-                    value={question}
-                    onChange={(e) => setQuestion(e.target.value)}
-                    placeholder="Ask anything specific about the methodology or results..."
-                    disabled={isAsking}
-                    className="flex-1 px-4 py-2.5 rounded-xl bg-theme-card border border-theme-border text-xs text-theme-text placeholder-theme-textSecondary/60 focus:outline-none focus:border-purple-500 transition-colors"
-                  />
-                  <button
-                    type="submit"
-                    disabled={!question.trim() || isAsking}
-                    className="gradient-btn px-4 py-2.5 rounded-xl text-xs font-bold flex items-center space-x-1.5 disabled:opacity-40"
-                  >
-                    {isAsking ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
-                    <span>Ask Paper</span>
-                  </button>
-                </form>
-              </div>
-            </>
-          )}
-        </div>
-      </div>
-    </div>
+      )}
+    </motion.div>
   );
 };
