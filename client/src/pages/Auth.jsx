@@ -1,23 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-  Zap,
-  Eye,
-  EyeOff,
-  Sparkles,
-  ArrowRight,
-  MessageSquare,
-  FileText,
-  GraduationCap,
-  Loader2,
-  X,
-  Target,
-  Compass,
-} from 'lucide-react';
+import { Zap, Eye, EyeOff, ArrowRight, Loader2, X } from 'lucide-react';
 import { useAuthStore } from '../store/useAuthStore.js';
 import { ThemeToggle } from '../components/ThemeToggle.jsx';
-import toast from 'react-hot-toast';
+
+const CONTENT_PREFS = ['Blog Post', 'LinkedIn', 'Code', 'Email', 'Study Notes'];
 
 export const Auth = () => {
   const [searchParams] = useSearchParams();
@@ -31,60 +19,78 @@ export const Auth = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
   const [profession, setProfession] = useState('Developer');
   const [showPassword, setShowPassword] = useState(false);
 
-  // Onboarding modal state (after signup)
-  const [showOnboarding, setShowOnboarding] = useState(false);
-  const [goals, setGoals] = useState('Master AI systems and build innovative products');
-  const [interests, setInterests] = useState('Large Language Models, Distributed Systems, Research');
+  // Inline field errors (no toast for field errors)
+  const [errors, setErrors] = useState({});
+  const [forgotMessage, setForgotMessage] = useState('');
 
-  // If already logged in, redirect to dashboard
+  // Post-signup onboarding modal
+  const [showOnboarding, setShowOnboarding] = useState(false);
+  const [goals, setGoals] = useState('');
+  const [interests, setInterests] = useState('');
+  const [preferredType, setPreferredType] = useState('Blog Post');
+
   useEffect(() => {
     if (user && !showOnboarding) {
       navigate('/dashboard');
     }
   }, [user, showOnboarding, navigate]);
 
+  const validate = () => {
+    const nextErrors = {};
+    if (tab === 'signup' && !name.trim()) {
+      nextErrors.name = 'Enter your name so MindChat knows who you are.';
+    }
+    if (!email.trim() || !/\S+@\S+\.\S+/.test(email)) {
+      nextErrors.email = 'Enter a valid email address.';
+    }
+    if (!password || password.length < 6) {
+      nextErrors.password = 'Password must be at least 6 characters.';
+    }
+    setErrors(nextErrors);
+    return Object.keys(nextErrors).length === 0;
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setForgotMessage('');
+    if (!validate()) return;
 
     if (tab === 'signup') {
-      if (password !== confirmPassword) {
-        toast.error('Passwords do not match');
-        return;
-      }
       try {
         await signup({
-          name,
-          email,
+          name: name.trim(),
+          email: email.trim(),
           password,
           profession,
-          goals,
-          interests,
+          goals: goals || 'Ship reliable work faster',
+          interests: interests || 'AI, Software Engineering, Research',
         });
         setShowOnboarding(true);
       } catch (err) {
-        // Handled in store
+        setErrors({ form: err.message || 'Could not create account.' });
       }
     } else {
       try {
-        await login(email, password);
+        await login(email.trim(), password);
         navigate('/dashboard');
       } catch (err) {
-        // Handled in store
+        setErrors({ form: err.message || 'Wrong email or password.' });
       }
     }
   };
 
-
   const handleSaveOnboarding = async () => {
     try {
-      await updateProfile({ goals, interests });
-      setShowOnboarding(false);
-      navigate('/dashboard');
-    } catch (err) {
+      await updateProfile({
+        goals: goals.trim() || 'Build and learn faster',
+        interests: interests.trim() || preferredType,
+      });
+    } catch {
+      // Proceed even if profile update fails
+    } finally {
       setShowOnboarding(false);
       navigate('/dashboard');
     }
@@ -92,198 +98,199 @@ export const Auth = () => {
 
   return (
     <div className="min-h-screen bg-theme-bg flex flex-col md:flex-row relative">
-      <div className="absolute top-4 right-4 z-50">
+      <div className="absolute top-5 right-5 z-40">
         <ThemeToggle />
       </div>
 
       {/* =========================================
-          LEFT PANEL (55% on desktop — dark visual)
+          LEFT PANEL (Always dark visual accent)
           ========================================= */}
-      <div className="hidden md:flex md:w-[52%] lg:w-[55%] bg-[#09090F] relative overflow-hidden flex-col justify-between p-10 lg:p-14 text-white">
-        {/* Shifting radial gradient */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-[#7C6FFF]/25 via-[#00D8FF]/10 to-transparent pointer-events-none" />
-
-        {/* Brand Header */}
-        <Link to="/" className="flex items-center space-x-3 z-10">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#7C6FFF] via-[#00D8FF] to-[#FF6B9D] p-0.5 shadow-lg shadow-[#7C6FFF]/30">
-            <div className="w-full h-full bg-[#09090F] rounded-[10px] flex items-center justify-center">
-              <Zap className="w-5 h-5 text-[#7C6FFF]" />
-            </div>
+      <div
+        className="hidden md:flex md:w-[48%] lg:w-[52%] relative overflow-hidden flex-col justify-between p-10 lg:p-14 text-white"
+        style={{
+          background: 'linear-gradient(160deg, #0F0820 0%, #1A0F3C 40%, #0A1628 100%)',
+        }}
+      >
+        <Link to="/" className="flex items-center space-x-2.5 z-10 w-fit">
+          <div className="w-8 h-8 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center">
+            <Zap className="w-4 h-4 text-[#7C6FFF]" />
           </div>
-          <span className="font-heading font-extrabold text-2xl tracking-tight">
-            BrainSpark <span className="gradient-text">AI</span>
+          <span className="font-heading font-bold text-lg tracking-tight text-white">
+            BrainSpark AI
           </span>
         </Link>
 
-        {/* Center Floating Cards */}
-        <div className="my-auto z-10 max-w-md space-y-4">
+        {/* 3 Floating Stat Cards */}
+        <div className="my-auto z-10 max-w-sm space-y-4">
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.1, duration: 0.5 }}
-            className="p-4 rounded-2xl bg-white/[0.04] backdrop-blur-xl border border-white/10 flex items-center space-x-4 shadow-xl"
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1, duration: 0.4 }}
+            className="animate-drift-1 px-5 py-4 rounded-xl border border-white/15 backdrop-blur-md"
+            style={{ backgroundColor: 'rgba(255, 255, 255, 0.08)' }}
           >
-            <div className="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0">
-              <MessageSquare className="w-5 h-5" />
-            </div>
-            <div>
-              <p className="text-sm font-bold text-white">MindChat Advisor</p>
-              <p className="text-xs text-gray-400">Personalized counsel referencing your exact goals.</p>
-            </div>
+            <p className="text-[14px] font-medium text-white/95">
+              📄 2 papers analyzed today
+            </p>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.25, duration: 0.5 }}
-            className="p-4 rounded-2xl bg-white/[0.04] backdrop-blur-xl border border-white/10 flex items-center space-x-4 shadow-xl ml-6"
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3, duration: 0.4 }}
+            className="animate-drift-2 ml-6 px-5 py-4 rounded-xl border border-white/15 backdrop-blur-md"
+            style={{ backgroundColor: 'rgba(255, 255, 255, 0.08)' }}
           >
-            <div className="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center shrink-0">
-              <FileText className="w-5 h-5" />
-            </div>
-            <div>
-              <p className="text-sm font-bold text-white">PaperBrain RAG</p>
-              <p className="text-xs text-gray-400">Structured 8-part synthesis & verified Q&A.</p>
-            </div>
+            <p className="text-[14px] font-medium text-white/95">
+              ✍️ 847 content pieces generated
+            </p>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.4, duration: 0.5 }}
-            className="p-4 rounded-2xl bg-white/[0.04] backdrop-blur-xl border border-white/10 flex items-center space-x-4 shadow-xl"
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5, duration: 0.4 }}
+            className="animate-drift-3 px-5 py-4 rounded-xl border border-white/15 backdrop-blur-md"
+            style={{ backgroundColor: 'rgba(255, 255, 255, 0.08)' }}
           >
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
-              <GraduationCap className="w-5 h-5" />
-            </div>
-            <div>
-              <p className="text-sm font-bold text-white">Interactive Study Room</p>
-              <p className="text-xs text-gray-400">Quizzes, 3D flashcards & mind maps.</p>
-            </div>
+            <p className="text-[14px] font-medium text-white/95">
+              🧠 1,204 study sessions started
+            </p>
           </motion.div>
         </div>
 
         {/* Bottom Quote */}
         <div className="z-10 border-t border-white/10 pt-6">
-          <p className="font-heading font-bold text-lg text-white/90 italic">
-            "Think faster. Create smarter. Learn deeper."
+          <p className="font-sans italic text-xl text-white/90 leading-snug">
+            &ldquo;The best tool is one that knows you.&rdquo;
           </p>
-          <p className="text-xs text-gray-400 mt-1">Google Gemini API + Persistent Firebase Cloud</p>
         </div>
       </div>
 
       {/* =========================================
-          RIGHT PANEL (45% — Form)
+          RIGHT PANEL (Matches active theme)
           ========================================= */}
-      <div className="flex-1 flex items-center justify-center p-6 sm:p-10 lg:p-14 overflow-y-auto">
-        <div className="w-full max-w-md space-y-6">
+      <div className="flex-1 bg-theme-bg1 flex items-center justify-center p-6 sm:p-10 lg:p-14 overflow-y-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3 }}
+          className="w-full max-w-md bg-theme-bg2 border border-theme-border rounded-2xl p-7 sm:p-9 shadow-premium-card"
+        >
           {/* Mobile Logo */}
-          <div className="md:hidden flex items-center space-x-2.5 mb-6">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#7C6FFF] to-[#00D8FF] flex items-center justify-center text-white">
-              <Zap className="w-4 h-4" />
-            </div>
-            <span className="font-heading font-extrabold text-xl text-theme-text">BrainSpark AI</span>
-          </div>
+          <Link to="/" className="md:hidden flex items-center space-x-2 mb-6">
+            <Zap className="w-5 h-5 text-theme-primary" />
+            <span className="font-heading font-bold text-lg text-theme-text">BrainSpark AI</span>
+          </Link>
 
-          {/* Sliding Tabs */}
-          <div className="flex border-b border-theme-border relative">
+          {/* Text Tabs with Animated Underline */}
+          <div className="flex border-b border-theme-border relative mb-7">
             <button
-              onClick={() => setTab('signin')}
-              className={`flex-1 pb-3 text-sm font-heading font-bold transition-colors ${
-                tab === 'signin' ? 'text-theme-primary' : 'text-theme-textSecondary hover:text-theme-text'
+              type="button"
+              onClick={() => {
+                setTab('signin');
+                setErrors({});
+              }}
+              className={`flex-1 pb-3 text-[15px] font-heading font-semibold transition-colors ${
+                tab === 'signin'
+                  ? 'text-theme-primary'
+                  : 'text-theme-textSecondary hover:text-theme-text'
               }`}
             >
               Sign In
             </button>
             <button
-              onClick={() => setTab('signup')}
-              className={`flex-1 pb-3 text-sm font-heading font-bold transition-colors ${
-                tab === 'signup' ? 'text-theme-primary' : 'text-theme-textSecondary hover:text-theme-text'
+              type="button"
+              onClick={() => {
+                setTab('signup');
+                setErrors({});
+              }}
+              className={`flex-1 pb-3 text-[15px] font-heading font-semibold transition-colors ${
+                tab === 'signup'
+                  ? 'text-theme-primary'
+                  : 'text-theme-textSecondary hover:text-theme-text'
               }`}
             >
               Sign Up
             </button>
 
-            {/* Sliding Underline */}
             <motion.div
-              layoutId="auth-underline"
-              className="absolute bottom-0 h-0.5 bg-gradient-to-r from-theme-primary to-theme-secondary"
+              className="absolute bottom-0 h-[2px] bg-theme-primary"
               initial={false}
               animate={{ left: tab === 'signin' ? '0%' : '50%', width: '50%' }}
-              transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+              transition={{ duration: 0.2, ease: 'easeInOut' }}
             />
           </div>
 
-          {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <AnimatePresence mode="wait">
-              {tab === 'signup' && (
-                <motion.div
-                  key="signup-name"
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
-                  exit={{ opacity: 0, height: 0 }}
-                  className="space-y-4 overflow-hidden"
-                >
-                  <div>
-                    <label className="block text-xs font-semibold text-theme-textSecondary mb-1">
-                      Full Name
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      placeholder="e.g. Shivam Rai"
-                      className="w-full px-4 py-2.5 rounded-xl bg-theme-surface border border-theme-border text-sm text-theme-text placeholder-theme-textSecondary/60 focus:outline-none focus:border-theme-primary transition-colors"
-                    />
-                  </div>
+          {errors.form && (
+            <div className="mb-5 px-3.5 py-2.5 rounded-lg bg-red-500/10 border border-red-500/30 text-xs text-red-500 font-medium">
+              {errors.form}
+            </div>
+          )}
 
-                  <div>
-                    <label className="block text-xs font-semibold text-theme-textSecondary mb-1">
-                      Profession / Role
-                    </label>
-                    <select
-                      value={profession}
-                      onChange={(e) => setProfession(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-xl bg-theme-surface border border-theme-border text-sm text-theme-text focus:outline-none focus:border-theme-primary transition-colors"
-                    >
-                      <option value="Student">Student</option>
-                      <option value="Developer">Developer</option>
-                      <option value="Designer">Designer</option>
-                      <option value="Writer">Writer</option>
-                      <option value="Entrepreneur">Entrepreneur</option>
-                      <option value="Other">Other</option>
-                    </select>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+          {forgotMessage && (
+            <div className="mb-5 px-3.5 py-2.5 rounded-lg bg-theme-codeBg border border-theme-primary/30 text-xs text-theme-primary font-medium">
+              {forgotMessage}
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+            {tab === 'signup' && (
+              <div>
+                <label className="block font-sans font-semibold text-[12px] uppercase tracking-[0.04em] text-theme-textSecondary mb-1.5">
+                  Full Name
+                </label>
+                <input
+                  type="text"
+                  value={name}
+                  onChange={(e) => {
+                    setName(e.target.value);
+                    if (errors.name) setErrors({ ...errors, name: '' });
+                  }}
+                  placeholder="Shivam Rai"
+                  className={`input-field w-full px-4 py-3.5 text-[14px] ${
+                    errors.name ? 'input-error' : ''
+                  }`}
+                />
+                {errors.name && (
+                  <p className="mt-1 text-xs text-red-500">{errors.name}</p>
+                )}
+              </div>
+            )}
 
             <div>
-              <label className="block text-xs font-semibold text-theme-textSecondary mb-1">
-                Email Address
+              <label className="block font-sans font-semibold text-[12px] uppercase tracking-[0.04em] text-theme-textSecondary mb-1.5">
+                Email
               </label>
               <input
                 type="email"
-                required
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (errors.email) setErrors({ ...errors, email: '' });
+                }}
                 placeholder="you@domain.com"
-                className="w-full px-4 py-2.5 rounded-xl bg-theme-surface border border-theme-border text-sm text-theme-text placeholder-theme-textSecondary/60 focus:outline-none focus:border-theme-primary transition-colors"
+                className={`input-field w-full px-4 py-3.5 text-[14px] ${
+                  errors.email ? 'input-error' : ''
+                }`}
               />
+              {errors.email && (
+                <p className="mt-1 text-xs text-red-500">{errors.email}</p>
+              )}
             </div>
 
             <div>
-              <div className="flex items-center justify-between mb-1">
-                <label className="block text-xs font-semibold text-theme-textSecondary">
+              <div className="flex items-center justify-between mb-1.5">
+                <label className="block font-sans font-semibold text-[12px] uppercase tracking-[0.04em] text-theme-textSecondary">
                   Password
                 </label>
                 {tab === 'signin' && (
                   <button
                     type="button"
-                    onClick={() => toast('Password reset link dispatched if registered.')}
-                    className="text-[11px] font-semibold text-theme-primary hover:underline"
+                    onClick={() =>
+                      setForgotMessage('If an account exists for that email, a reset link is on the way.')
+                    }
+                    className="text-xs font-medium text-theme-primary hover:underline"
                   >
                     Forgot Password?
                   </button>
@@ -292,42 +299,55 @@ export const Auth = () => {
               <div className="relative">
                 <input
                   type={showPassword ? 'text' : 'password'}
-                  required
                   value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••"
-                  className="w-full pl-4 pr-10 py-2.5 rounded-xl bg-theme-surface border border-theme-border text-sm text-theme-text placeholder-theme-textSecondary/60 focus:outline-none focus:border-theme-primary transition-colors"
+                  onChange={(e) => {
+                    setPassword(e.target.value);
+                    if (errors.password) setErrors({ ...errors, password: '' });
+                  }}
+                  placeholder="At least 6 characters"
+                  className={`input-field w-full pl-4 pr-11 py-3.5 text-[14px] ${
+                    errors.password ? 'input-error' : ''
+                  }`}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-3 text-theme-textSecondary hover:text-theme-text"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-theme-textSecondary hover:text-theme-text"
+                  aria-label="Toggle password visibility"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
+              {errors.password && (
+                <p className="mt-1 text-xs text-red-500">{errors.password}</p>
+              )}
             </div>
 
             {tab === 'signup' && (
               <div>
-                <label className="block text-xs font-semibold text-theme-textSecondary mb-1">
-                  Confirm Password
+                <label className="block font-sans font-semibold text-[12px] uppercase tracking-[0.04em] text-theme-textSecondary mb-1.5">
+                  Profession
                 </label>
-                <input
-                  type="password"
-                  required
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  placeholder="••••••••"
-                  className="w-full px-4 py-2.5 rounded-xl bg-theme-surface border border-theme-border text-sm text-theme-text placeholder-theme-textSecondary/60 focus:outline-none focus:border-theme-primary transition-colors"
-                />
+                <select
+                  value={profession}
+                  onChange={(e) => setProfession(e.target.value)}
+                  className="input-field w-full px-4 py-3.5 text-[14px]"
+                >
+                  <option value="Student">Student</option>
+                  <option value="Developer">Developer</option>
+                  <option value="Designer">Designer</option>
+                  <option value="Writer">Writer</option>
+                  <option value="Entrepreneur">Entrepreneur</option>
+                  <option value="Researcher">Researcher</option>
+                  <option value="Other">Other</option>
+                </select>
               </div>
             )}
 
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full gradient-btn py-3 rounded-xl font-heading font-bold text-sm shadow-lg shadow-[#7C6FFF]/20 flex items-center justify-center space-x-2 transition-all disabled:opacity-50"
+              className="btn-primary w-full py-3.5 rounded-[10px] font-sans font-semibold text-[14px] flex items-center justify-center space-x-2 mt-2 disabled:opacity-50"
             >
               {isLoading ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -339,29 +359,33 @@ export const Auth = () => {
               )}
             </button>
           </form>
-
-
-        </div>
+        </motion.div>
       </div>
 
       {/* =========================================
-          ONBOARDING MODAL (After Sign Up)
+          POST-SIGNUP ONBOARDING MODAL
           ========================================= */}
       <AnimatePresence>
         {showOnboarding && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+          <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-black/60">
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="glass-card rounded-2xl p-6 sm:p-8 max-w-md w-full border border-theme-border space-y-4"
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 40 }}
+              transition={{ duration: 0.25 }}
+              className="surface-card rounded-2xl p-6 sm:p-8 max-w-md w-full space-y-5"
             >
-              <div className="flex items-center justify-between">
-                <div className="inline-flex items-center space-x-2 text-xs font-bold text-theme-primary">
-                  <Sparkles className="w-4 h-4" />
-                  <span>Personalize Your Experience</span>
+              <div className="flex items-start justify-between">
+                <div>
+                  <h3 className="font-heading font-bold text-xl text-theme-text">
+                    Set your focus once
+                  </h3>
+                  <p className="text-xs text-theme-textSecondary mt-1">
+                    MindChat uses this to keep its answers relevant to your work.
+                  </p>
                 </div>
                 <button
+                  type="button"
                   onClick={() => {
                     setShowOnboarding(false);
                     navigate('/dashboard');
@@ -372,58 +396,74 @@ export const Auth = () => {
                 </button>
               </div>
 
-              <h3 className="text-xl font-heading font-bold text-theme-text">Tell us about you</h3>
-              <p className="text-xs text-theme-textSecondary leading-relaxed">
-                MindChat adapts its advice based on your ambitions and current focus areas.
-              </p>
-
-              <div className="space-y-3">
+              <div className="space-y-4">
                 <div>
-                  <label className="block text-xs font-semibold text-theme-text mb-1 flex items-center space-x-1.5">
-                    <Target className="w-3.5 h-3.5 text-theme-primary" />
-                    <span>Current Ambitions / Goals</span>
+                  <label className="block font-sans font-semibold text-[11px] uppercase tracking-wider text-theme-textSecondary mb-1.5">
+                    Goals
                   </label>
                   <textarea
                     rows={2}
                     value={goals}
                     onChange={(e) => setGoals(e.target.value)}
-                    placeholder="e.g. Master system architecture and ship production AI"
-                    className="w-full px-3 py-2 rounded-xl bg-theme-surface border border-theme-border text-xs text-theme-text focus:outline-none focus:border-theme-primary resize-none"
+                    placeholder="e.g. Land a product role, finish my thesis on transformers"
+                    className="input-field w-full px-3.5 py-2.5 text-sm resize-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-theme-text mb-1 flex items-center space-x-1.5">
-                    <Compass className="w-3.5 h-3.5 text-theme-secondary" />
-                    <span>Topics of Interest</span>
+                  <label className="block font-sans font-semibold text-[11px] uppercase tracking-wider text-theme-textSecondary mb-1.5">
+                    Interests
                   </label>
                   <textarea
                     rows={2}
                     value={interests}
                     onChange={(e) => setInterests(e.target.value)}
-                    placeholder="e.g. Gemini 1.5 Pro, Distributed Consensus, High-Scale Web"
-                    className="w-full px-3 py-2 rounded-xl bg-theme-surface border border-theme-border text-xs text-theme-text focus:outline-none focus:border-theme-primary resize-none"
+                    placeholder="e.g. System design, distributed databases, technical writing"
+                    className="input-field w-full px-3.5 py-2.5 text-sm resize-none"
                   />
+                </div>
+
+                <div>
+                  <label className="block font-sans font-semibold text-[11px] uppercase tracking-wider text-theme-textSecondary mb-2">
+                    Preferred content type
+                  </label>
+                  <div className="flex flex-wrap gap-2">
+                    {CONTENT_PREFS.map((pref) => (
+                      <button
+                        key={pref}
+                        type="button"
+                        onClick={() => setPreferredType(pref)}
+                        className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
+                          preferredType === pref
+                            ? 'bg-theme-primary text-white'
+                            : 'bg-theme-codeBg text-theme-textSecondary border border-theme-border hover:text-theme-text'
+                        }`}
+                      >
+                        {pref}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
 
-              <div className="pt-2 flex items-center justify-end space-x-3">
+              <div className="pt-2 flex items-center justify-between">
                 <button
                   type="button"
                   onClick={() => {
                     setShowOnboarding(false);
                     navigate('/dashboard');
                   }}
-                  className="px-4 py-2 text-xs font-semibold text-theme-textSecondary hover:text-theme-text"
+                  className="text-xs font-medium text-theme-textSecondary hover:text-theme-text"
                 >
-                  Skip for Now
+                  Skip for now
                 </button>
                 <button
                   type="button"
                   onClick={handleSaveOnboarding}
-                  className="gradient-btn px-5 py-2.5 rounded-xl text-xs font-bold shadow-md shadow-[#7C6FFF]/20"
+                  className="btn-primary px-5 py-2.5 rounded-[8px] text-xs font-semibold inline-flex items-center space-x-1.5"
                 >
-                  Save & Continue →
+                  <span>Save &amp; Continue</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
             </motion.div>
