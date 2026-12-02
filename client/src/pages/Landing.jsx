@@ -4,141 +4,120 @@ import { motion } from 'framer-motion';
 import {
   Zap,
   ArrowRight,
-  ArrowDown,
   FileText,
-  PenTool,
+  Pen,
   Check,
-  MessageSquare,
-  GraduationCap,
+  Star,
 } from 'lucide-react';
 import { LandingNavbar } from '../components/LandingNavbar.jsx';
 
 export const Landing = () => {
   return (
-    <div className="min-h-screen bg-theme-bg text-theme-text overflow-x-hidden selection:bg-theme-primary selection:text-white">
+    <div className="min-h-screen bg-theme-bg text-theme-text overflow-x-hidden selection:bg-[#2563EB] selection:text-white">
       <LandingNavbar />
 
       {/* =========================================
-          HERO SECTION — Asymmetric 55% / 45% Split
+          HERO SECTION — 55% / 45% Split
           ========================================= */}
-      <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 px-5 sm:px-8 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+      <section className="max-w-[1120px] mx-auto px-5 sm:px-8 pt-[140px] pb-[60px]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* LEFT COLUMN (55% -> 7 cols) */}
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35 }}
+            transition={{ duration: 0.25, ease: 'easeOut' }}
             className="lg:col-span-7 text-left"
           >
-            <p className="font-sans font-medium text-[11px] uppercase tracking-[0.1em] text-theme-textSecondary mb-5">
-              AI PLATFORM &nbsp;·&nbsp; POWERED BY GEMINI
+            <p className="font-sans font-semibold text-[11px] uppercase tracking-[0.1em] text-[#2563EB] mb-4">
+              FEATURED IN GOOGLE GEMINI API HACKATHON
             </p>
 
-            <h1 className="font-heading font-extrabold text-[34px] sm:text-[46px] lg:text-[52px] leading-[1.08] tracking-[-0.02em] text-theme-text">
+            <h1 className="font-heading font-extrabold text-[32px] sm:text-[44px] lg:text-[52px] leading-[1.05] tracking-[-0.025em] text-theme-text">
               <span className="block">Four AI tools.</span>
-              <span className="block">One platform</span>
-              <span className="block gradient-text">that actually</span>
-              <span className="block gradient-text">works.</span>
+              <span className="block">Built for real work.</span>
             </h1>
 
-            <p className="mt-6 font-sans font-normal text-[17px] leading-[1.8] text-theme-textSecondary max-w-[440px]">
-              BrainSpark AI gives you a personal advisor that remembers you, a research paper
-              analyzer with structured eight-section reports, a content studio for ten formats,
-              and a study room that turns any topic into quizzes, flashcards, and a mind map.
-              Your data persists. Your work is real.
+            <p className="mt-5 font-sans font-normal text-[17px] leading-[1.8] text-theme-textSecondary max-w-[440px]">
+              MindChat remembers your goals and past conversations. PaperBrain turns research
+              papers into structured 8-part analyses. ContentForge writes code, scripts, and
+              emails that actually work. The Study Room generates a full quiz, flashcard set,
+              and mind map from any topic. Your data persists across every session.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
                 to="/auth?mode=signup"
-                className="btn-primary px-[28px] py-[14px] rounded-[8px] font-sans font-medium text-[15px] inline-flex items-center space-x-2"
+                className="btn-primary px-6 py-3 text-[15px] font-medium inline-flex items-center"
               >
-                <span>Start for free</span>
-                <ArrowRight className="w-4 h-4" />
+                Start for free
               </Link>
 
               <a
-                href="#how"
-                className="group inline-flex items-center space-x-1.5 text-[15px] font-medium text-theme-textSecondary hover:text-theme-text px-2 py-2 transition-colors"
+                href="#how-it-works"
+                className="group inline-flex items-center space-x-1.5 text-[15px] font-medium text-theme-text hover:text-[#2563EB] transition-colors"
               >
-                <span className="link-underline">See how it works</span>
-                <ArrowDown className="w-4 h-4 transition-transform duration-200 group-hover:translate-y-1" />
+                <span>See how it works</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-[3px]" />
               </a>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-theme-textSecondary">
-              <span className="inline-flex items-center gap-1.5">
-                <Check className="w-3.5 h-3.5 text-theme-success" />
-                No credit card
+            <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[12px] text-theme-textSecondary">
+              <span className="inline-flex items-center gap-1">
+                <Check className="w-3.5 h-3.5 text-[#059669]" />
+                Free to start
               </span>
-              <span className="text-theme-textMuted">·</span>
-              <span className="inline-flex items-center gap-1.5">
-                <Check className="w-3.5 h-3.5 text-theme-success" />
+              <span>·</span>
+              <span className="inline-flex items-center gap-1">
+                <Check className="w-3.5 h-3.5 text-[#059669]" />
                 Powered by Gemini
               </span>
-              <span className="text-theme-textMuted">·</span>
-              <span className="inline-flex items-center gap-1.5">
-                <Check className="w-3.5 h-3.5 text-theme-success" />
-                Persistent cloud storage
+              <span>·</span>
+              <span className="inline-flex items-center gap-1">
+                <Check className="w-3.5 h-3.5 text-[#059669]" />
+                Data saved to your account
               </span>
             </div>
           </motion.div>
 
-          {/* RIGHT COLUMN (45% -> 5 cols): Floating MindChat UI Preview */}
+          {/* RIGHT COLUMN (45% -> 5 cols): MindChat UI Preview */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
+            initial={{ opacity: 0, x: 24 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.5, duration: 0.45 }}
+            transition={{ delay: 0.6, duration: 0.4, ease: 'easeOut' }}
             className="lg:col-span-5"
           >
-            <div className="bg-theme-bg2 border border-theme-border rounded-[16px] p-5 shadow-premium-card transform lg:-rotate-2 hover:rotate-0 transition-transform duration-300">
-              {/* Mock Window Bar */}
-              <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-theme-border">
-                <div className="flex items-center space-x-2">
-                  <Zap className="w-4 h-4 text-theme-primary" />
-                  <span className="font-heading font-semibold text-sm text-theme-text">MindChat</span>
-                </div>
-                <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-theme-codeBg text-theme-primary">
-                  Personalized to Alex
-                </span>
-              </div>
-
-              {/* Chat Bubbles */}
-              <div className="space-y-3.5">
-                <div className="flex justify-end">
-                  <div className="bg-theme-primary text-white text-[13px] leading-relaxed px-4 py-2.5 rounded-[14px] rounded-br-[4px] max-w-[85%]">
-                    What should I focus on this week as a CS student?
-                  </div>
-                </div>
-
-                <div className="flex items-start space-x-2.5">
-                  <div className="w-6 h-6 rounded-full bg-theme-codeBg flex items-center justify-center shrink-0 mt-0.5">
-                    <Zap className="w-3 h-3 text-theme-primary" />
-                  </div>
-                  <div className="relative bg-theme-bg3 border border-theme-border text-theme-text text-[13px] leading-relaxed px-4 py-3 rounded-[14px] rounded-bl-[4px]">
-                    <p>
-                      Based on your goal to get into product management and your last session on
-                      system design, here&apos;s your focus plan for this week:
-                    </p>
-                    <p className="mt-2 text-theme-textSecondary">
-                      1. Draft one PRD teardown on a tool you use daily...
-                    </p>
-                    <div className="absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-theme-bg3 to-transparent rounded-b-[14px]" />
-                  </div>
+            <div className="bg-theme-s2 border border-theme-border rounded-[10px] p-5 shadow-md lg:-rotate-[1.5deg] hover:rotate-0 transition-transform duration-300 ease-out space-y-3.5">
+              {/* User message right */}
+              <div className="flex justify-end">
+                <div className="bg-theme-s3 text-theme-text text-[14px] px-[14px] py-[10px] rounded-[8px] max-w-[85%] leading-relaxed">
+                  What should I prioritize this month as a CS student?
                 </div>
               </div>
 
-              {/* Static Chip Row */}
-              <div className="mt-4 pt-3 border-t border-theme-border flex flex-wrap gap-2">
-                <span className="text-[11px] font-medium px-3 py-1 rounded-full bg-theme-bg1 border border-theme-border text-theme-textSecondary">
-                  Weekly productivity plan
-                </span>
-                <span className="text-[11px] font-medium px-3 py-1 rounded-full bg-theme-bg1 border border-theme-border text-theme-textSecondary">
-                  Mock interview prep
-                </span>
-                <span className="text-[11px] font-medium px-3 py-1 rounded-full bg-theme-bg1 border border-theme-border text-theme-textSecondary">
-                  30-day habit track
-                </span>
+              {/* AI message left */}
+              <div className="flex justify-start">
+                <div className="relative bg-[#2563EB] text-white text-[14px] px-[14px] py-[10px] rounded-[8px] max-w-[90%] leading-relaxed overflow-hidden">
+                  <p>
+                    Based on your goal to break into product management and your last session on
+                    system design, here are three things worth your time this week:
+                  </p>
+                  <p className="mt-1.5 text-white/75">
+                    1. Write one product teardown on a developer tool...
+                  </p>
+                  <div className="absolute inset-x-0 bottom-0 h-7 bg-gradient-to-t from-[#2563EB] to-transparent" />
+                </div>
+              </div>
+
+              {/* 3 suggestion chips */}
+              <div className="pt-2 flex flex-wrap gap-2">
+                {['Interview prep', 'Portfolio project', 'Resume review'].map((chip) => (
+                  <span
+                    key={chip}
+                    className="bg-theme-s3 border border-theme-border text-[12px] font-medium text-theme-text px-3 py-1.5 rounded-full"
+                  >
+                    {chip}
+                  </span>
+                ))}
               </div>
             </div>
           </motion.div>
@@ -146,146 +125,146 @@ export const Landing = () => {
       </section>
 
       {/* =========================================
-          FEATURES SECTION — Asymmetric Bento Grid
+          FEATURES SECTION — Asymmetric 12-Col Bento Grid
           ========================================= */}
-      <section id="features" className="py-20 px-5 sm:px-8 max-w-7xl mx-auto">
-        <div className="max-w-xl mb-12">
-          <p className="font-sans font-medium text-[12px] uppercase tracking-[0.05em] text-theme-primary mb-2">
-            THE WORKSPACE
+      <section id="features" className="max-w-[1120px] mx-auto px-5 sm:px-8 py-20">
+        <div className="mb-12">
+          <p className="font-sans font-semibold text-[11px] uppercase tracking-[0.1em] text-[#2563EB] mb-2">
+            WHAT&apos;S INSIDE
           </p>
-          <h2 className="font-heading font-bold text-[24px] sm:text-[32px] leading-tight text-theme-text">
-            Four focused tools. Zero filler.
+          <h2 className="font-heading font-bold text-[24px] sm:text-[32px] tracking-[-0.015em] text-theme-text">
+            Four tools. Each one actually useful.
           </h2>
-          <p className="mt-3 text-[15px] text-theme-textSecondary leading-[1.75]">
-            Pick whichever tool fits the work in front of you. Everything saves to your account automatically.
+          <p className="mt-3 text-[17px] text-theme-textSecondary max-w-[540px] leading-[1.8]">
+            No subscription tiers. No feature gating. All four features are yours after one account.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          {/* ROW 1, COL 1: Large Card — MindChat (60% -> 7 cols) */}
-          <div className="lg:col-span-7 surface-card rounded-2xl p-9 flex flex-col justify-between group hover:border-[#7C6FFF] transition-colors">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          {/* MindChat (col 1-7, large) */}
+          <div className="lg:col-span-7 bg-theme-s2 border border-theme-border rounded-[12px] p-8 flex flex-col justify-between transition-all duration-200 hover:-translate-y-[2px] hover:border-[#2563EB] hover:shadow-lg group">
             <div>
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="font-heading font-semibold text-[20px] text-theme-text">MindChat</h3>
-                <span className="w-2.5 h-2.5 rounded-full bg-[#7C6FFF]" />
-              </div>
-              <p className="text-[15px] text-theme-textSecondary leading-[1.75] max-w-lg">
-                MindChat reads your profession, goals, and past 30 conversations before it responds.
-                It knows who you are. It remembers what you said last time.
+              <p className="font-sans font-semibold text-[11px] uppercase tracking-[0.1em] text-[#2563EB]">
+                MINDCHAT
+              </p>
+              <h3 className="font-heading font-bold text-[22px] text-theme-text mt-2">
+                Advice that remembers context
+              </h3>
+              <p className="mt-2 text-[15px] text-theme-textSecondary leading-[1.75] max-w-lg">
+                MindChat reads your profession, stated goals, and last 30 messages before it writes
+                a word. Ask for a study schedule, interview drill, or career check-in.
               </p>
 
-              {/* Mini Visual Illustration: 2 Message Bubbles */}
-              <div className="mt-6 p-4 rounded-xl bg-theme-bg1 border border-theme-border space-y-2.5 max-w-md">
+              {/* Mini CSS message bubbles */}
+              <div className="mt-6 space-y-2 max-w-sm">
                 <div className="flex justify-end">
-                  <div className="bg-[#7C6FFF] text-white text-[12px] px-3 py-1.5 rounded-lg rounded-br-none">
-                    Prep me for tomorrow&apos;s backend interview
+                  <div className="bg-theme-s3 border border-theme-border text-[12px] text-theme-text px-3 py-1.5 rounded-[6px]">
+                    Review my system design prep plan
                   </div>
                 </div>
                 <div className="flex justify-start">
-                  <div className="bg-theme-bg2 border border-theme-border text-theme-text text-[12px] px-3 py-1.5 rounded-lg rounded-bl-none">
-                    Since you&apos;re targeting Node.js roles, let&apos;s drill event loop queues first.
+                  <div className="bg-[#2563EB] text-[12px] text-white px-3 py-1.5 rounded-[6px]">
+                    You finished caching yesterday. Today: sharding &amp; consistent hashing.
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="mt-7">
+            <div className="mt-6 flex justify-end">
               <Link
                 to="/dashboard/mindchat"
-                className="link-underline text-[14px] font-medium text-[#7C6FFF] inline-flex items-center gap-1"
+                className="inline-flex items-center space-x-1 text-[13px] font-medium text-[#2563EB]"
               >
                 <span>Open</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-[2px]" />
               </Link>
             </div>
           </div>
 
-          {/* ROW 1, COL 2: Medium Card — PaperBrain (40% -> 5 cols) */}
-          <div className="lg:col-span-5 surface-card rounded-2xl p-6 flex flex-col justify-between hover:border-[#00D8FF] transition-colors">
+          {/* PaperBrain (col 8-12, small) */}
+          <div className="lg:col-span-5 bg-theme-s2 border border-theme-border rounded-[12px] p-6 flex flex-col justify-between transition-all duration-200 hover:-translate-y-[2px] hover:border-[#0D9488] hover:shadow-lg group">
             <div>
-              <div className="w-10 h-10 rounded-lg bg-[#00D8FF]/10 flex items-center justify-center mb-5">
-                <FileText className="w-6 h-6 text-[#00D8FF]" />
-              </div>
-              <h3 className="font-heading font-semibold text-[20px] text-theme-text mb-2">
+              <FileText className="w-6 h-6 text-[#0D9488]" />
+              <h3 className="font-heading font-bold text-[22px] text-theme-text mt-4">
                 PaperBrain
               </h3>
-              <p className="text-[15px] text-theme-textSecondary leading-[1.75]">
-                Upload a PDF up to 20MB. You get an eight-section breakdown, follow-up Q&amp;A, and a clean PDF summary.
+              <p className="mt-2 text-[15px] text-theme-textSecondary leading-[1.75]">
+                Drop a PDF up to 20MB. Get eight structured sections — from plain summary to
+                limitations — plus direct Q&amp;A.
               </p>
             </div>
 
-            <div className="mt-6">
+            <div className="mt-6 flex justify-end">
               <Link
                 to="/dashboard/paperbrain"
-                className="link-underline text-[14px] font-medium text-[#00D8FF] inline-flex items-center gap-1"
+                className="inline-flex items-center space-x-1 text-[13px] font-medium text-[#2563EB]"
               >
                 <span>Open</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-[2px]" />
               </Link>
             </div>
           </div>
 
-          {/* ROW 2, COL 1: Medium Card — ContentForge (40% -> 5 cols) */}
-          <div className="lg:col-span-5 surface-card rounded-2xl p-6 flex flex-col justify-between hover:border-[#F59E0B] transition-colors">
+          {/* ContentForge (col 1-5, small) */}
+          <div className="lg:col-span-5 bg-theme-s2 border border-theme-border rounded-[12px] p-6 flex flex-col justify-between transition-all duration-200 hover:-translate-y-[2px] hover:border-[#D97706] hover:shadow-lg group">
             <div>
-              <div className="w-10 h-10 rounded-lg bg-[#F59E0B]/10 flex items-center justify-center mb-5">
-                <PenTool className="w-6 h-6 text-[#F59E0B]" />
-              </div>
-              <h3 className="font-heading font-semibold text-[20px] text-theme-text mb-2">
+              <Pen className="w-6 h-6 text-[#D97706]" />
+              <h3 className="font-heading font-bold text-[22px] text-theme-text mt-4">
                 ContentForge
               </h3>
-              <p className="text-[15px] text-theme-textSecondary leading-[1.75]">
-                Pick from 10 formats, 5 tones, and 3 lengths. Write blog posts, cold emails, scripts, or syntax-highlighted code.
+              <p className="mt-2 text-[15px] text-theme-textSecondary leading-[1.75]">
+                Ten formats, five tones, three lengths. Generate working code, YouTube scripts
+                with cue tags, or outbound emails.
               </p>
             </div>
 
-            <div className="mt-6">
+            <div className="mt-6 flex justify-end">
               <Link
                 to="/dashboard/contentforge"
-                className="link-underline text-[14px] font-medium text-[#F59E0B] inline-flex items-center gap-1"
+                className="inline-flex items-center space-x-1 text-[13px] font-medium text-[#2563EB]"
               >
                 <span>Open</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-[2px]" />
               </Link>
             </div>
           </div>
 
-          {/* ROW 2, COL 2: Large Card — Study Room (60% -> 7 cols) */}
-          <div className="lg:col-span-7 surface-card rounded-2xl p-9 flex flex-col justify-between hover:border-[#00E5A0] transition-colors">
+          {/* Study Room (col 6-12, large) */}
+          <div className="lg:col-span-7 bg-theme-s2 border border-theme-border rounded-[12px] p-8 flex flex-col justify-between transition-all duration-200 hover:-translate-y-[2px] hover:border-[#E11D48] hover:shadow-lg group">
             <div>
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="font-heading font-semibold text-[20px] text-theme-text">
-                  Study Room
-                </h3>
-                <span className="w-2.5 h-2.5 rounded-full bg-[#00E5A0]" />
-              </div>
-              <p className="text-[15px] text-theme-textSecondary leading-[1.75] max-w-lg">
-                Paste your lecture notes or type any topic. In seconds you get 10 quiz questions,
-                15 flip flashcards, and an interactive mind map.
+              <p className="font-sans font-semibold text-[11px] uppercase tracking-[0.1em] text-[#0D9488]">
+                STUDY ROOM
+              </p>
+              <h3 className="font-heading font-bold text-[22px] text-theme-text mt-2">
+                Turn notes into active recall
+              </h3>
+              <p className="mt-2 text-[15px] text-theme-textSecondary leading-[1.75] max-w-lg">
+                Enter any topic or paste lecture notes. One click builds a 10-question quiz, 15
+                two-sided flashcards, and an interactive concept mind map.
               </p>
 
-              {/* Mini Visual Illustration: 3 Quiz Option Buttons */}
-              <div className="mt-6 p-4 rounded-xl bg-theme-bg1 border border-theme-border space-y-2 max-w-md">
-                <div className="flex items-center justify-between px-3 py-2 rounded-lg bg-theme-bg2 border border-theme-border text-[12px] text-theme-textSecondary">
-                  <span>A. Depth-first traversal uses a queue</span>
+              {/* Mini CSS quiz options A, B, C */}
+              <div className="mt-6 space-y-1.5 max-w-sm">
+                <div className="px-3 py-1.5 rounded-[6px] bg-theme-s1 border border-theme-border text-[12px] text-theme-textSecondary">
+                  A. Breadth-first search uses O(1) space
                 </div>
-                <div className="flex items-center justify-between px-3 py-2 rounded-lg bg-[#00E5A0]/10 border border-[#00E5A0]/50 text-[12px] text-theme-text font-medium">
+                <div className="px-3 py-1.5 rounded-[6px] bg-[#0D9488]/10 border border-[#0D9488] text-[12px] text-theme-text font-medium flex items-center justify-between">
                   <span>B. Balanced BST lookup runs in O(log n)</span>
-                  <Check className="w-3.5 h-3.5 text-[#00E5A0]" />
+                  <Check className="w-3.5 h-3.5 text-[#0D9488]" />
                 </div>
-                <div className="flex items-center justify-between px-3 py-2 rounded-lg bg-theme-bg2 border border-theme-border text-[12px] text-theme-textSecondary">
-                  <span>C. Hash tables guarantee sorted order</span>
+                <div className="px-3 py-1.5 rounded-[6px] bg-theme-s1 border border-theme-border text-[12px] text-theme-textSecondary">
+                  C. Quicksort is always O(n) worst-case
                 </div>
               </div>
             </div>
 
-            <div className="mt-7">
+            <div className="mt-6 flex justify-end">
               <Link
                 to="/dashboard/studyroom"
-                className="link-underline text-[14px] font-medium text-[#00E5A0] inline-flex items-center gap-1"
+                className="inline-flex items-center space-x-1 text-[13px] font-medium text-[#2563EB]"
               >
                 <span>Open</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-[2px]" />
               </Link>
             </div>
           </div>
@@ -293,191 +272,142 @@ export const Landing = () => {
       </section>
 
       {/* =========================================
-          HOW IT WORKS — Zigzag Layout
+          HOW IT WORKS — Horizontal 3-Step with Dashed Line
           ========================================= */}
-      <section id="how" className="py-24 bg-theme-bg1 border-y border-theme-border">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="max-w-xl mb-16">
-            <p className="font-sans font-medium text-[12px] uppercase tracking-[0.05em] text-theme-primary mb-2">
-              HOW IT WORKS
-            </p>
-            <h2 className="font-heading font-bold text-[24px] sm:text-[32px] text-theme-text">
-              Up and running in under a minute.
-            </h2>
-          </div>
-
-          <div className="space-y-20">
-            {/* STEP 01: Left text, Right visual */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-              <div className="lg:col-span-6 relative">
-                <span className="font-heading font-extrabold text-[84px] leading-none text-theme-text opacity-[0.07] select-none block -mb-10">
-                  01
-                </span>
-                <h3 className="font-heading font-bold text-[22px] text-theme-text relative z-10">
-                  Create your account in 30 seconds
-                </h3>
-                <p className="mt-3 text-[15px] text-theme-textSecondary leading-[1.8] max-w-md">
-                  Sign up with your email and password. Set your profession and goals once —
-                  BrainSpark AI uses this to shape every response you get.
-                </p>
-              </div>
-              <div className="lg:col-span-6">
-                <div className="surface-card rounded-2xl p-6 max-w-md lg:ml-auto space-y-3">
-                  <div className="text-xs font-medium uppercase tracking-wider text-theme-textSecondary">
-                    Profile Setup
-                  </div>
-                  <div className="h-9 rounded-lg bg-theme-bg3 border border-theme-border px-3 flex items-center text-xs text-theme-text">
-                    Shivam Rai · Product Engineer
-                  </div>
-                  <div className="h-9 rounded-lg bg-theme-bg3 border border-theme-border px-3 flex items-center text-xs text-theme-textSecondary">
-                    Goal: Ship production AI tools faster
-                  </div>
-                  <div className="h-9 rounded-lg bg-theme-primary text-white text-xs font-medium flex items-center justify-center">
-                    Save &amp; Continue →
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* STEP 02: Right text, Left visual */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-              <div className="lg:col-span-6 order-2 lg:order-1">
-                <div className="surface-card rounded-2xl p-5 max-w-md grid grid-cols-2 gap-3">
-                  <div className="p-3.5 rounded-xl bg-theme-bg1 border border-theme-border">
-                    <MessageSquare className="w-4 h-4 text-[#7C6FFF] mb-2" />
-                    <div className="text-xs font-semibold text-theme-text">MindChat</div>
-                  </div>
-                  <div className="p-3.5 rounded-xl bg-theme-bg1 border border-theme-border">
-                    <FileText className="w-4 h-4 text-[#00D8FF] mb-2" />
-                    <div className="text-xs font-semibold text-theme-text">PaperBrain</div>
-                  </div>
-                  <div className="p-3.5 rounded-xl bg-theme-bg1 border border-theme-border">
-                    <PenTool className="w-4 h-4 text-[#F59E0B] mb-2" />
-                    <div className="text-xs font-semibold text-theme-text">ContentForge</div>
-                  </div>
-                  <div className="p-3.5 rounded-xl bg-theme-bg1 border border-theme-border">
-                    <GraduationCap className="w-4 h-4 text-[#00E5A0] mb-2" />
-                    <div className="text-xs font-semibold text-theme-text">Study Room</div>
-                  </div>
-                </div>
-              </div>
-              <div className="lg:col-span-6 order-1 lg:order-2 relative">
-                <span className="font-heading font-extrabold text-[84px] leading-none text-theme-text opacity-[0.07] select-none block -mb-10">
-                  02
-                </span>
-                <h3 className="font-heading font-bold text-[22px] text-theme-text relative z-10">
-                  Choose the tool you need right now
-                </h3>
-                <p className="mt-3 text-[15px] text-theme-textSecondary leading-[1.8] max-w-md">
-                  Four tools, each built for a different kind of work. Pick whichever one fits what
-                  you&apos;re trying to do today. Your other sessions stay exactly where you left them.
-                </p>
-              </div>
-            </div>
-
-            {/* STEP 03: Left text, Right visual */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-              <div className="lg:col-span-6 relative">
-                <span className="font-heading font-extrabold text-[84px] leading-none text-theme-text opacity-[0.07] select-none block -mb-10">
-                  03
-                </span>
-                <h3 className="font-heading font-bold text-[22px] text-theme-text relative z-10">
-                  Get real answers — not generic filler
-                </h3>
-                <p className="mt-3 text-[15px] text-theme-textSecondary leading-[1.8] max-w-md">
-                  Eight sections from one paper upload. Ten formats in your chosen tone. Ten quiz
-                  questions, fifteen flashcards, and a full mind map in the Study Room.
-                </p>
-              </div>
-              <div className="lg:col-span-6">
-                <div className="surface-card rounded-2xl p-5 max-w-md lg:ml-auto space-y-2.5">
-                  <div className="flex items-center justify-between text-xs font-semibold text-theme-text border-b border-theme-border pb-2">
-                    <span>1. Title &amp; Authors</span>
-                    <span className="text-[#00D8FF]">Expanded</span>
-                  </div>
-                  <div className="flex items-center justify-between text-xs text-theme-textSecondary border-b border-theme-border pb-2">
-                    <span>2. Plain English Summary</span>
-                    <span>Ready</span>
-                  </div>
-                  <div className="flex items-center justify-between text-xs text-theme-textSecondary border-b border-theme-border pb-2">
-                    <span>5. Key Findings with Data</span>
-                    <span>4 points</span>
-                  </div>
-                  <div className="flex items-center justify-between text-xs text-theme-textSecondary">
-                    <span>7. Real-World Applications</span>
-                    <span>3 cards</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================
-          TESTIMONIALS SECTION
-          ========================================= */}
-      <section id="about" className="py-24 px-5 sm:px-8 max-w-7xl mx-auto">
-        <div className="max-w-xl mb-12">
-          <p className="font-sans font-medium text-[12px] uppercase tracking-[0.05em] text-theme-primary mb-2">
-            FROM REAL WORKFLOWS
+      <section id="how-it-works" className="max-w-[1120px] mx-auto px-5 sm:px-8 py-20">
+        <div className="mb-12">
+          <p className="font-sans font-semibold text-[11px] uppercase tracking-[0.1em] text-[#2563EB] mb-2">
+            THE PROCESS
           </p>
-          <h2 className="font-heading font-bold text-[24px] sm:text-[32px] text-theme-text">
-            How people actually use it.
+          <h2 className="font-heading font-bold text-[24px] sm:text-[32px] tracking-[-0.015em] text-theme-text">
+            Simple to start. Saves everything automatically.
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Card 1 */}
-          <div className="surface-card rounded-xl p-6 border-l-[3px] border-l-[#00D8FF] flex flex-col justify-between">
-            <p className="italic text-[15px] leading-[1.75] text-theme-text">
-              &ldquo;I uploaded my professor&apos;s 60-page paper on neural architecture. PaperBrain
-              gave me an eight-part breakdown in under a minute. The &lsquo;Plain English Summary&rsquo;
-              section alone saved me two hours of reading.&rdquo;
+        <div className="relative grid grid-cols-1 md:grid-cols-3 gap-10">
+          {/* Dashed connector on desktop */}
+          <div className="hidden md:block absolute top-6 left-[12%] right-[12%] border-t border-dashed border-theme-border pointer-events-none" />
+
+          <div className="relative pt-4">
+            <span className="font-mono text-[48px] leading-none opacity-[0.08] text-theme-text absolute top-0 left-0 select-none">
+              01
+            </span>
+            <h3 className="font-heading font-semibold text-[20px] text-theme-text relative z-10 mt-4">
+              Make an account
+            </h3>
+            <p className="mt-2.5 text-[15px] text-theme-textSecondary leading-[1.75]">
+              Sign up with email. Add your profession and goals once. BrainSpark uses that
+              information in every response from that point on.
             </p>
+          </div>
+
+          <div className="relative pt-4">
+            <span className="font-mono text-[48px] leading-none opacity-[0.08] text-theme-text absolute top-0 left-0 select-none">
+              02
+            </span>
+            <h3 className="font-heading font-semibold text-[20px] text-theme-text relative z-10 mt-4">
+              Pick the tool you need
+            </h3>
+            <p className="mt-2.5 text-[15px] text-theme-textSecondary leading-[1.75]">
+              MindChat for advice. PaperBrain for research. ContentForge for content. Study Room
+              for learning. Each one is separate. All your sessions are saved.
+            </p>
+          </div>
+
+          <div className="relative pt-4">
+            <span className="font-mono text-[48px] leading-none opacity-[0.08] text-theme-text absolute top-0 left-0 select-none">
+              03
+            </span>
+            <h3 className="font-heading font-semibold text-[20px] text-theme-text relative z-10 mt-4">
+              Get answers, not filler
+            </h3>
+            <p className="mt-2.5 text-[15px] text-theme-textSecondary leading-[1.75]">
+              PaperBrain returns eight named sections. ContentForge formats output by content type.
+              The Study Room generates 10 questions, 15 flashcards, and a mind map.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================
+          TESTIMONIALS — Asymmetric widths, NO left accent stripe
+          ========================================= */}
+      <section id="about" className="max-w-[1120px] mx-auto px-5 sm:px-8 py-20">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
+          {/* Card 1 (wider -> 5 cols) */}
+          <div className="md:col-span-5 surface-card rounded-[12px] p-6 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center space-x-1 mb-4">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className="w-3.5 h-3.5 fill-[#D97706] text-[#D97706]" />
+                ))}
+              </div>
+              <p className="text-[15px] text-theme-text leading-[1.75]">
+                &ldquo;I uploaded a 58-page paper on neural architectures. PaperBrain listed the
+                methodology, findings, and limitations in eight separate sections. I didn&apos;t
+                have to read the paper to understand it. I read the paper after because I actually
+                wanted to.&rdquo;
+              </p>
+            </div>
             <div className="mt-6 flex items-center space-x-3">
-              <div className="w-9 h-9 rounded-full bg-[#00D8FF]/15 text-[#00D8FF] font-semibold text-xs flex items-center justify-center">
-                AS
+              <div className="w-9 h-9 rounded-full bg-[#2563EB]/15 text-[#2563EB] font-semibold text-[12px] flex items-center justify-center">
+                AK
               </div>
               <div>
-                <div className="font-semibold text-[13px] text-theme-text">Anjali S.</div>
-                <div className="text-[12px] text-theme-textSecondary">Final Year B.Tech</div>
+                <div className="font-semibold text-[13px] text-theme-text">Anjali K.</div>
+                <div className="text-[12px] text-theme-textSecondary">B.Tech, Computer Science</div>
               </div>
             </div>
           </div>
 
-          {/* Card 2 */}
-          <div className="surface-card rounded-xl p-6 border-l-[3px] border-l-[#F59E0B] flex flex-col justify-between">
-            <p className="italic text-[15px] leading-[1.75] text-theme-text">
-              &ldquo;ContentForge wrote a cold email sequence for me. I sent it to twelve companies
-              and got four replies in two days. The &lsquo;high-converting cold email&rsquo; template
-              actually does what it says.&rdquo;
-            </p>
+          {/* Card 2 (4 cols) */}
+          <div className="md:col-span-4 surface-card rounded-[12px] p-6 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center space-x-1 mb-4">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className="w-3.5 h-3.5 fill-[#D97706] text-[#D97706]" />
+                ))}
+              </div>
+              <p className="text-[15px] text-theme-text leading-[1.75]">
+                &ldquo;I used ContentForge for cold email sequences. Specific: high-converting
+                outbound, 150 words, casual tone. Sent to twelve people. Four replied within 48
+                hours. The template actually did what it claimed.&rdquo;
+              </p>
+            </div>
             <div className="mt-6 flex items-center space-x-3">
-              <div className="w-9 h-9 rounded-full bg-[#F59E0B]/15 text-[#F59E0B] font-semibold text-xs flex items-center justify-center">
+              <div className="w-9 h-9 rounded-full bg-[#0D9488]/15 text-[#0D9488] font-semibold text-[12px] flex items-center justify-center">
                 RM
               </div>
               <div>
                 <div className="font-semibold text-[13px] text-theme-text">Rohan M.</div>
-                <div className="text-[12px] text-theme-textSecondary">Freelance Developer</div>
+                <div className="text-[12px] text-theme-textSecondary">
+                  Freelance Full Stack Developer
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Card 3 */}
-          <div className="surface-card rounded-xl p-6 border-l-[3px] border-l-[#00E5A0] flex flex-col justify-between">
-            <p className="italic text-[15px] leading-[1.75] text-theme-text">
-              &ldquo;I pasted my marketing notes into the Study Room before my exam. Got ten
-              questions, fifteen flashcards, and a full mind map. Scored better than I have all
-              semester.&rdquo;
-            </p>
+          {/* Card 3 (3 cols) */}
+          <div className="md:col-span-3 surface-card rounded-[12px] p-6 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center space-x-1 mb-4">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className="w-3.5 h-3.5 fill-[#D97706] text-[#D97706]" />
+                ))}
+              </div>
+              <p className="text-[15px] text-theme-text leading-[1.75]">
+                &ldquo;Pasted two weeks of marketing notes into the Study Room the night before my
+                exam. Got ten questions, fifteen flashcards, and a mind map showing how all the
+                frameworks connect. Scored my highest mark of the semester.&rdquo;
+              </p>
+            </div>
             <div className="mt-6 flex items-center space-x-3">
-              <div className="w-9 h-9 rounded-full bg-[#00E5A0]/15 text-[#00E5A0] font-semibold text-xs flex items-center justify-center">
+              <div className="w-9 h-9 rounded-full bg-[#D97706]/15 text-[#D97706] font-semibold text-[12px] flex items-center justify-center">
                 PT
               </div>
               <div>
                 <div className="font-semibold text-[13px] text-theme-text">Priya T.</div>
-                <div className="text-[12px] text-theme-textSecondary">MBA Student</div>
+                <div className="text-[12px] text-theme-textSecondary">MBA, Marketing</div>
               </div>
             </div>
           </div>
@@ -485,33 +415,57 @@ export const Landing = () => {
       </section>
 
       {/* =========================================
-          FOOTER — Three-Column Layout
+          CTA SECTION — Surface-2, NO gradient
           ========================================= */}
-      <footer className="border-t border-theme-border bg-theme-bg1">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-12">
+      <section className="bg-theme-s2 border-t border-theme-border py-20 px-5 sm:px-8">
+        <div className="max-w-[1120px] mx-auto">
+          <h2 className="font-heading font-bold text-[24px] sm:text-[32px] tracking-[-0.015em] text-theme-text">
+            Start using all four tools today.
+          </h2>
+          <p className="mt-2 text-[17px] text-theme-textSecondary">
+            Free account. Saved data. Real answers — not demo outputs.
+          </p>
+          <div className="mt-6">
+            <Link
+              to="/auth?mode=signup"
+              className="btn-primary px-7 py-3.5 text-[15px] font-medium inline-flex items-center space-x-2"
+            >
+              <span>Create your account</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+          <p className="mt-3 text-[13px] text-theme-textSecondary">
+            No credit card. Email sign-in.
+          </p>
+        </div>
+      </section>
+
+      {/* =========================================
+          FOOTER — 3 Columns
+          ========================================= */}
+      <footer className="border-t border-theme-border bg-theme-bg">
+        <div className="max-w-[1120px] mx-auto px-5 sm:px-8 py-12">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-            {/* Col 1 */}
             <div>
               <div className="flex items-center space-x-2 mb-3">
-                <Zap className="w-4 h-4 text-theme-primary" />
-                <span className="font-heading font-bold text-base text-theme-text">
+                <Zap className="w-4 h-4 text-[#2563EB]" />
+                <span className="font-heading font-bold text-[16px] text-theme-text">
                   BrainSpark AI
                 </span>
               </div>
-              <p className="text-sm text-theme-textSecondary">
-                Four AI tools. One real platform.
+              <p className="text-[14px] text-theme-textSecondary">
+                Think faster. Create smarter.
               </p>
-              <p className="text-xs text-theme-textMuted mt-3">
+              <p className="text-[12px] text-theme-textMuted mt-3">
                 © {new Date().getFullYear()} BrainSpark AI.
               </p>
             </div>
 
-            {/* Col 2 */}
             <div>
-              <h4 className="font-sans font-semibold text-xs uppercase tracking-wider text-theme-textSecondary mb-3">
-                Product
+              <h4 className="font-sans font-semibold text-[11px] uppercase tracking-[0.07em] text-theme-textSecondary mb-3">
+                Platform
               </h4>
-              <ul className="space-y-2 text-sm text-theme-textSecondary">
+              <ul className="space-y-2 text-[14px] text-theme-textSecondary">
                 <li>
                   <Link to="/dashboard/mindchat" className="hover:text-theme-text transition-colors">
                     MindChat
@@ -535,27 +489,21 @@ export const Landing = () => {
               </ul>
             </div>
 
-            {/* Col 3 */}
             <div>
-              <h4 className="font-sans font-semibold text-xs uppercase tracking-wider text-theme-textSecondary mb-3">
+              <h4 className="font-sans font-semibold text-[11px] uppercase tracking-[0.07em] text-theme-textSecondary mb-3">
                 Built with
               </h4>
-              <div className="flex flex-wrap gap-2">
-                <span className="px-2.5 py-1 rounded-md bg-theme-bg2 border border-theme-border text-xs font-mono text-theme-textSecondary">
-                  Gemini AI
-                </span>
-                <span className="px-2.5 py-1 rounded-md bg-theme-bg2 border border-theme-border text-xs font-mono text-theme-textSecondary">
-                  MongoDB / Firebase
-                </span>
-                <span className="px-2.5 py-1 rounded-md bg-theme-bg2 border border-theme-border text-xs font-mono text-theme-textSecondary">
-                  React
-                </span>
-              </div>
+              <ul className="space-y-2 text-[14px] text-theme-textSecondary">
+                <li>Google Gemini API</li>
+                <li>MongoDB / Firebase</li>
+                <li>React 18 + Vite</li>
+              </ul>
             </div>
           </div>
 
-          <div className="mt-10 pt-6 border-t border-theme-border text-xs text-theme-textMuted">
-            Designed &amp; built by Shivam Rai · MIT License
+          <div className="mt-10 pt-6 border-t border-theme-border flex flex-col sm:flex-row items-center justify-between gap-2 text-[12px] text-theme-textMuted">
+            <span>Designed &amp; built by Shivam Rai</span>
+            <span>MIT License</span>
           </div>
         </div>
       </footer>
