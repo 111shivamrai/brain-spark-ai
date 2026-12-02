@@ -3,391 +3,413 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   Zap,
-  Sparkles,
   ArrowRight,
-  Play,
-  MessageSquare,
+  ArrowDown,
   FileText,
   PenTool,
+  Check,
+  MessageSquare,
   GraduationCap,
-  Lock,
-  Target,
-  CheckCircle2,
-  Star,
-  Github,
-  Twitter,
-  Linkedin,
 } from 'lucide-react';
 import { LandingNavbar } from '../components/LandingNavbar.jsx';
 
 export const Landing = () => {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.2,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
-    },
-  };
-
-  const floatingCardVariants = {
-    initial: { y: 0 },
-    animate: (i) => ({
-      y: [0, -12, 0],
-      transition: {
-        duration: 4 + i,
-        repeat: Infinity,
-        ease: 'easeInOut',
-      },
-    }),
-  };
-
   return (
-    <div className="min-h-screen bg-theme-bg text-theme-text overflow-hidden selection:bg-theme-primary selection:text-white">
+    <div className="min-h-screen bg-theme-bg text-theme-text overflow-x-hidden selection:bg-theme-primary selection:text-white">
       <LandingNavbar />
 
       {/* =========================================
-          HERO SECTION
+          HERO SECTION — Asymmetric 55% / 45% Split
           ========================================= */}
-      <section className="relative pt-32 pb-20 sm:pt-40 sm:pb-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        {/* Glow backdrop */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-gradient-to-tr from-[#7C6FFF]/20 via-[#00D8FF]/15 to-[#FF6B9D]/15 rounded-full blur-[120px] pointer-events-none -z-10" />
-
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="text-center max-w-4xl mx-auto"
-        >
-          {/* Badge */}
-          <motion.div variants={itemVariants} className="inline-block mb-6">
-            <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full glass-card border border-theme-border text-xs font-semibold text-theme-primary shadow-sm">
-              <Sparkles className="w-3.5 h-3.5 text-[#00D8FF]" />
-              <span>✨ Powered by Google Gemini API</span>
-            </div>
-          </motion.div>
-
-          {/* Main Headline */}
-          <motion.h1
-            variants={itemVariants}
-            className="text-4xl sm:text-6xl lg:text-7xl font-heading font-extrabold tracking-tight leading-[1.1] text-theme-text"
-          >
-            Your AI That{' '}
-            <span className="gradient-text">
-              Thinks, Creates & Learns
-            </span>{' '}
-            With You
-          </motion.h1>
-
-          {/* Sub-headline */}
-          <motion.p
-            variants={itemVariants}
-            className="mt-6 text-base sm:text-xl text-theme-textSecondary max-w-2xl mx-auto leading-relaxed"
-          >
-            BrainSpark AI is your personal advisor, research analyst, creative content engine, and study partner — all in one powerful platform.
-          </motion.p>
-
-          {/* CTAs */}
+      <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 px-5 sm:px-8 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          {/* LEFT COLUMN (55% -> 7 cols) */}
           <motion.div
-            variants={itemVariants}
-            className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35 }}
+            className="lg:col-span-7 text-left"
           >
-            <Link
-              to="/auth?mode=signup"
-              className="w-full sm:w-auto gradient-btn px-8 py-4 rounded-xl font-bold text-base shadow-xl shadow-[#7C6FFF]/25 flex items-center justify-center space-x-2"
-            >
-              <span>🚀 Start For Free</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <a
-              href="#how"
-              className="w-full sm:w-auto px-7 py-4 rounded-xl font-semibold text-sm text-theme-text glass-card border border-theme-border hover:border-theme-primary transition-all flex items-center justify-center space-x-2"
-            >
-              <Play className="w-4 h-4 text-[#00D8FF] fill-current" />
-              <span>▶ See How It Works</span>
-            </a>
-          </motion.div>
-        </motion.div>
+            <p className="font-sans font-medium text-[11px] uppercase tracking-[0.1em] text-theme-textSecondary mb-5">
+              AI PLATFORM &nbsp;·&nbsp; POWERED BY GEMINI
+            </p>
 
-        {/* Floating Feature Preview Cards */}
-        <div className="hidden lg:block relative mt-16 max-w-5xl mx-auto h-28 pointer-events-none">
-          <motion.div
-            custom={1}
-            variants={floatingCardVariants}
-            initial="initial"
-            animate="animate"
-            className="absolute left-4 -top-8 glass-card p-3.5 rounded-2xl border border-theme-border flex items-center space-x-3 shadow-xl backdrop-blur-xl"
-          >
-            <div className="w-9 h-9 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center">
-              <MessageSquare className="w-4 h-4" />
-            </div>
-            <div className="text-left text-xs">
-              <p className="font-bold text-theme-text">MindChat Advisor</p>
-              <p className="text-theme-textSecondary text-[11px]">Empathetic & Personalized</p>
-            </div>
-          </motion.div>
+            <h1 className="font-heading font-extrabold text-[34px] sm:text-[46px] lg:text-[52px] leading-[1.08] tracking-[-0.02em] text-theme-text">
+              <span className="block">Four AI tools.</span>
+              <span className="block">One platform</span>
+              <span className="block gradient-text">that actually</span>
+              <span className="block gradient-text">works.</span>
+            </h1>
 
-          <motion.div
-            custom={2}
-            variants={floatingCardVariants}
-            initial="initial"
-            animate="animate"
-            className="absolute right-6 -top-4 glass-card p-3.5 rounded-2xl border border-theme-border flex items-center space-x-3 shadow-xl backdrop-blur-xl"
-          >
-            <div className="w-9 h-9 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center">
-              <FileText className="w-4 h-4" />
-            </div>
-            <div className="text-left text-xs">
-              <p className="font-bold text-theme-text">PaperBrain Analyzer</p>
-              <p className="text-theme-textSecondary text-[11px]">8 Academic Sections</p>
-            </div>
-          </motion.div>
+            <p className="mt-6 font-sans font-normal text-[17px] leading-[1.8] text-theme-textSecondary max-w-[440px]">
+              BrainSpark AI gives you a personal advisor that remembers you, a research paper
+              analyzer with structured eight-section reports, a content studio for ten formats,
+              and a study room that turns any topic into quizzes, flashcards, and a mind map.
+              Your data persists. Your work is real.
+            </p>
 
-          <motion.div
-            custom={3}
-            variants={floatingCardVariants}
-            initial="initial"
-            animate="animate"
-            className="absolute left-1/3 top-6 glass-card p-3.5 rounded-2xl border border-theme-border flex items-center space-x-3 shadow-xl backdrop-blur-xl"
-          >
-            <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
-              <GraduationCap className="w-4 h-4" />
-            </div>
-            <div className="text-left text-xs">
-              <p className="font-bold text-theme-text">AI Study Room</p>
-              <p className="text-theme-textSecondary text-[11px]">Interactive Node Graph</p>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* =========================================
-          STATS BAR
-          ========================================= */}
-      <section id="stats" className="py-8 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
-        <div className="glass-card rounded-2xl p-6 sm:p-8 border border-theme-border shadow-xl grid grid-cols-2 md:grid-cols-4 gap-6 text-center divide-y md:divide-y-0 md:divide-x divide-theme-border">
-          <div className="pt-2 md:pt-0">
-            <p className="text-3xl sm:text-4xl font-heading font-black gradient-text">4</p>
-            <p className="text-xs font-semibold text-theme-textSecondary mt-1 uppercase tracking-wider">AI Engines</p>
-          </div>
-          <div className="pt-4 md:pt-0">
-            <p className="text-3xl sm:text-4xl font-heading font-black text-[#00D8FF]">Real-Time</p>
-            <p className="text-xs font-semibold text-theme-textSecondary mt-1 uppercase tracking-wider">Token Streaming</p>
-          </div>
-          <div className="pt-4 md:pt-0">
-            <p className="text-3xl sm:text-4xl font-heading font-black text-[#00E5A0]">100%</p>
-            <p className="text-xs font-semibold text-theme-textSecondary mt-1 uppercase tracking-wider">Secure Data Isolation</p>
-          </div>
-          <div className="pt-4 md:pt-0">
-            <p className="text-3xl sm:text-4xl font-heading font-black text-theme-primary">Gemini 1.5</p>
-            <p className="text-xs font-semibold text-theme-textSecondary mt-1 uppercase tracking-wider">Pro Intelligence</p>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================
-          FEATURES SECTION (2x2 BENTO GRID)
-          ========================================= */}
-      <section id="features" className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <span className="text-xs font-bold uppercase tracking-widest text-theme-primary">
-            WHAT WE OFFER
-          </span>
-          <h2 className="text-3xl sm:text-5xl font-heading font-extrabold text-theme-text mt-3">
-            Four AI Powers.<br />One Platform.
-          </h2>
-        </div>
-
-        {/* Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-          {/* Card 1: MindChat (Larger card, 7 cols) */}
-          <motion.div
-            whileHover={{ y: -4 }}
-            className="md:col-span-7 glass-card glass-card-hover rounded-3xl p-8 sm:p-10 flex flex-col justify-between border border-theme-border relative overflow-hidden group"
-          >
-            <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none -z-10 group-hover:bg-blue-500/20 transition-all" />
-            <div>
-              <div className="w-12 h-12 rounded-2xl bg-blue-500/10 text-blue-400 flex items-center justify-center mb-6">
-                <MessageSquare className="w-6 h-6" />
-              </div>
-              <span className="text-xs font-bold text-blue-400 uppercase tracking-wider">Personalized AI</span>
-              <h3 className="text-2xl sm:text-3xl font-heading font-bold text-theme-text mt-1 mb-3">
-                MindChat
-              </h3>
-              <p className="text-sm sm:text-base text-theme-textSecondary leading-relaxed max-w-lg">
-                Your personal AI that remembers everything and gives advice tailored to you. Analyzes tone in real-time to adjust between empathetic support and high-impact tactical advice.
-              </p>
-            </div>
-            <div className="mt-8 pt-6 border-t border-theme-border flex items-center justify-between">
+            <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
                 to="/auth?mode=signup"
-                className="text-xs font-bold text-theme-primary hover:text-theme-secondary flex items-center space-x-1.5 transition-colors"
+                className="btn-primary px-[28px] py-[14px] rounded-[8px] font-sans font-medium text-[15px] inline-flex items-center space-x-2"
               >
-                <span>Try MindChat</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <span>Start for free</span>
+                <ArrowRight className="w-4 h-4" />
               </Link>
-              <span className="text-[11px] text-theme-textSecondary">Socket.io Streamed</span>
+
+              <a
+                href="#how"
+                className="group inline-flex items-center space-x-1.5 text-[15px] font-medium text-theme-textSecondary hover:text-theme-text px-2 py-2 transition-colors"
+              >
+                <span className="link-underline">See how it works</span>
+                <ArrowDown className="w-4 h-4 transition-transform duration-200 group-hover:translate-y-1" />
+              </a>
+            </div>
+
+            <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-theme-textSecondary">
+              <span className="inline-flex items-center gap-1.5">
+                <Check className="w-3.5 h-3.5 text-theme-success" />
+                No credit card
+              </span>
+              <span className="text-theme-textMuted">·</span>
+              <span className="inline-flex items-center gap-1.5">
+                <Check className="w-3.5 h-3.5 text-theme-success" />
+                Powered by Gemini
+              </span>
+              <span className="text-theme-textMuted">·</span>
+              <span className="inline-flex items-center gap-1.5">
+                <Check className="w-3.5 h-3.5 text-theme-success" />
+                Persistent cloud storage
+              </span>
             </div>
           </motion.div>
 
-          {/* Card 2: PaperBrain (5 cols) */}
+          {/* RIGHT COLUMN (45% -> 5 cols): Floating MindChat UI Preview */}
           <motion.div
-            whileHover={{ y: -4 }}
-            className="md:col-span-5 glass-card glass-card-hover rounded-3xl p-8 sm:p-10 flex flex-col justify-between border border-theme-border relative overflow-hidden group"
+            initial={{ opacity: 0, x: 30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.5, duration: 0.45 }}
+            className="lg:col-span-5"
           >
-            <div className="absolute top-0 right-0 w-48 h-48 bg-purple-500/10 rounded-full blur-3xl pointer-events-none -z-10 group-hover:bg-purple-500/20 transition-all" />
-            <div>
-              <div className="w-12 h-12 rounded-2xl bg-purple-500/10 text-purple-400 flex items-center justify-center mb-6">
-                <FileText className="w-6 h-6" />
+            <div className="bg-theme-bg2 border border-theme-border rounded-[16px] p-5 shadow-premium-card transform lg:-rotate-2 hover:rotate-0 transition-transform duration-300">
+              {/* Mock Window Bar */}
+              <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-theme-border">
+                <div className="flex items-center space-x-2">
+                  <Zap className="w-4 h-4 text-theme-primary" />
+                  <span className="font-heading font-semibold text-sm text-theme-text">MindChat</span>
+                </div>
+                <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-theme-codeBg text-theme-primary">
+                  Personalized to Alex
+                </span>
               </div>
-              <span className="text-xs font-bold text-purple-400 uppercase tracking-wider">Deep Academic RAG</span>
-              <h3 className="text-2xl font-heading font-bold text-theme-text mt-1 mb-3">
+
+              {/* Chat Bubbles */}
+              <div className="space-y-3.5">
+                <div className="flex justify-end">
+                  <div className="bg-theme-primary text-white text-[13px] leading-relaxed px-4 py-2.5 rounded-[14px] rounded-br-[4px] max-w-[85%]">
+                    What should I focus on this week as a CS student?
+                  </div>
+                </div>
+
+                <div className="flex items-start space-x-2.5">
+                  <div className="w-6 h-6 rounded-full bg-theme-codeBg flex items-center justify-center shrink-0 mt-0.5">
+                    <Zap className="w-3 h-3 text-theme-primary" />
+                  </div>
+                  <div className="relative bg-theme-bg3 border border-theme-border text-theme-text text-[13px] leading-relaxed px-4 py-3 rounded-[14px] rounded-bl-[4px]">
+                    <p>
+                      Based on your goal to get into product management and your last session on
+                      system design, here&apos;s your focus plan for this week:
+                    </p>
+                    <p className="mt-2 text-theme-textSecondary">
+                      1. Draft one PRD teardown on a tool you use daily...
+                    </p>
+                    <div className="absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-theme-bg3 to-transparent rounded-b-[14px]" />
+                  </div>
+                </div>
+              </div>
+
+              {/* Static Chip Row */}
+              <div className="mt-4 pt-3 border-t border-theme-border flex flex-wrap gap-2">
+                <span className="text-[11px] font-medium px-3 py-1 rounded-full bg-theme-bg1 border border-theme-border text-theme-textSecondary">
+                  Weekly productivity plan
+                </span>
+                <span className="text-[11px] font-medium px-3 py-1 rounded-full bg-theme-bg1 border border-theme-border text-theme-textSecondary">
+                  Mock interview prep
+                </span>
+                <span className="text-[11px] font-medium px-3 py-1 rounded-full bg-theme-bg1 border border-theme-border text-theme-textSecondary">
+                  30-day habit track
+                </span>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* =========================================
+          FEATURES SECTION — Asymmetric Bento Grid
+          ========================================= */}
+      <section id="features" className="py-20 px-5 sm:px-8 max-w-7xl mx-auto">
+        <div className="max-w-xl mb-12">
+          <p className="font-sans font-medium text-[12px] uppercase tracking-[0.05em] text-theme-primary mb-2">
+            THE WORKSPACE
+          </p>
+          <h2 className="font-heading font-bold text-[24px] sm:text-[32px] leading-tight text-theme-text">
+            Four focused tools. Zero filler.
+          </h2>
+          <p className="mt-3 text-[15px] text-theme-textSecondary leading-[1.75]">
+            Pick whichever tool fits the work in front of you. Everything saves to your account automatically.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          {/* ROW 1, COL 1: Large Card — MindChat (60% -> 7 cols) */}
+          <div className="lg:col-span-7 surface-card rounded-2xl p-9 flex flex-col justify-between group hover:border-[#7C6FFF] transition-colors">
+            <div>
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="font-heading font-semibold text-[20px] text-theme-text">MindChat</h3>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#7C6FFF]" />
+              </div>
+              <p className="text-[15px] text-theme-textSecondary leading-[1.75] max-w-lg">
+                MindChat reads your profession, goals, and past 30 conversations before it responds.
+                It knows who you are. It remembers what you said last time.
+              </p>
+
+              {/* Mini Visual Illustration: 2 Message Bubbles */}
+              <div className="mt-6 p-4 rounded-xl bg-theme-bg1 border border-theme-border space-y-2.5 max-w-md">
+                <div className="flex justify-end">
+                  <div className="bg-[#7C6FFF] text-white text-[12px] px-3 py-1.5 rounded-lg rounded-br-none">
+                    Prep me for tomorrow&apos;s backend interview
+                  </div>
+                </div>
+                <div className="flex justify-start">
+                  <div className="bg-theme-bg2 border border-theme-border text-theme-text text-[12px] px-3 py-1.5 rounded-lg rounded-bl-none">
+                    Since you&apos;re targeting Node.js roles, let&apos;s drill event loop queues first.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-7">
+              <Link
+                to="/dashboard/mindchat"
+                className="link-underline text-[14px] font-medium text-[#7C6FFF] inline-flex items-center gap-1"
+              >
+                <span>Open</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
+
+          {/* ROW 1, COL 2: Medium Card — PaperBrain (40% -> 5 cols) */}
+          <div className="lg:col-span-5 surface-card rounded-2xl p-6 flex flex-col justify-between hover:border-[#00D8FF] transition-colors">
+            <div>
+              <div className="w-10 h-10 rounded-lg bg-[#00D8FF]/10 flex items-center justify-center mb-5">
+                <FileText className="w-6 h-6 text-[#00D8FF]" />
+              </div>
+              <h3 className="font-heading font-semibold text-[20px] text-theme-text mb-2">
                 PaperBrain
               </h3>
-              <p className="text-sm text-theme-textSecondary leading-relaxed">
-                Upload any research paper. Get a full 8-section structured analysis in seconds with interactive Q&A grounded strictly in the paper's text.
+              <p className="text-[15px] text-theme-textSecondary leading-[1.75]">
+                Upload a PDF up to 20MB. You get an eight-section breakdown, follow-up Q&amp;A, and a clean PDF summary.
               </p>
             </div>
-            <div className="mt-8 pt-6 border-t border-theme-border flex items-center justify-between">
+
+            <div className="mt-6">
               <Link
-                to="/auth?mode=signup"
-                className="text-xs font-bold text-theme-primary hover:text-theme-secondary flex items-center space-x-1.5 transition-colors"
+                to="/dashboard/paperbrain"
+                className="link-underline text-[14px] font-medium text-[#00D8FF] inline-flex items-center gap-1"
               >
-                <span>Try PaperBrain</span>
+                <span>Open</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
-              <span className="text-[11px] text-theme-textSecondary">Formatted PDF Export</span>
             </div>
-          </motion.div>
+          </div>
 
-          {/* Card 3: ContentForge (5 cols) */}
-          <motion.div
-            whileHover={{ y: -4 }}
-            className="md:col-span-5 glass-card glass-card-hover rounded-3xl p-8 sm:p-10 flex flex-col justify-between border border-theme-border relative overflow-hidden group"
-          >
-            <div className="absolute top-0 right-0 w-48 h-48 bg-amber-500/10 rounded-full blur-3xl pointer-events-none -z-10 group-hover:bg-amber-500/20 transition-all" />
+          {/* ROW 2, COL 1: Medium Card — ContentForge (40% -> 5 cols) */}
+          <div className="lg:col-span-5 surface-card rounded-2xl p-6 flex flex-col justify-between hover:border-[#F59E0B] transition-colors">
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-6">
-                <PenTool className="w-6 h-6" />
+              <div className="w-10 h-10 rounded-lg bg-[#F59E0B]/10 flex items-center justify-center mb-5">
+                <PenTool className="w-6 h-6 text-[#F59E0B]" />
               </div>
-              <span className="text-xs font-bold text-amber-400 uppercase tracking-wider">Creative Studio</span>
-              <h3 className="text-2xl font-heading font-bold text-theme-text mt-1 mb-3">
+              <h3 className="font-heading font-semibold text-[20px] text-theme-text mb-2">
                 ContentForge
               </h3>
-              <p className="text-sm text-theme-textSecondary leading-relaxed">
-                Generate production-grade code, viral YouTube scripts with scene markers, SEO blogs, and cold emails. Expert quality, zero generic filler.
+              <p className="text-[15px] text-theme-textSecondary leading-[1.75]">
+                Pick from 10 formats, 5 tones, and 3 lengths. Write blog posts, cold emails, scripts, or syntax-highlighted code.
               </p>
             </div>
-            <div className="mt-8 pt-6 border-t border-theme-border flex items-center justify-between">
-              <Link
-                to="/auth?mode=signup"
-                className="text-xs font-bold text-theme-primary hover:text-theme-secondary flex items-center space-x-1.5 transition-colors"
-              >
-                <span>Try ContentForge</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-              <span className="text-[11px] text-theme-textSecondary">10 Content Types</span>
-            </div>
-          </motion.div>
 
-          {/* Card 4: AI Study Room (Accent colored, 7 cols) */}
-          <motion.div
-            whileHover={{ y: -4 }}
-            className="md:col-span-7 glass-card glass-card-hover rounded-3xl p-8 sm:p-10 flex flex-col justify-between border border-theme-border relative overflow-hidden group"
-          >
-            <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none -z-10 group-hover:bg-emerald-500/20 transition-all" />
-            <div>
-              <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-6">
-                <GraduationCap className="w-6 h-6" />
-              </div>
-              <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider">Interactive Mastery Hub</span>
-              <h3 className="text-2xl sm:text-3xl font-heading font-bold text-theme-text mt-1 mb-3">
-                AI Study Room
-              </h3>
-              <p className="text-sm sm:text-base text-theme-textSecondary leading-relaxed max-w-lg">
-                Turn any topic into an interactive 10-question quiz, 15 animated 3D flashcards, and a visual node-graph mind map instantly. Active recall on autopilot.
-              </p>
-            </div>
-            <div className="mt-8 pt-6 border-t border-theme-border flex items-center justify-between">
+            <div className="mt-6">
               <Link
-                to="/auth?mode=signup"
-                className="text-xs font-bold text-emerald-400 hover:text-emerald-300 flex items-center space-x-1.5 transition-colors"
+                to="/dashboard/contentforge"
+                className="link-underline text-[14px] font-medium text-[#F59E0B] inline-flex items-center gap-1"
               >
-                <span>Try Study Room</span>
+                <span>Open</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
-              <span className="text-[11px] text-theme-textSecondary">React Flow Visual Graph</span>
             </div>
-          </motion.div>
+          </div>
+
+          {/* ROW 2, COL 2: Large Card — Study Room (60% -> 7 cols) */}
+          <div className="lg:col-span-7 surface-card rounded-2xl p-9 flex flex-col justify-between hover:border-[#00E5A0] transition-colors">
+            <div>
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="font-heading font-semibold text-[20px] text-theme-text">
+                  Study Room
+                </h3>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#00E5A0]" />
+              </div>
+              <p className="text-[15px] text-theme-textSecondary leading-[1.75] max-w-lg">
+                Paste your lecture notes or type any topic. In seconds you get 10 quiz questions,
+                15 flip flashcards, and an interactive mind map.
+              </p>
+
+              {/* Mini Visual Illustration: 3 Quiz Option Buttons */}
+              <div className="mt-6 p-4 rounded-xl bg-theme-bg1 border border-theme-border space-y-2 max-w-md">
+                <div className="flex items-center justify-between px-3 py-2 rounded-lg bg-theme-bg2 border border-theme-border text-[12px] text-theme-textSecondary">
+                  <span>A. Depth-first traversal uses a queue</span>
+                </div>
+                <div className="flex items-center justify-between px-3 py-2 rounded-lg bg-[#00E5A0]/10 border border-[#00E5A0]/50 text-[12px] text-theme-text font-medium">
+                  <span>B. Balanced BST lookup runs in O(log n)</span>
+                  <Check className="w-3.5 h-3.5 text-[#00E5A0]" />
+                </div>
+                <div className="flex items-center justify-between px-3 py-2 rounded-lg bg-theme-bg2 border border-theme-border text-[12px] text-theme-textSecondary">
+                  <span>C. Hash tables guarantee sorted order</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-7">
+              <Link
+                to="/dashboard/studyroom"
+                className="link-underline text-[14px] font-medium text-[#00E5A0] inline-flex items-center gap-1"
+              >
+                <span>Open</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* =========================================
-          HOW IT WORKS SECTION
+          HOW IT WORKS — Zigzag Layout
           ========================================= */}
-      <section id="how" className="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-theme-border">
-        <div className="text-center mb-16">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#00D8FF]">
-            EFFORTLESS WORKFLOW
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-heading font-extrabold text-theme-text mt-2">
-            How BrainSpark Works
-          </h2>
-        </div>
-
-        {/* 3-Step Timeline */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
-          {/* Step 1 */}
-          <div className="glass-card p-6 rounded-2xl border border-theme-border text-center relative group">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-[#7C6FFF] to-[#00D8FF] text-white font-heading font-black text-lg flex items-center justify-center mx-auto mb-4 shadow-lg shadow-[#7C6FFF]/20">
-              1
-            </div>
-            <h3 className="text-lg font-heading font-bold text-theme-text flex items-center justify-center space-x-2">
-              <Lock className="w-4 h-4 text-theme-primary" />
-              <span>Create Your Account</span>
-            </h3>
-            <p className="text-xs text-theme-textSecondary mt-2 leading-relaxed">
-              Sign up in 30 seconds. Your profile, goals, and history are safely synchronized in Firebase Firestore.
+      <section id="how" className="py-24 bg-theme-bg1 border-y border-theme-border">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="max-w-xl mb-16">
+            <p className="font-sans font-medium text-[12px] uppercase tracking-[0.05em] text-theme-primary mb-2">
+              HOW IT WORKS
             </p>
+            <h2 className="font-heading font-bold text-[24px] sm:text-[32px] text-theme-text">
+              Up and running in under a minute.
+            </h2>
           </div>
 
-          {/* Step 2 */}
-          <div className="glass-card p-6 rounded-2xl border border-theme-border text-center relative group">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-[#00D8FF] to-[#00E5A0] text-white font-heading font-black text-lg flex items-center justify-center mx-auto mb-4 shadow-lg shadow-[#00D8FF]/20">
-              2
+          <div className="space-y-20">
+            {/* STEP 01: Left text, Right visual */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <div className="lg:col-span-6 relative">
+                <span className="font-heading font-extrabold text-[84px] leading-none text-theme-text opacity-[0.07] select-none block -mb-10">
+                  01
+                </span>
+                <h3 className="font-heading font-bold text-[22px] text-theme-text relative z-10">
+                  Create your account in 30 seconds
+                </h3>
+                <p className="mt-3 text-[15px] text-theme-textSecondary leading-[1.8] max-w-md">
+                  Sign up with your email and password. Set your profession and goals once —
+                  BrainSpark AI uses this to shape every response you get.
+                </p>
+              </div>
+              <div className="lg:col-span-6">
+                <div className="surface-card rounded-2xl p-6 max-w-md lg:ml-auto space-y-3">
+                  <div className="text-xs font-medium uppercase tracking-wider text-theme-textSecondary">
+                    Profile Setup
+                  </div>
+                  <div className="h-9 rounded-lg bg-theme-bg3 border border-theme-border px-3 flex items-center text-xs text-theme-text">
+                    Shivam Rai · Product Engineer
+                  </div>
+                  <div className="h-9 rounded-lg bg-theme-bg3 border border-theme-border px-3 flex items-center text-xs text-theme-textSecondary">
+                    Goal: Ship production AI tools faster
+                  </div>
+                  <div className="h-9 rounded-lg bg-theme-primary text-white text-xs font-medium flex items-center justify-center">
+                    Save &amp; Continue →
+                  </div>
+                </div>
+              </div>
             </div>
-            <h3 className="text-lg font-heading font-bold text-theme-text flex items-center justify-center space-x-2">
-              <Target className="w-4 h-4 text-[#00D8FF]" />
-              <span>Choose Your Feature</span>
-            </h3>
-            <p className="text-xs text-theme-textSecondary mt-2 leading-relaxed">
-              Pick what you need right now: personalized chat, research synthesis, creative generation, or active study.
-            </p>
-          </div>
 
-          {/* Step 3 */}
-          <div className="glass-card p-6 rounded-2xl border border-theme-border text-center relative group">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-[#FF6B9D] to-[#7C6FFF] text-white font-heading font-black text-lg flex items-center justify-center mx-auto mb-4 shadow-lg shadow-[#FF6B9D]/20">
-              3
+            {/* STEP 02: Right text, Left visual */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <div className="lg:col-span-6 order-2 lg:order-1">
+                <div className="surface-card rounded-2xl p-5 max-w-md grid grid-cols-2 gap-3">
+                  <div className="p-3.5 rounded-xl bg-theme-bg1 border border-theme-border">
+                    <MessageSquare className="w-4 h-4 text-[#7C6FFF] mb-2" />
+                    <div className="text-xs font-semibold text-theme-text">MindChat</div>
+                  </div>
+                  <div className="p-3.5 rounded-xl bg-theme-bg1 border border-theme-border">
+                    <FileText className="w-4 h-4 text-[#00D8FF] mb-2" />
+                    <div className="text-xs font-semibold text-theme-text">PaperBrain</div>
+                  </div>
+                  <div className="p-3.5 rounded-xl bg-theme-bg1 border border-theme-border">
+                    <PenTool className="w-4 h-4 text-[#F59E0B] mb-2" />
+                    <div className="text-xs font-semibold text-theme-text">ContentForge</div>
+                  </div>
+                  <div className="p-3.5 rounded-xl bg-theme-bg1 border border-theme-border">
+                    <GraduationCap className="w-4 h-4 text-[#00E5A0] mb-2" />
+                    <div className="text-xs font-semibold text-theme-text">Study Room</div>
+                  </div>
+                </div>
+              </div>
+              <div className="lg:col-span-6 order-1 lg:order-2 relative">
+                <span className="font-heading font-extrabold text-[84px] leading-none text-theme-text opacity-[0.07] select-none block -mb-10">
+                  02
+                </span>
+                <h3 className="font-heading font-bold text-[22px] text-theme-text relative z-10">
+                  Choose the tool you need right now
+                </h3>
+                <p className="mt-3 text-[15px] text-theme-textSecondary leading-[1.8] max-w-md">
+                  Four tools, each built for a different kind of work. Pick whichever one fits what
+                  you&apos;re trying to do today. Your other sessions stay exactly where you left them.
+                </p>
+              </div>
             </div>
-            <h3 className="text-lg font-heading font-bold text-theme-text flex items-center justify-center space-x-2">
-              <Sparkles className="w-4 h-4 text-[#FF6B9D]" />
-              <span>Get Real AI Results</span>
-            </h3>
-            <p className="text-xs text-theme-textSecondary mt-2 leading-relaxed">
-              No fluff, no placeholder text. Rigorous, accurate, production-grade output verified by Gemini 1.5 Pro.
-            </p>
+
+            {/* STEP 03: Left text, Right visual */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <div className="lg:col-span-6 relative">
+                <span className="font-heading font-extrabold text-[84px] leading-none text-theme-text opacity-[0.07] select-none block -mb-10">
+                  03
+                </span>
+                <h3 className="font-heading font-bold text-[22px] text-theme-text relative z-10">
+                  Get real answers — not generic filler
+                </h3>
+                <p className="mt-3 text-[15px] text-theme-textSecondary leading-[1.8] max-w-md">
+                  Eight sections from one paper upload. Ten formats in your chosen tone. Ten quiz
+                  questions, fifteen flashcards, and a full mind map in the Study Room.
+                </p>
+              </div>
+              <div className="lg:col-span-6">
+                <div className="surface-card rounded-2xl p-5 max-w-md lg:ml-auto space-y-2.5">
+                  <div className="flex items-center justify-between text-xs font-semibold text-theme-text border-b border-theme-border pb-2">
+                    <span>1. Title &amp; Authors</span>
+                    <span className="text-[#00D8FF]">Expanded</span>
+                  </div>
+                  <div className="flex items-center justify-between text-xs text-theme-textSecondary border-b border-theme-border pb-2">
+                    <span>2. Plain English Summary</span>
+                    <span>Ready</span>
+                  </div>
+                  <div className="flex items-center justify-between text-xs text-theme-textSecondary border-b border-theme-border pb-2">
+                    <span>5. Key Findings with Data</span>
+                    <span>4 points</span>
+                  </div>
+                  <div className="flex items-center justify-between text-xs text-theme-textSecondary">
+                    <span>7. Real-World Applications</span>
+                    <span>3 cards</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -395,73 +417,67 @@ export const Landing = () => {
       {/* =========================================
           TESTIMONIALS SECTION
           ========================================= */}
-      <section id="testimonials" className="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-theme-border">
-        <div className="text-center mb-14">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#FF6B9D]">
-            REAL VOICES
-          </span>
-          <h2 className="text-3xl font-heading font-extrabold text-theme-text mt-2">
-            Loved By Ambitious Builders
+      <section id="about" className="py-24 px-5 sm:px-8 max-w-7xl mx-auto">
+        <div className="max-w-xl mb-12">
+          <p className="font-sans font-medium text-[12px] uppercase tracking-[0.05em] text-theme-primary mb-2">
+            FROM REAL WORKFLOWS
+          </p>
+          <h2 className="font-heading font-bold text-[24px] sm:text-[32px] text-theme-text">
+            How people actually use it.
           </h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="glass-card p-6 rounded-2xl border border-theme-border flex flex-col justify-between">
-            <div className="flex items-center space-x-1 mb-4">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-4 h-4 text-amber-400 fill-amber-400" />
-              ))}
-            </div>
-            <p className="text-xs sm:text-sm text-theme-text leading-relaxed italic">
-              "PaperBrain saved me hours of reading. The 8-part structured summary is incredible — it gives me the exact methodology and numbers in seconds."
+          {/* Card 1 */}
+          <div className="surface-card rounded-xl p-6 border-l-[3px] border-l-[#00D8FF] flex flex-col justify-between">
+            <p className="italic text-[15px] leading-[1.75] text-theme-text">
+              &ldquo;I uploaded my professor&apos;s 60-page paper on neural architecture. PaperBrain
+              gave me an eight-part breakdown in under a minute. The &lsquo;Plain English Summary&rsquo;
+              section alone saved me two hours of reading.&rdquo;
             </p>
-            <div className="mt-6 pt-4 border-t border-theme-border flex items-center space-x-3">
-              <div className="w-8 h-8 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center text-xs">
-                SK
+            <div className="mt-6 flex items-center space-x-3">
+              <div className="w-9 h-9 rounded-full bg-[#00D8FF]/15 text-[#00D8FF] font-semibold text-xs flex items-center justify-center">
+                AS
               </div>
               <div>
-                <p className="text-xs font-bold text-theme-text">Shivam K.</p>
-                <p className="text-[10px] text-theme-textSecondary">Engineering Student</p>
+                <div className="font-semibold text-[13px] text-theme-text">Anjali S.</div>
+                <div className="text-[12px] text-theme-textSecondary">Final Year B.Tech</div>
               </div>
             </div>
           </div>
 
-          <div className="glass-card p-6 rounded-2xl border border-theme-border flex flex-col justify-between">
-            <div className="flex items-center space-x-1 mb-4">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-4 h-4 text-amber-400 fill-amber-400" />
-              ))}
-            </div>
-            <p className="text-xs sm:text-sm text-theme-text leading-relaxed italic">
-              "ContentForge writes YouTube scripts better than I do. The B-ROLL markers and retention hooks make video production effortless."
+          {/* Card 2 */}
+          <div className="surface-card rounded-xl p-6 border-l-[3px] border-l-[#F59E0B] flex flex-col justify-between">
+            <p className="italic text-[15px] leading-[1.75] text-theme-text">
+              &ldquo;ContentForge wrote a cold email sequence for me. I sent it to twelve companies
+              and got four replies in two days. The &lsquo;high-converting cold email&rsquo; template
+              actually does what it says.&rdquo;
             </p>
-            <div className="mt-6 pt-4 border-t border-theme-border flex items-center space-x-3">
-              <div className="w-8 h-8 rounded-full bg-purple-600 text-white font-bold flex items-center justify-center text-xs">
-                PM
+            <div className="mt-6 flex items-center space-x-3">
+              <div className="w-9 h-9 rounded-full bg-[#F59E0B]/15 text-[#F59E0B] font-semibold text-xs flex items-center justify-center">
+                RM
               </div>
               <div>
-                <p className="text-xs font-bold text-theme-text">Priya M.</p>
-                <p className="text-[10px] text-theme-textSecondary">Content Creator (150K+)</p>
+                <div className="font-semibold text-[13px] text-theme-text">Rohan M.</div>
+                <div className="text-[12px] text-theme-textSecondary">Freelance Developer</div>
               </div>
             </div>
           </div>
 
-          <div className="glass-card p-6 rounded-2xl border border-theme-border flex flex-col justify-between">
-            <div className="flex items-center space-x-1 mb-4">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-4 h-4 text-amber-400 fill-amber-400" />
-              ))}
-            </div>
-            <p className="text-xs sm:text-sm text-theme-text leading-relaxed italic">
-              "MindChat gives me different advice every session based on what I've told it. It knows my startup goals and holds me accountable."
+          {/* Card 3 */}
+          <div className="surface-card rounded-xl p-6 border-l-[3px] border-l-[#00E5A0] flex flex-col justify-between">
+            <p className="italic text-[15px] leading-[1.75] text-theme-text">
+              &ldquo;I pasted my marketing notes into the Study Room before my exam. Got ten
+              questions, fifteen flashcards, and a full mind map. Scored better than I have all
+              semester.&rdquo;
             </p>
-            <div className="mt-6 pt-4 border-t border-theme-border flex items-center space-x-3">
-              <div className="w-8 h-8 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center text-xs">
-                RT
+            <div className="mt-6 flex items-center space-x-3">
+              <div className="w-9 h-9 rounded-full bg-[#00E5A0]/15 text-[#00E5A0] font-semibold text-xs flex items-center justify-center">
+                PT
               </div>
               <div>
-                <p className="text-xs font-bold text-theme-text">Rajan T.</p>
-                <p className="text-[10px] text-theme-textSecondary">Startup Founder</p>
+                <div className="font-semibold text-[13px] text-theme-text">Priya T.</div>
+                <div className="text-[12px] text-theme-textSecondary">MBA Student</div>
               </div>
             </div>
           </div>
@@ -469,86 +485,78 @@ export const Landing = () => {
       </section>
 
       {/* =========================================
-          FINAL CTA BANNER
+          FOOTER — Three-Column Layout
           ========================================= */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-        <div className="rounded-3xl p-8 sm:p-14 bg-gradient-to-r from-[#7C6FFF] via-[#00D8FF] to-[#FF6B9D] text-white text-center shadow-2xl relative overflow-hidden">
-          <div className="relative z-10 max-w-2xl mx-auto space-y-4">
-            <h2 className="text-3xl sm:text-5xl font-heading font-extrabold tracking-tight">
-              Ready to unlock your AI superpowers?
-            </h2>
-            <p className="text-sm sm:text-base text-white/90">
-              Join thousands of students, creators, and professionals using BrainSpark AI.
-            </p>
-            <div className="pt-4">
-              <Link
-                to="/auth?mode=signup"
-                className="inline-flex items-center space-x-2 px-8 py-4 rounded-xl bg-white text-[#09090F] font-bold text-base hover:bg-white/90 shadow-xl transition-all"
-              >
-                <span>Start For Free — No Credit Card</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+      <footer className="border-t border-theme-border bg-theme-bg1">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+            {/* Col 1 */}
+            <div>
+              <div className="flex items-center space-x-2 mb-3">
+                <Zap className="w-4 h-4 text-theme-primary" />
+                <span className="font-heading font-bold text-base text-theme-text">
+                  BrainSpark AI
+                </span>
+              </div>
+              <p className="text-sm text-theme-textSecondary">
+                Four AI tools. One real platform.
+              </p>
+              <p className="text-xs text-theme-textMuted mt-3">
+                © {new Date().getFullYear()} BrainSpark AI.
+              </p>
+            </div>
+
+            {/* Col 2 */}
+            <div>
+              <h4 className="font-sans font-semibold text-xs uppercase tracking-wider text-theme-textSecondary mb-3">
+                Product
+              </h4>
+              <ul className="space-y-2 text-sm text-theme-textSecondary">
+                <li>
+                  <Link to="/dashboard/mindchat" className="hover:text-theme-text transition-colors">
+                    MindChat
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/dashboard/paperbrain" className="hover:text-theme-text transition-colors">
+                    PaperBrain
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/dashboard/contentforge" className="hover:text-theme-text transition-colors">
+                    ContentForge
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/dashboard/studyroom" className="hover:text-theme-text transition-colors">
+                    Study Room
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            {/* Col 3 */}
+            <div>
+              <h4 className="font-sans font-semibold text-xs uppercase tracking-wider text-theme-textSecondary mb-3">
+                Built with
+              </h4>
+              <div className="flex flex-wrap gap-2">
+                <span className="px-2.5 py-1 rounded-md bg-theme-bg2 border border-theme-border text-xs font-mono text-theme-textSecondary">
+                  Gemini AI
+                </span>
+                <span className="px-2.5 py-1 rounded-md bg-theme-bg2 border border-theme-border text-xs font-mono text-theme-textSecondary">
+                  MongoDB / Firebase
+                </span>
+                <span className="px-2.5 py-1 rounded-md bg-theme-bg2 border border-theme-border text-xs font-mono text-theme-textSecondary">
+                  React
+                </span>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* =========================================
-          FOOTER
-          ========================================= */}
-      <footer className="border-t border-theme-border py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-xs text-theme-textSecondary">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
-          <div className="col-span-2 md:col-span-1 space-y-3">
-            <div className="flex items-center space-x-2">
-              <Zap className="w-5 h-5 text-theme-primary" />
-              <span className="font-heading font-bold text-base text-theme-text">BrainSpark AI</span>
-            </div>
-            <p className="text-theme-textSecondary leading-relaxed text-xs">
-              Think Faster. Create Smarter. Learn Deeper.
-            </p>
+          <div className="mt-10 pt-6 border-t border-theme-border text-xs text-theme-textMuted">
+            Designed &amp; built by Shivam Rai · MIT License
           </div>
-
-          <div>
-            <h4 className="font-bold text-theme-text uppercase tracking-wider mb-3">Product</h4>
-            <ul className="space-y-2">
-              <li><a href="#features" className="hover:text-theme-text">MindChat</a></li>
-              <li><a href="#features" className="hover:text-theme-text">PaperBrain</a></li>
-              <li><a href="#features" className="hover:text-theme-text">ContentForge</a></li>
-              <li><a href="#features" className="hover:text-theme-text">AI Study Room</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-bold text-theme-text uppercase tracking-wider mb-3">Company</h4>
-            <ul className="space-y-2">
-              <li><a href="#how" className="hover:text-theme-text">How It Works</a></li>
-              <li><a href="#stats" className="hover:text-theme-text">Impact & Benchmarks</a></li>
-              <li><a href="#testimonials" className="hover:text-theme-text">Testimonials</a></li>
-              <li><span className="text-theme-textSecondary">Privacy & Security</span></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-bold text-theme-text uppercase tracking-wider mb-3">Connect</h4>
-            <div className="flex items-center space-x-3 text-theme-textSecondary">
-              <a href="https://github.com/111shivamrai/brain-spark-ai" target="_blank" rel="noreferrer" className="hover:text-theme-text">
-                <Github className="w-5 h-5" />
-              </a>
-              <a href="#social" className="hover:text-theme-text">
-                <Twitter className="w-5 h-5" />
-              </a>
-              <a href="#social" className="hover:text-theme-text">
-                <Linkedin className="w-5 h-5" />
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div className="pt-6 border-t border-theme-border flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px]">
-          <p>© {new Date().getFullYear()} BrainSpark AI. All rights reserved.</p>
-          <span className="px-3 py-1 rounded-full glass-card border border-theme-border text-theme-primary">
-            ✨ Powered by Google Gemini API
-          </span>
         </div>
       </footer>
     </div>
