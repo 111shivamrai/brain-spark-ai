@@ -52,11 +52,12 @@ export function App() {
         position="top-right"
         toastOptions={{
           style: {
-            background: theme === 'dark' ? '#0F0F1C' : '#FFFFFF',
-            color: theme === 'dark' ? '#EEEEFF' : '#111128',
-            border: theme === 'dark' ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid rgba(100, 90, 220, 0.15)',
+            background: theme === 'dark' ? '#131320' : '#FFFFFF',
+            color: theme === 'dark' ? '#F0F0FF' : '#111128',
+            border: theme === 'dark' ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid #E2E2EE',
             fontSize: '13px',
-            borderRadius: '12px',
+            borderRadius: '10px',
+            boxShadow: theme === 'dark' ? '0 8px 24px rgba(0,0,0,0.5)' : '0 4px 16px rgba(0,0,0,0.08)',
           },
         }}
       />
