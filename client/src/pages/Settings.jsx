@@ -109,7 +109,7 @@ export const Settings = () => {
         <div className="flex items-center space-x-4 pb-5 border-b border-theme-border">
           <div
             className="w-12 h-12 rounded-full flex items-center justify-center text-white font-semibold text-base shrink-0"
-            style={{ background: 'linear-gradient(135deg, #7C6FFF, #00D8FF)' }}
+            style={{ background: 'linear-gradient(135deg, #2563EB, #0D9488)' }}
           >
             {initials}
           </div>
@@ -197,22 +197,22 @@ export const Settings = () => {
           <button
             type="button"
             onClick={() => setTheme('dark')}
-            className={`relative text-left p-4 rounded-xl border-2 transition-all ${
+            className={`relative text-left p-4 rounded-[10px] border-2 transition-all ${
               theme === 'dark'
-                ? 'border-theme-primary'
+                ? 'border-[#2563EB]'
                 : 'border-theme-border hover:border-theme-borderHover'
             }`}
           >
             {theme === 'dark' && (
-              <span className="absolute top-3 right-3 w-5 h-5 rounded-full bg-theme-primary text-white flex items-center justify-center">
+              <span className="absolute top-3 right-3 w-5 h-5 rounded-full bg-[#2563EB] text-white flex items-center justify-center">
                 <Check className="w-3 h-3" />
               </span>
             )}
-            <div className="h-24 rounded-lg bg-[#07070C] border border-white/10 p-2.5 flex space-x-2 mb-3">
-              <div className="w-10 rounded bg-[#0C0C15] border border-white/5" />
+            <div className="h-24 rounded-[6px] bg-[#07070C] border border-white/10 p-2.5 flex space-x-2 mb-3">
+              <div className="w-10 rounded bg-[#0D0D18] border border-white/5" />
               <div className="flex-1 space-y-2">
-                <div className="h-3 w-1/2 rounded bg-[#131320]" />
-                <div className="h-10 rounded bg-[#131320] border border-white/5" />
+                <div className="h-3 w-1/2 rounded bg-[#121220]" />
+                <div className="h-10 rounded bg-[#121220] border border-white/5" />
               </div>
             </div>
             <div className="font-heading font-semibold text-[14px] text-theme-text">Dark</div>
@@ -225,21 +225,21 @@ export const Settings = () => {
           <button
             type="button"
             onClick={() => setTheme('light')}
-            className={`relative text-left p-4 rounded-xl border-2 transition-all ${
+            className={`relative text-left p-4 rounded-[10px] border-2 transition-all ${
               theme === 'light'
-                ? 'border-theme-primary'
+                ? 'border-[#2563EB]'
                 : 'border-theme-border hover:border-theme-borderHover'
             }`}
           >
             {theme === 'light' && (
-              <span className="absolute top-3 right-3 w-5 h-5 rounded-full bg-theme-primary text-white flex items-center justify-center">
+              <span className="absolute top-3 right-3 w-5 h-5 rounded-full bg-[#2563EB] text-white flex items-center justify-center">
                 <Check className="w-3 h-3" />
               </span>
             )}
-            <div className="h-24 rounded-lg bg-[#FAFAFA] border border-[#E2E2EE] p-2.5 flex space-x-2 mb-3">
+            <div className="h-24 rounded-[6px] bg-[#FAFAFA] border border-[#E2E2EE] p-2.5 flex space-x-2 mb-3">
               <div className="w-10 rounded bg-[#FFFFFF] border border-[#E2E2EE]" />
               <div className="flex-1 space-y-2">
-                <div className="h-3 w-1/2 rounded bg-[#F3F3FA]" />
+                <div className="h-3 w-1/2 rounded bg-[#F4F4FA]" />
                 <div className="h-10 rounded bg-[#FFFFFF] border border-[#E2E2EE] shadow-sm" />
               </div>
             </div>
