@@ -1,8 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Zap, Eye, EyeOff, ArrowRight, Loader2, X } from 'lucide-react';
+import {
+  Zap,
+  Eye,
+  EyeOff,
+  ArrowRight,
+  Loader2,
+  X,
+  FileText,
+  BookOpen,
+} from 'lucide-react';
 import { useAuthStore } from '../store/useAuthStore.js';
+import { useThemeStore } from '../store/useThemeStore.js';
 import { ThemeToggle } from '../components/ThemeToggle.jsx';
 
 const CONTENT_PREFS = ['Blog Post', 'LinkedIn', 'Code', 'Email', 'Study Notes'];
@@ -11,22 +21,20 @@ export const Auth = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const { user, login, signup, updateProfile, isLoading } = useAuthStore();
+  const { theme } = useThemeStore();
 
   const initialMode = searchParams.get('mode') === 'signup' ? 'signup' : 'signin';
   const [tab, setTab] = useState(initialMode);
 
-  // Form fields
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [profession, setProfession] = useState('Developer');
   const [showPassword, setShowPassword] = useState(false);
 
-  // Inline field errors (no toast for field errors)
   const [errors, setErrors] = useState({});
   const [forgotMessage, setForgotMessage] = useState('');
 
-  // Post-signup onboarding modal
   const [showOnboarding, setShowOnboarding] = useState(false);
   const [goals, setGoals] = useState('');
   const [interests, setInterests] = useState('');
@@ -41,10 +49,10 @@ export const Auth = () => {
   const validate = () => {
     const nextErrors = {};
     if (tab === 'signup' && !name.trim()) {
-      nextErrors.name = 'Enter your name so MindChat knows who you are.';
+      nextErrors.name = 'Please enter your full name.';
     }
     if (!email.trim() || !/\S+@\S+\.\S+/.test(email)) {
-      nextErrors.email = 'Enter a valid email address.';
+      nextErrors.email = 'Please enter a valid email address.';
     }
     if (!password || password.length < 6) {
       nextErrors.password = 'Password must be at least 6 characters.';
@@ -66,18 +74,22 @@ export const Auth = () => {
           password,
           profession,
           goals: goals || 'Ship reliable work faster',
-          interests: interests || 'AI, Software Engineering, Research',
+          interests: interests || 'Software Engineering, Research, Writing',
         });
         setShowOnboarding(true);
       } catch (err) {
-        setErrors({ form: err.message || 'Could not create account.' });
+        const raw = err.message || '';
+        const msg = raw.includes('409') || raw.toLowerCase().includes('already')
+          ? 'That email is already registered.'
+          : raw || 'Could not create account.';
+        setErrors({ form: msg });
       }
     } else {
       try {
         await login(email.trim(), password);
         navigate('/dashboard');
       } catch (err) {
-        setErrors({ form: err.message || 'Wrong email or password.' });
+        setErrors({ form: err.message || 'Incorrect email or password.' });
       }
     }
   };
@@ -103,98 +115,97 @@ export const Auth = () => {
       </div>
 
       {/* =========================================
-          LEFT PANEL (Always dark visual accent)
+          LEFT PANEL — Always #0A0A18 solid dark, static, specific
           ========================================= */}
       <div
-        className="hidden md:flex md:w-[48%] lg:w-[52%] relative overflow-hidden flex-col justify-between p-10 lg:p-14 text-white"
-        style={{
-          background: 'linear-gradient(160deg, #0F0820 0%, #1A0F3C 40%, #0A1628 100%)',
-        }}
+        className="hidden md:flex md:w-[46%] lg:w-[48%] flex-col justify-between p-12 text-white"
+        style={{ backgroundColor: '#0A0A18' }}
       >
-        <Link to="/" className="flex items-center space-x-2.5 z-10 w-fit">
-          <div className="w-8 h-8 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center">
-            <Zap className="w-4 h-4 text-[#7C6FFF]" />
-          </div>
-          <span className="font-heading font-bold text-lg tracking-tight text-white">
+        <Link to="/" className="flex items-center space-x-2.5 w-fit">
+          <Zap className="w-5 h-5 text-[#2563EB]" />
+          <span className="font-heading font-bold text-[16px] tracking-tight text-white">
             BrainSpark AI
           </span>
         </Link>
 
-        {/* 3 Floating Stat Cards */}
-        <div className="my-auto z-10 max-w-sm space-y-4">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1, duration: 0.4 }}
-            className="animate-drift-1 px-5 py-4 rounded-xl border border-white/15 backdrop-blur-md"
-            style={{ backgroundColor: 'rgba(255, 255, 255, 0.08)' }}
-          >
-            <p className="text-[14px] font-medium text-white/95">
-              📄 2 papers analyzed today
-            </p>
-          </motion.div>
+        {/* 3 Static Feature Statements (32px gap) */}
+        <div className="my-auto max-w-md space-y-8">
+          <div className="flex items-start space-x-4">
+            <FileText className="w-5 h-5 text-[#0D9488] shrink-0 mt-0.5" />
+            <div>
+              <h2 className="font-heading font-semibold text-[15px] text-white">
+                8-section research analysis
+              </h2>
+              <p className="mt-1 text-[13px] leading-[1.7] text-white/55">
+                Upload any PDF. Get title, methodology, findings, limitations, and applications — structured, not summarized.
+              </p>
+            </div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.4 }}
-            className="animate-drift-2 ml-6 px-5 py-4 rounded-xl border border-white/15 backdrop-blur-md"
-            style={{ backgroundColor: 'rgba(255, 255, 255, 0.08)' }}
-          >
-            <p className="text-[14px] font-medium text-white/95">
-              ✍️ 847 content pieces generated
-            </p>
-          </motion.div>
+          <div className="flex items-start space-x-4">
+            <Zap className="w-5 h-5 text-[#D97706] shrink-0 mt-0.5" />
+            <div>
+              <h2 className="font-heading font-semibold text-[15px] text-white">
+                10 content formats, real output
+              </h2>
+              <p className="mt-1 text-[13px] leading-[1.7] text-white/55">
+                Code that runs. Scripts that flow. Cold emails that get replies. Not filler — actual usable content.
+              </p>
+            </div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.4 }}
-            className="animate-drift-3 px-5 py-4 rounded-xl border border-white/15 backdrop-blur-md"
-            style={{ backgroundColor: 'rgba(255, 255, 255, 0.08)' }}
-          >
-            <p className="text-[14px] font-medium text-white/95">
-              🧠 1,204 study sessions started
-            </p>
-          </motion.div>
+          <div className="flex items-start space-x-4">
+            <BookOpen className="w-5 h-5 text-[#2563EB] shrink-0 mt-0.5" />
+            <div>
+              <h2 className="font-heading font-semibold text-[15px] text-white">
+                Quiz, flashcards, and mind map — one click
+              </h2>
+              <p className="mt-1 text-[13px] leading-[1.7] text-white/55">
+                Type a topic. Get 10 quiz questions, 15 flashcards with 3D flip, and a visual mind map. No setup.
+              </p>
+            </div>
+          </div>
         </div>
 
-        {/* Bottom Quote */}
-        <div className="z-10 border-t border-white/10 pt-6">
-          <p className="font-sans italic text-xl text-white/90 leading-snug">
-            &ldquo;The best tool is one that knows you.&rdquo;
-          </p>
-        </div>
+        {/* Bottom Line */}
+        <p className="font-sans italic text-[13px] text-white/40">
+          Your data is saved across every session. Pick up exactly where you left off.
+        </p>
       </div>
 
       {/* =========================================
-          RIGHT PANEL (Matches active theme)
+          RIGHT PANEL — Form
           ========================================= */}
-      <div className="flex-1 bg-theme-bg1 flex items-center justify-center p-6 sm:p-10 lg:p-14 overflow-y-auto">
+      <div
+        className="flex-1 flex items-center justify-center p-6 sm:p-10 lg:p-14"
+        style={{ backgroundColor: theme === 'dark' ? '#121220' : '#FFFFFF' }}
+      >
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3 }}
-          className="w-full max-w-md bg-theme-bg2 border border-theme-border rounded-2xl p-7 sm:p-9 shadow-premium-card"
+          transition={{ duration: 0.25, ease: 'easeOut' }}
+          className="w-full max-w-[400px]"
         >
           {/* Mobile Logo */}
-          <Link to="/" className="md:hidden flex items-center space-x-2 mb-6">
-            <Zap className="w-5 h-5 text-theme-primary" />
-            <span className="font-heading font-bold text-lg text-theme-text">BrainSpark AI</span>
+          <Link to="/" className="md:hidden flex items-center space-x-2 mb-8">
+            <Zap className="w-5 h-5 text-[#2563EB]" />
+            <span className="font-heading font-bold text-[16px] text-theme-text">
+              BrainSpark AI
+            </span>
           </Link>
 
-          {/* Text Tabs with Animated Underline */}
-          <div className="flex border-b border-theme-border relative mb-7">
+          {/* Plain Text Tabs with Sliding 2px #2563EB Underline */}
+          <div className="flex border-b border-theme-border relative mb-8">
             <button
               type="button"
               onClick={() => {
                 setTab('signin');
                 setErrors({});
               }}
-              className={`flex-1 pb-3 text-[15px] font-heading font-semibold transition-colors ${
+              className={`flex-1 pb-3 text-[15px] transition-colors ${
                 tab === 'signin'
-                  ? 'text-theme-primary'
-                  : 'text-theme-textSecondary hover:text-theme-text'
+                  ? 'font-semibold text-theme-text'
+                  : 'font-medium text-theme-textSecondary hover:text-theme-text'
               }`}
             >
               Sign In
@@ -205,31 +216,31 @@ export const Auth = () => {
                 setTab('signup');
                 setErrors({});
               }}
-              className={`flex-1 pb-3 text-[15px] font-heading font-semibold transition-colors ${
+              className={`flex-1 pb-3 text-[15px] transition-colors ${
                 tab === 'signup'
-                  ? 'text-theme-primary'
-                  : 'text-theme-textSecondary hover:text-theme-text'
+                  ? 'font-semibold text-theme-text'
+                  : 'font-medium text-theme-textSecondary hover:text-theme-text'
               }`}
             >
               Sign Up
             </button>
 
-            <motion.div
-              className="absolute bottom-0 h-[2px] bg-theme-primary"
-              initial={false}
-              animate={{ left: tab === 'signin' ? '0%' : '50%', width: '50%' }}
-              transition={{ duration: 0.2, ease: 'easeInOut' }}
+            <div
+              className="absolute bottom-0 left-0 w-1/2 h-[2px] bg-[#2563EB] transition-transform duration-200 ease-out"
+              style={{
+                transform: tab === 'signin' ? 'translateX(0%)' : 'translateX(100%)',
+              }}
             />
           </div>
 
           {errors.form && (
-            <div className="mb-5 px-3.5 py-2.5 rounded-lg bg-red-500/10 border border-red-500/30 text-xs text-red-500 font-medium">
+            <div className="mb-5 px-3.5 py-2.5 rounded-[6px] bg-[#E11D48]/10 border border-[#E11D48]/30 text-[13px] text-[#E11D48]">
               {errors.form}
             </div>
           )}
 
           {forgotMessage && (
-            <div className="mb-5 px-3.5 py-2.5 rounded-lg bg-theme-codeBg border border-theme-primary/30 text-xs text-theme-primary font-medium">
+            <div className="mb-5 px-3.5 py-2.5 rounded-[6px] bg-[#2563EB]/10 border border-[#2563EB]/30 text-[13px] text-[#2563EB]">
               {forgotMessage}
             </div>
           )}
@@ -237,7 +248,7 @@ export const Auth = () => {
           <form onSubmit={handleSubmit} className="space-y-4" noValidate>
             {tab === 'signup' && (
               <div>
-                <label className="block font-sans font-semibold text-[12px] uppercase tracking-[0.04em] text-theme-textSecondary mb-1.5">
+                <label className="block font-sans font-semibold text-[11px] uppercase tracking-[0.06em] text-theme-textSecondary mb-1.5">
                   Full Name
                 </label>
                 <input
@@ -248,18 +259,18 @@ export const Auth = () => {
                     if (errors.name) setErrors({ ...errors, name: '' });
                   }}
                   placeholder="Shivam Rai"
-                  className={`input-field w-full px-4 py-3.5 text-[14px] ${
+                  className={`input-field w-full px-[14px] py-[12px] text-[15px] ${
                     errors.name ? 'input-error' : ''
                   }`}
                 />
                 {errors.name && (
-                  <p className="mt-1 text-xs text-red-500">{errors.name}</p>
+                  <p className="mt-1 text-[12px] text-[#E11D48]">{errors.name}</p>
                 )}
               </div>
             )}
 
             <div>
-              <label className="block font-sans font-semibold text-[12px] uppercase tracking-[0.04em] text-theme-textSecondary mb-1.5">
+              <label className="block font-sans font-semibold text-[11px] uppercase tracking-[0.06em] text-theme-textSecondary mb-1.5">
                 Email
               </label>
               <input
@@ -270,29 +281,29 @@ export const Auth = () => {
                   if (errors.email) setErrors({ ...errors, email: '' });
                 }}
                 placeholder="you@domain.com"
-                className={`input-field w-full px-4 py-3.5 text-[14px] ${
+                className={`input-field w-full px-[14px] py-[12px] text-[15px] ${
                   errors.email ? 'input-error' : ''
                 }`}
               />
               {errors.email && (
-                <p className="mt-1 text-xs text-red-500">{errors.email}</p>
+                <p className="mt-1 text-[12px] text-[#E11D48]">{errors.email}</p>
               )}
             </div>
 
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="block font-sans font-semibold text-[12px] uppercase tracking-[0.04em] text-theme-textSecondary">
+                <label className="block font-sans font-semibold text-[11px] uppercase tracking-[0.06em] text-theme-textSecondary">
                   Password
                 </label>
                 {tab === 'signin' && (
                   <button
                     type="button"
                     onClick={() =>
-                      setForgotMessage('If an account exists for that email, a reset link is on the way.')
+                      setForgotMessage('If that email is registered, we sent a password reset link.')
                     }
-                    className="text-xs font-medium text-theme-primary hover:underline"
+                    className="text-[12px] font-medium text-[#2563EB] hover:underline"
                   >
-                    Forgot Password?
+                    Forgot password?
                   </button>
                 )}
               </div>
@@ -305,7 +316,7 @@ export const Auth = () => {
                     if (errors.password) setErrors({ ...errors, password: '' });
                   }}
                   placeholder="At least 6 characters"
-                  className={`input-field w-full pl-4 pr-11 py-3.5 text-[14px] ${
+                  className={`input-field w-full pl-[14px] pr-11 py-[12px] text-[15px] ${
                     errors.password ? 'input-error' : ''
                   }`}
                 />
@@ -319,19 +330,19 @@ export const Auth = () => {
                 </button>
               </div>
               {errors.password && (
-                <p className="mt-1 text-xs text-red-500">{errors.password}</p>
+                <p className="mt-1 text-[12px] text-[#E11D48]">{errors.password}</p>
               )}
             </div>
 
             {tab === 'signup' && (
               <div>
-                <label className="block font-sans font-semibold text-[12px] uppercase tracking-[0.04em] text-theme-textSecondary mb-1.5">
+                <label className="block font-sans font-semibold text-[11px] uppercase tracking-[0.06em] text-theme-textSecondary mb-1.5">
                   Profession
                 </label>
                 <select
                   value={profession}
                   onChange={(e) => setProfession(e.target.value)}
-                  className="input-field w-full px-4 py-3.5 text-[14px]"
+                  className="input-field w-full px-[14px] py-[12px] text-[15px]"
                 >
                   <option value="Student">Student</option>
                   <option value="Developer">Developer</option>
@@ -347,13 +358,13 @@ export const Auth = () => {
             <button
               type="submit"
               disabled={isLoading}
-              className="btn-primary w-full py-3.5 rounded-[10px] font-sans font-semibold text-[14px] flex items-center justify-center space-x-2 mt-2 disabled:opacity-50"
+              className="w-full py-[14px] rounded-[7px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-sans font-semibold text-[15px] flex items-center justify-center space-x-2 transition-colors mt-2 disabled:opacity-50"
             >
               {isLoading ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
               ) : (
                 <>
-                  <span>{tab === 'signin' ? 'Sign In' : 'Create Account'}</span>
+                  <span>{tab === 'signin' ? 'Sign in' : 'Create account'}</span>
                   <ArrowRight className="w-4 h-4" />
                 </>
               )}
@@ -369,19 +380,19 @@ export const Auth = () => {
         {showOnboarding && (
           <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-black/60">
             <motion.div
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 32 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 40 }}
+              exit={{ opacity: 0, y: 32 }}
               transition={{ duration: 0.25 }}
-              className="surface-card rounded-2xl p-6 sm:p-8 max-w-md w-full space-y-5"
+              className="surface-card rounded-[12px] p-6 sm:p-8 max-w-md w-full space-y-5"
             >
               <div className="flex items-start justify-between">
                 <div>
-                  <h3 className="font-heading font-bold text-xl text-theme-text">
+                  <h3 className="font-heading font-semibold text-[20px] text-theme-text">
                     Set your focus once
                   </h3>
-                  <p className="text-xs text-theme-textSecondary mt-1">
-                    MindChat uses this to keep its answers relevant to your work.
+                  <p className="text-[13px] text-theme-textSecondary mt-1">
+                    MindChat reads this before every response.
                   </p>
                 </div>
                 <button
@@ -398,34 +409,34 @@ export const Auth = () => {
 
               <div className="space-y-4">
                 <div>
-                  <label className="block font-sans font-semibold text-[11px] uppercase tracking-wider text-theme-textSecondary mb-1.5">
+                  <label className="block font-sans font-semibold text-[11px] uppercase tracking-[0.07em] text-theme-textSecondary mb-1.5">
                     Goals
                   </label>
                   <textarea
                     rows={2}
                     value={goals}
                     onChange={(e) => setGoals(e.target.value)}
-                    placeholder="e.g. Land a product role, finish my thesis on transformers"
-                    className="input-field w-full px-3.5 py-2.5 text-sm resize-none"
+                    placeholder="e.g. Break into product management, finish my distributed systems project"
+                    className="input-field w-full px-3.5 py-2.5 text-[14px] resize-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-sans font-semibold text-[11px] uppercase tracking-wider text-theme-textSecondary mb-1.5">
+                  <label className="block font-sans font-semibold text-[11px] uppercase tracking-[0.07em] text-theme-textSecondary mb-1.5">
                     Interests
                   </label>
                   <textarea
                     rows={2}
                     value={interests}
                     onChange={(e) => setInterests(e.target.value)}
-                    placeholder="e.g. System design, distributed databases, technical writing"
-                    className="input-field w-full px-3.5 py-2.5 text-sm resize-none"
+                    placeholder="e.g. System design, technical writing, machine learning"
+                    className="input-field w-full px-3.5 py-2.5 text-[14px] resize-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-sans font-semibold text-[11px] uppercase tracking-wider text-theme-textSecondary mb-2">
-                    Preferred content type
+                  <label className="block font-sans font-semibold text-[11px] uppercase tracking-[0.07em] text-theme-textSecondary mb-2">
+                    Preferred content format
                   </label>
                   <div className="flex flex-wrap gap-2">
                     {CONTENT_PREFS.map((pref) => (
@@ -433,10 +444,10 @@ export const Auth = () => {
                         key={pref}
                         type="button"
                         onClick={() => setPreferredType(pref)}
-                        className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
+                        className={`px-3 py-1.5 rounded-full text-[12px] font-medium transition-colors ${
                           preferredType === pref
-                            ? 'bg-theme-primary text-white'
-                            : 'bg-theme-codeBg text-theme-textSecondary border border-theme-border hover:text-theme-text'
+                            ? 'bg-[#2563EB] text-white'
+                            : 'bg-theme-s2 text-theme-textSecondary border border-theme-border hover:text-theme-text'
                         }`}
                       >
                         {pref}
@@ -453,14 +464,14 @@ export const Auth = () => {
                     setShowOnboarding(false);
                     navigate('/dashboard');
                   }}
-                  className="text-xs font-medium text-theme-textSecondary hover:text-theme-text"
+                  className="text-[13px] font-medium text-theme-textSecondary hover:text-theme-text"
                 >
                   Skip for now
                 </button>
                 <button
                   type="button"
                   onClick={handleSaveOnboarding}
-                  className="btn-primary px-5 py-2.5 rounded-[8px] text-xs font-semibold inline-flex items-center space-x-1.5"
+                  className="btn-primary px-5 py-2.5 text-[13px] font-semibold inline-flex items-center space-x-1.5"
                 >
                   <span>Save &amp; Continue</span>
                   <ArrowRight className="w-3.5 h-3.5" />
