@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { motion } from 'framer-motion';
 import {
@@ -8,6 +8,9 @@ import {
   Download,
   Copy,
   Check,
+  CheckCircle2,
+  Layers,
+  Sparkles,
   SendHorizontal,
   X,
   Trash2,
@@ -17,14 +20,14 @@ import api from '../utils/api.js';
 import toast from 'react-hot-toast';
 
 const SECTIONS = [
-  { key: 'title', num: 1, label: 'Title & Authors' },
-  { key: 'plain_summary', num: 2, label: 'Plain English Summary' },
-  { key: 'problem', num: 3, label: 'Problem & Research Gap' },
-  { key: 'methodology', num: 4, label: 'Methodology' },
-  { key: 'key_findings', num: 5, label: 'Key Findings' },
-  { key: 'limitations', num: 6, label: 'Limitations' },
-  { key: 'applications', num: 7, label: 'Applications' },
-  { key: 'conclusion', num: 8, label: 'Conclusion' },
+  { key: 'title', num: '01', label: 'Title & Authors' },
+  { key: 'plain_summary', num: '02', label: 'Plain English Summary' },
+  { key: 'problem', num: '03', label: 'Problem Statement' },
+  { key: 'methodology', num: '04', label: 'Research Methodology' },
+  { key: 'key_findings', num: '05', label: 'Key Findings' },
+  { key: 'limitations', num: '06', label: 'Limitations' },
+  { key: 'applications', num: '07', label: 'Real-World Applications' },
+  { key: 'conclusion', num: '08', label: 'Conclusion & Future Impact' },
 ];
 
 export const PaperBrain = () => {
@@ -53,7 +56,6 @@ export const PaperBrain = () => {
   const [question, setQuestion] = useState('');
   const [isAsking, setIsAsking] = useState(false);
   const [qaList, setQaList] = useState([]);
-  const qaInputRef = useRef(null);
 
   useEffect(() => {
     if (!user?.uid) {
@@ -178,10 +180,7 @@ export const PaperBrain = () => {
         question: qText,
       });
       if (res.data.success) {
-        setQaList((prev) => [
-          ...prev,
-          { question: qText, answer: res.data.answer },
-        ]);
+        setQaList((prev) => [...prev, { question: qText, answer: res.data.answer }]);
       }
     } catch (err) {
       toast.error(err.response?.data?.error || 'Could not answer that question.');
@@ -224,8 +223,7 @@ export const PaperBrain = () => {
     e.stopPropagation();
     try {
       await api.delete(`/paper/${id}`);
-      const next = papers.filter((p) => p.id !== id);
-      setPapers(next);
+      setPapers((prev) => prev.filter((p) => p.id !== id));
       if (selectedPaperId === id) {
         setSelectedPaperId(null);
         setCurrentSummary(null);
@@ -254,8 +252,8 @@ export const PaperBrain = () => {
       return (
         <ul className="space-y-2.5">
           {items.map((item, idx) => (
-            <li key={idx} className="flex items-start space-x-2.5 text-[15px] leading-[1.8] text-theme-text">
-              <Check className="w-4 h-4 text-theme-primary shrink-0 mt-1.5" />
+            <li key={idx} className="flex items-start space-x-2.5 text-[15px] leading-[1.85] text-theme-text">
+              <CheckCircle2 className="w-[14px] h-[14px] text-[#0D9488] shrink-0 mt-1.5" />
               <span>{typeof item === 'string' ? item : JSON.stringify(item)}</span>
             </li>
           ))}
@@ -271,54 +269,43 @@ export const PaperBrain = () => {
             .map((s) => s.replace(/^\d+\.\s*/, '').trim())
             .filter(Boolean);
       return (
-        <div className="flex sm:grid sm:grid-cols-3 gap-3 overflow-x-auto pb-2 sm:pb-0">
-          {items.map((app, idx) => {
-            const parts = String(app).split(':');
-            const title = parts.length > 1 ? parts[0] : `Application ${idx + 1}`;
-            const desc = parts.length > 1 ? parts.slice(1).join(':').trim() : app;
-            return (
-              <div
-                key={idx}
-                className="min-w-[220px] sm:min-w-0 p-4 rounded-xl bg-theme-bg1 border border-theme-border"
-              >
-                <div className="text-[11px] font-mono text-[#00D8FF] mb-1">
-                  0{idx + 1}
-                </div>
-                <div className="font-heading font-semibold text-[14px] text-theme-text mb-1">
-                  {title}
-                </div>
-                <p className="text-[13px] text-theme-textSecondary leading-relaxed line-clamp-2">
-                  {desc}
-                </p>
-              </div>
-            );
-          })}
-        </div>
+        <ol className="space-y-2">
+          {items.map((app, idx) => (
+            <li key={idx} className="flex items-start space-x-2.5 text-[15px] leading-[1.85] text-theme-text">
+              <span className="font-mono text-[12px] text-[#0D9488] mt-1">0{idx + 1}.</span>
+              <span>{String(app)}</span>
+            </li>
+          ))}
+        </ol>
       );
     }
 
     return (
-      <p className="text-[15px] text-theme-text leading-[1.8] whitespace-pre-line">
+      <p className="text-[15px] text-theme-text leading-[1.85] whitespace-pre-line">
         {Array.isArray(value) ? value.join('\n') : String(value)}
       </p>
     );
   };
 
+  const stages = [
+    { id: 1, label: 'Reading document...', icon: FileText },
+    { id: 2, label: 'Identifying sections...', icon: Layers },
+    { id: 3, label: 'Building analysis...', icon: Sparkles },
+  ];
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3 }}
-      className="max-w-5xl mx-auto px-5 sm:px-8 py-8 sm:py-10 space-y-8"
+      transition={{ duration: 0.25, ease: 'easeOut' }}
+      className="max-w-[1120px] mx-auto px-5 sm:px-8 py-8 space-y-8"
     >
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-heading font-bold text-[24px] text-theme-text">
-            PaperBrain
-          </h1>
+          <h1 className="font-heading font-bold text-[24px] text-theme-text">PaperBrain</h1>
           <p className="text-[14px] text-theme-textSecondary mt-1">
-            Upload a paper. You get an eight-section breakdown and follow-up Q&amp;A.
+            Upload a PDF for an 8-section breakdown and follow-up Q&amp;A.
           </p>
         </div>
 
@@ -328,18 +315,18 @@ export const PaperBrain = () => {
               <div
                 key={p.id}
                 onClick={() => handleSelectPaper(p.id)}
-                className={`cursor-pointer px-3 py-1.5 rounded-lg border text-xs font-medium inline-flex items-center space-x-2 shrink-0 transition-colors ${
+                className={`cursor-pointer px-3 py-1.5 rounded-[6px] border text-[12px] font-medium inline-flex items-center space-x-2 shrink-0 transition-colors ${
                   selectedPaperId === p.id
-                    ? 'border-[#00D8FF] bg-[#00D8FF]/10 text-theme-text'
-                    : 'border-theme-border bg-theme-bg2 text-theme-textSecondary hover:text-theme-text'
+                    ? 'border-[#0D9488] bg-[#0D9488]/10 text-theme-text'
+                    : 'border-theme-border bg-theme-s1 text-theme-textSecondary hover:text-theme-text'
                 }`}
               >
-                <FileText className="w-3.5 h-3.5 text-[#00D8FF]" />
+                <FileText className="w-3.5 h-3.5 text-[#0D9488]" />
                 <span className="max-w-[120px] truncate">{p.fileName}</span>
                 <button
                   type="button"
                   onClick={(e) => handleDeletePaper(e, p.id)}
-                  className="text-theme-textMuted hover:text-[#FF6B9D]"
+                  className="text-theme-textMuted hover:text-[#E11D48]"
                 >
                   <Trash2 className="w-3 h-3" />
                 </button>
@@ -349,42 +336,40 @@ export const PaperBrain = () => {
         )}
       </div>
 
-      {/* Upload Zone or Analyzing Stages */}
+      {/* Upload Zone / Selected Row / 3-Stage Analysis */}
       {isUploading || isAnalyzing ? (
-        <div className="surface-card rounded-2xl p-8 space-y-4">
-          <div
-            className={`flex items-center space-x-3 text-[15px] transition-opacity duration-300 ${
-              analyzeStage === 1 ? 'text-theme-text font-medium opacity-100' : 'text-theme-textSecondary opacity-50'
-            }`}
-          >
-            <span className={`w-2 h-2 rounded-full ${analyzeStage === 1 ? 'bg-[#00D8FF] animate-pulse' : 'bg-theme-success'}`} />
-            <span>📖 Reading your document...</span>
-          </div>
-          <div
-            className={`flex items-center space-x-3 text-[15px] transition-opacity duration-300 ${
-              analyzeStage === 2 ? 'text-theme-text font-medium opacity-100' : analyzeStage > 2 ? 'text-theme-textSecondary opacity-50' : 'text-theme-textMuted opacity-40'
-            }`}
-          >
-            <span className={`w-2 h-2 rounded-full ${analyzeStage === 2 ? 'bg-[#00D8FF] animate-pulse' : analyzeStage > 2 ? 'bg-theme-success' : 'bg-theme-border'}`} />
-            <span>🔬 Identifying sections...</span>
-          </div>
-          <div
-            className={`flex items-center space-x-3 text-[15px] transition-opacity duration-300 ${
-              analyzeStage === 3 ? 'text-theme-text font-medium opacity-100' : 'text-theme-textMuted opacity-40'
-            }`}
-          >
-            <span className={`w-2 h-2 rounded-full ${analyzeStage === 3 ? 'bg-[#00D8FF] animate-pulse' : 'bg-theme-border'}`} />
-            <span>✍️ Generating analysis...</span>
-          </div>
+        <div className="surface-card rounded-[10px] p-6 space-y-3.5">
+          {stages.map((st) => {
+            const Icon = st.icon;
+            const isDone = analyzeStage > st.id;
+            const isActive = analyzeStage === st.id;
+            return (
+              <div
+                key={st.id}
+                className={`flex items-center space-x-3 text-[14px] transition-opacity ${
+                  isActive
+                    ? 'text-theme-text font-medium opacity-100'
+                    : isDone
+                      ? 'text-[#059669] opacity-90'
+                      : 'text-theme-textMuted opacity-40'
+                }`}
+              >
+                {isDone ? (
+                  <CheckCircle2 className="w-4 h-4 text-[#059669]" />
+                ) : (
+                  <Icon className={`w-4 h-4 ${isActive ? 'text-[#0D9488] animate-pulse' : ''}`} />
+                )}
+                <span>{st.label}</span>
+              </div>
+            );
+          })}
         </div>
       ) : selectedFile ? (
-        <div className="surface-card rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center space-x-3.5">
-            <div className="w-10 h-10 rounded-lg bg-[#00D8FF]/10 flex items-center justify-center">
-              <FileText className="w-5 h-5 text-[#00D8FF]" />
-            </div>
+        <div className="surface-card rounded-[10px] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-center space-x-3">
+            <FileText className="w-5 h-5 text-[#0D9488] shrink-0" />
             <div>
-              <p className="text-[14px] font-semibold text-theme-text">{selectedFile.name}</p>
+              <p className="text-[14px] font-medium text-theme-text">{selectedFile.name}</p>
               <p className="text-[12px] text-theme-textSecondary">
                 {(selectedFile.size / (1024 * 1024)).toFixed(2)} MB · PDF
               </p>
@@ -395,53 +380,53 @@ export const PaperBrain = () => {
             <button
               type="button"
               onClick={() => setSelectedFile(null)}
-              className="btn-ghost px-3 py-2 rounded-lg text-xs font-medium inline-flex items-center space-x-1"
+              className="p-1.5 text-theme-textSecondary hover:text-[#E11D48] transition-colors"
+              aria-label="Remove file"
             >
-              <X className="w-3.5 h-3.5" />
-              <span>Remove</span>
+              <X className="w-4 h-4" />
             </button>
             <button
               type="button"
               onClick={handleUploadAndAnalyze}
-              className="btn-primary px-5 py-2 rounded-lg text-xs font-semibold"
+              className="btn-primary px-4 py-2 text-[13px] font-medium"
             >
-              Analyze Paper →
+              Analyze this paper →
             </button>
           </div>
         </div>
       ) : (
         <div
           {...getRootProps()}
-          className={`h-[180px] rounded-[16px] border-2 border-dashed flex flex-col items-center justify-center cursor-pointer transition-all duration-200 ${
+          className={`h-[160px] rounded-[10px] border-2 border-dashed flex flex-col items-center justify-center cursor-pointer transition-colors ${
             isDragActive
-              ? 'border-solid border-theme-primary bg-theme-codeBg'
-              : 'border-[#7C6FFF]/30 hover:border-solid hover:border-theme-primary hover:bg-theme-codeBg'
+              ? 'border-solid border-[#2563EB] bg-[#2563EB]/[0.04]'
+              : 'border-[#2563EB]/30 hover:border-solid hover:border-[#2563EB] hover:bg-[#2563EB]/[0.04]'
           }`}
         >
           <input {...getInputProps()} />
-          <UploadCloud className="w-8 h-8 text-theme-textSecondary mb-2.5" />
-          <p className="text-[15px] text-theme-textSecondary">
-            Drop a PDF here, or click to browse
+          <UploadCloud className="w-7 h-7 text-theme-textSecondary mb-2" />
+          <p className="text-[15px] text-theme-text">
+            Drop a PDF here <span className="text-[#2563EB] underline">or click to browse</span>
           </p>
-          <p className="text-[12px] text-theme-textSecondary mt-1">
+          <p className="text-[12px] text-theme-textMuted mt-1">
             Max 20MB · PDF files only
           </p>
         </div>
       )}
 
-      {/* Results Loading Skeleton */}
+      {/* Skeleton while loading */}
       {loadingPapers && !currentSummary && (
         <div className="space-y-3">
-          <div className="h-14 rounded-xl skeleton" />
-          <div className="h-14 rounded-xl skeleton" />
-          <div className="h-14 rounded-xl skeleton" />
+          <div className="h-14 rounded-[8px] skeleton" />
+          <div className="h-14 rounded-[8px] skeleton" />
+          <div className="h-14 rounded-[8px] skeleton" />
         </div>
       )}
 
-      {/* 8 Accordion Sections */}
+      {/* Results — Single Containing Card for 8 Accordion Sections */}
       {currentSummary && !isAnalyzing && (
-        <div className="space-y-8">
-          <div className="surface-card rounded-2xl overflow-hidden divide-y divide-theme-border">
+        <div className="space-y-6">
+          <div className="bg-theme-s1 border border-theme-border rounded-[10px] overflow-hidden divide-y divide-theme-border">
             {SECTIONS.map((sec) => {
               const isOpen = openSections[sec.key];
               return (
@@ -449,119 +434,103 @@ export const PaperBrain = () => {
                   <button
                     type="button"
                     onClick={() => toggleSection(sec.key)}
-                    className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-black/[0.015] dark:hover:bg-white/[0.02] transition-colors"
+                    className="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-theme-s2 transition-colors"
                   >
                     <div className="flex items-center space-x-3.5">
-                      <span
-                        className={`w-6 h-6 rounded-full text-xs font-semibold flex items-center justify-center shrink-0 transition-colors ${
-                          isOpen
-                            ? 'bg-theme-primary text-white'
-                            : 'bg-theme-bg1 border border-theme-border text-theme-textSecondary'
-                        }`}
-                      >
+                      <span className="font-mono text-[11px] text-theme-textMuted">
                         {sec.num}
                       </span>
-                      <span className="font-heading font-semibold text-[15px] text-theme-text">
+                      <span
+                        className={`font-sans font-semibold text-[14px] ${
+                          isOpen ? 'text-[#2563EB]' : 'text-theme-text'
+                        }`}
+                      >
                         {sec.label}
                       </span>
                     </div>
                     <ChevronDown
-                      className={`w-4 h-4 text-theme-textSecondary transition-transform duration-300 ${
+                      className={`w-4 h-4 text-theme-textSecondary transition-transform duration-200 ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                     />
                   </button>
 
-                  <div
-                    className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                      isOpen ? 'max-h-[1200px] opacity-100' : 'max-h-0 opacity-0'
-                    }`}
-                  >
-                    <div className="px-6 pb-6 pt-1 pl-16">
+                  {isOpen && (
+                    <div className="px-5 py-4 bg-theme-s1">
                       {renderSectionBody(sec.key, currentSummary[sec.key])}
                     </div>
-                  </div>
+                  )}
                 </div>
               );
             })}
           </div>
 
-          {/* Action Row Below Results */}
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={handleCopySummary}
-                className="btn-ghost px-4 py-2 rounded-lg text-xs font-medium inline-flex items-center space-x-1.5"
-              >
-                {copiedSummary ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                <span>{copiedSummary ? 'Copied' : 'Copy Summary'}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={handleDownloadPdf}
-                className="btn-ghost px-4 py-2 rounded-lg text-xs font-medium inline-flex items-center space-x-1.5"
-              >
-                <Download className="w-3.5 h-3.5" />
-                <span>Download PDF</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setCurrentSummary(null);
-                  setSelectedPaperId(null);
-                  setSelectedFile(null);
-                }}
-                className="text-xs font-medium text-theme-textSecondary hover:text-theme-text px-2 py-1"
-              >
-                Analyze Another
-              </button>
-            </div>
+          {/* Action Row */}
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={handleCopySummary}
+              className="btn-ghost px-4 py-2 text-[13px] font-medium inline-flex items-center space-x-1.5"
+            >
+              {copiedSummary ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+              <span>{copiedSummary ? 'Copied' : 'Copy Summary'}</span>
+            </button>
 
             <button
               type="button"
-              onClick={() => qaInputRef.current?.focus()}
-              className="text-xs font-semibold text-theme-primary hover:underline"
+              onClick={handleDownloadPdf}
+              className="btn-ghost px-4 py-2 text-[13px] font-medium inline-flex items-center space-x-1.5"
             >
-              Ask a question about this paper →
+              <Download className="w-3.5 h-3.5" />
+              <span>Download PDF</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setCurrentSummary(null);
+                setSelectedPaperId(null);
+                setSelectedFile(null);
+              }}
+              className="text-[14px] font-medium text-[#2563EB] hover:underline px-2 py-1"
+            >
+              Analyze Another
             </button>
           </div>
 
           {/* Follow-up Q&A */}
-          <div className="pt-6 border-t border-theme-border space-y-5">
-            <h3 className="font-heading font-semibold text-[16px] text-theme-text">
-              Ask about this paper
+          <div className="pt-6 border-t border-theme-border space-y-4">
+            <h3 className="font-sans font-semibold text-[14px] text-theme-text">
+              Ask a question about this paper
             </h3>
 
-            <form onSubmit={handleAskQuestion} className="flex items-center space-x-3">
+            <form onSubmit={handleAskQuestion} className="flex items-center space-x-2.5">
               <input
-                ref={qaInputRef}
                 type="text"
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
-                placeholder="Ask a specific question about the findings or methods..."
+                placeholder="Ask about the methodology, data, or limitations..."
                 disabled={isAsking}
-                className="input-field flex-1 px-4 py-2.5 rounded-[12px] text-[14px]"
+                className="input-field flex-1 px-3.5 py-2.5 text-[14px]"
               />
               <button
                 type="submit"
                 disabled={!question.trim() || isAsking}
-                className="btn-primary w-10 h-10 rounded-[10px] flex items-center justify-center shrink-0 disabled:opacity-40"
+                className="btn-primary px-4 py-2.5 text-[13px] font-medium inline-flex items-center space-x-1.5 disabled:opacity-40"
               >
-                <SendHorizontal className="w-4 h-4" />
+                <span>Ask</span>
+                <SendHorizontal className="w-3.5 h-3.5" />
               </button>
             </form>
 
             {qaList.length > 0 && (
-              <div className="space-y-4">
+              <div className="space-y-4 pt-2">
                 {qaList.map((qa, i) => (
                   <div key={i} className="space-y-2">
                     <p className="text-[13px] font-semibold text-theme-text">
-                      Q: {qa.question}
+                      {qa.question}
                     </p>
-                    <div className="p-4 rounded-xl bg-theme-tagBg border border-theme-border border-l-[3px] border-l-[#00D8FF] text-[14px] leading-[1.75] text-theme-text">
+                    <div className="border border-[#0D9488] bg-theme-s2 rounded-[8px] px-[18px] py-[14px] text-[14px] leading-[1.75] text-theme-text">
                       {qa.answer}
                     </div>
                   </div>
