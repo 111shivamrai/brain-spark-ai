@@ -4,9 +4,8 @@ import { motion } from 'framer-motion';
 import {
   MessageSquare,
   FileText,
-  PenTool,
-  GraduationCap,
-  ArrowRight,
+  Pen,
+  BookOpen,
 } from 'lucide-react';
 import { useAuthStore } from '../store/useAuthStore.js';
 import api from '../utils/api.js';
@@ -20,10 +19,10 @@ export const Dashboard = () => {
     study: 0,
   });
   const [lastUsed, setLastUsed] = useState({
-    mindchat: 'Not used yet',
-    paperbrain: 'Not used yet',
-    contentforge: 'Not used yet',
-    studyroom: 'Not used yet',
+    mindchat: 'Never opened',
+    paperbrain: 'Never opened',
+    contentforge: 'Never opened',
+    studyroom: 'Never opened',
   });
   const [activities, setActivities] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -31,12 +30,12 @@ export const Dashboard = () => {
   const getGreeting = () => {
     const hour = new Date().getHours();
     if (hour < 12) return 'Good morning';
-    if (hour < 18) return 'Good afternoon';
+    if (hour < 17) return 'Good afternoon';
     return 'Good evening';
   };
 
   const formatShortDate = (dateStr) => {
-    if (!dateStr) return 'Not used yet';
+    if (!dateStr) return 'Never opened';
     try {
       return new Date(dateStr).toLocaleDateString('en-US', {
         month: 'short',
@@ -83,10 +82,18 @@ export const Dashboard = () => {
         });
 
         setLastUsed({
-          mindchat: history.length ? formatShortDate(history[history.length - 1].timestamp) : 'Not used yet',
-          paperbrain: papers.length ? formatShortDate(papers[papers.length - 1].createdAt) : 'Not used yet',
-          contentforge: items.length ? formatShortDate(items[items.length - 1].createdAt) : 'Not used yet',
-          studyroom: sessions.length ? formatShortDate(sessions[sessions.length - 1].createdAt) : 'Not used yet',
+          mindchat: history.length
+            ? `Last used: ${formatShortDate(history[history.length - 1].timestamp)}`
+            : 'Never opened',
+          paperbrain: papers.length
+            ? `Last used: ${formatShortDate(papers[papers.length - 1].createdAt)}`
+            : 'Never opened',
+          contentforge: items.length
+            ? `Last used: ${formatShortDate(items[items.length - 1].createdAt)}`
+            : 'Never opened',
+          studyroom: sessions.length
+            ? `Last used: ${formatShortDate(sessions[sessions.length - 1].createdAt)}`
+            : 'Never opened',
         });
 
         const actList = [];
@@ -95,40 +102,40 @@ export const Dashboard = () => {
           .slice(-2)
           .forEach((m) =>
             actList.push({
-              title: `Asked MindChat: "${m.content.slice(0, 48)}${m.content.length > 48 ? '...' : ''}"`,
+              title: `MindChat: "${m.content.slice(0, 48)}${m.content.length > 48 ? '...' : ''}"`,
               time: m.timestamp,
               icon: MessageSquare,
-              color: '#7C6FFF',
+              color: '#2563EB',
               link: '/dashboard/mindchat',
             })
           );
 
         papers.slice(-2).forEach((p) =>
           actList.push({
-            title: `Analyzed paper: ${p.title || p.fileName}`,
+            title: `PaperBrain: ${p.title || p.fileName}`,
             time: p.createdAt,
             icon: FileText,
-            color: '#00D8FF',
+            color: '#0D9488',
             link: '/dashboard/paperbrain',
           })
         );
 
         items.slice(-2).forEach((c) =>
           actList.push({
-            title: `Created ${c.type} on "${c.topic}"`,
+            title: `ContentForge: ${c.topic}`,
             time: c.createdAt,
-            icon: PenTool,
-            color: '#F59E0B',
+            icon: Pen,
+            color: '#D97706',
             link: '/dashboard/contentforge',
           })
         );
 
         sessions.slice(-2).forEach((s) =>
           actList.push({
-            title: `Study session: "${s.topic}"`,
+            title: `Study Room: ${s.topic}`,
             time: s.createdAt,
-            icon: GraduationCap,
-            color: '#00E5A0',
+            icon: BookOpen,
+            color: '#E11D48',
             link: '/dashboard/studyroom',
           })
         );
@@ -148,185 +155,177 @@ export const Dashboard = () => {
   const featureCards = [
     {
       name: 'MindChat',
-      description: 'Reads your goals and last 30 messages before answering. No generic advice.',
-      accent: '#7C6FFF',
+      description: 'Personalized advice — knows your goals and past conversations.',
+      accent: '#2563EB',
+      icon: MessageSquare,
       to: '/dashboard/mindchat',
       last: lastUsed.mindchat,
     },
     {
       name: 'PaperBrain',
-      description: 'Drop any PDF up to 20MB for an eight-section breakdown and follow-up Q&A.',
-      accent: '#00D8FF',
+      description: 'Upload a PDF. Get an 8-section structured analysis.',
+      accent: '#0D9488',
+      icon: FileText,
       to: '/dashboard/paperbrain',
       last: lastUsed.paperbrain,
     },
     {
       name: 'ContentForge',
-      description: 'Ten formats, five tones, three lengths. Write posts, scripts, emails, or code.',
-      accent: '#F59E0B',
+      description: 'Code, scripts, emails, posts — 10 content types.',
+      accent: '#D97706',
+      icon: Pen,
       to: '/dashboard/contentforge',
       last: lastUsed.contentforge,
     },
     {
       name: 'Study Room',
-      description: 'Turn notes or topics into 10 quiz questions, 15 flashcards, and a mind map.',
-      accent: '#00E5A0',
+      description: 'Quiz, flashcards, and mind map from any topic.',
+      accent: '#E11D48',
+      icon: BookOpen,
       to: '/dashboard/studyroom',
       last: lastUsed.studyroom,
     },
   ];
 
-  const todayFormatted = new Date().toLocaleDateString('en-US', {
+  const todayFormatted = new Date().toLocaleDateString('en-GB', {
     weekday: 'long',
-    month: 'short',
     day: 'numeric',
+    month: 'long',
   });
 
   const firstName = user?.name ? user.name.split(' ')[0] : 'there';
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3 }}
-      className="max-w-6xl mx-auto px-5 sm:px-8 py-8 sm:py-10 space-y-10"
+      transition={{ duration: 0.25, ease: 'easeOut' }}
+      className="max-w-[1120px] mx-auto px-5 sm:px-8 py-6 space-y-6"
     >
-      {/* Top Greeting Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+      {/* Top Bar */}
+      <div className="min-h-[60px] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
-          <h1 className="font-heading font-bold text-[24px] text-theme-text">
-            {getGreeting()}, {firstName} 👋
+          <h1 className="font-heading font-bold text-[22px] text-theme-text leading-tight">
+            {getGreeting()}, {firstName}.
           </h1>
-          <p className="text-[14px] text-theme-textSecondary mt-1">
-            Here&apos;s your workspace. Pick up where you left off.
+          <p className="text-[14px] text-theme-textSecondary mt-0.5">
+            Here&apos;s your workspace.
           </p>
         </div>
-        <div className="text-[14px] text-theme-textSecondary">{todayFormatted}</div>
+        <div className="text-[13px] text-theme-textSecondary">{todayFormatted}</div>
       </div>
 
-      {/* Feature Launch Cards (2x2 Grid) */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        {featureCards.map((card) => (
-          <div
-            key={card.name}
-            className="surface-card rounded-xl overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg group border-l-[3px] border-l-transparent"
-            style={{ '--hover-accent': card.accent }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.borderLeftColor = card.accent;
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.borderLeftColor = 'transparent';
-            }}
-          >
-            {/* Top 3px Color Bar */}
-            <div className="h-[3px] w-full" style={{ backgroundColor: card.accent }} />
-
-            <div className="p-6 flex flex-col justify-between min-h-[168px]">
+      {/* Feature Cards (2x2 Grid) */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {featureCards.map((card) => {
+          const Icon = card.icon;
+          return (
+            <div
+              key={card.name}
+              className="surface-card rounded-[10px] p-6 transition-all duration-200 hover:-translate-y-[2px] flex flex-col justify-between"
+              onMouseEnter={(e) => {
+                e.currentTarget.style.borderColor = card.accent;
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.borderColor = '';
+              }}
+            >
               <div>
-                <h2 className="font-heading font-bold text-[18px] text-theme-text">
-                  {card.name}
-                </h2>
-                <p className="mt-2 text-[14px] text-theme-textSecondary leading-relaxed line-clamp-2">
+                <div className="flex items-center space-x-2.5">
+                  <Icon className="w-5 h-5" style={{ color: card.accent }} />
+                  <h2 className="font-heading font-semibold text-[16px] text-theme-text">
+                    {card.name}
+                  </h2>
+                </div>
+                <p className="mt-2.5 text-[14px] text-theme-textSecondary truncate">
                   {card.description}
                 </p>
               </div>
 
-              <div className="mt-6 flex items-center justify-between pt-3 border-t border-theme-border">
-                <span className="text-[12px] text-theme-textSecondary">
-                  Last used: {card.last}
-                </span>
+              <div className="mt-6 flex items-center justify-between">
+                <span className="text-[12px] text-theme-textMuted">{card.last}</span>
                 <Link
                   to={card.to}
-                  className="inline-flex items-center gap-1 text-[13px] font-semibold transition-colors"
-                  style={{ color: card.accent }}
+                  className="text-[13px] font-semibold text-[#2563EB] hover:underline"
                 >
-                  <span>Launch</span>
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                  Open →
                 </Link>
               </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
-      {/* Quick Stats Row (4 horizontal items with vertical dividers, NOT cards) */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-theme-border border-y border-theme-border py-5">
+      {/* Stats Row (4 items with vertical dividers, NOT cards) */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-theme-border border-b border-theme-border py-6">
         {loading ? (
           Array.from({ length: 4 }).map((_, i) => (
             <div key={i} className="px-4 py-2 space-y-2">
-              <div className="h-7 w-12 rounded skeleton" />
-              <div className="h-3 w-28 rounded skeleton" />
+              <div className="h-8 w-12 rounded-[6px] skeleton" />
+              <div className="h-3 w-24 rounded-[4px] skeleton" />
             </div>
           ))
         ) : (
           <>
-            <div className="px-4 py-2">
-              <div className="font-heading font-bold text-[28px] leading-none text-theme-text">
+            <div className="px-4 py-1">
+              <div className="font-heading font-bold text-[32px] leading-none text-theme-text">
                 {stats.chats}
               </div>
-              <div className="text-[12px] text-theme-textSecondary mt-1.5">
-                Total Conversations
-              </div>
+              <div className="text-[12px] text-theme-textSecondary mt-2">Total Chats</div>
             </div>
-            <div className="px-4 py-2">
-              <div className="font-heading font-bold text-[28px] leading-none text-theme-text">
+            <div className="px-4 py-1">
+              <div className="font-heading font-bold text-[32px] leading-none text-theme-text">
                 {stats.papers}
               </div>
-              <div className="text-[12px] text-theme-textSecondary mt-1.5">
-                Papers Analyzed
-              </div>
+              <div className="text-[12px] text-theme-textSecondary mt-2">Papers Analyzed</div>
             </div>
-            <div className="px-4 py-2">
-              <div className="font-heading font-bold text-[28px] leading-none text-theme-text">
+            <div className="px-4 py-1">
+              <div className="font-heading font-bold text-[32px] leading-none text-theme-text">
                 {stats.content}
               </div>
-              <div className="text-[12px] text-theme-textSecondary mt-1.5">
-                Content Created
-              </div>
+              <div className="text-[12px] text-theme-textSecondary mt-2">Content Created</div>
             </div>
-            <div className="px-4 py-2">
-              <div className="font-heading font-bold text-[28px] leading-none text-theme-text">
+            <div className="px-4 py-1">
+              <div className="font-heading font-bold text-[32px] leading-none text-theme-text">
                 {stats.study}
               </div>
-              <div className="text-[12px] text-theme-textSecondary mt-1.5">
-                Study Sessions
-              </div>
+              <div className="text-[12px] text-theme-textSecondary mt-2">Study Sessions</div>
             </div>
           </>
         )}
       </div>
 
-      {/* Recent Activity */}
+      {/* Recent Activity (Rows, NO cards) */}
       <div>
-        <h3 className="font-sans font-semibold text-[12px] uppercase tracking-[0.06em] text-theme-textSecondary mb-3">
+        <h3 className="font-sans font-semibold text-[11px] uppercase tracking-[0.07em] text-theme-textSecondary mb-3">
           Recent
         </h3>
 
         {loading ? (
           <div className="space-y-2">
             {Array.from({ length: 3 }).map((_, i) => (
-              <div key={i} className="h-11 rounded-lg skeleton" />
+              <div key={i} className="h-11 rounded-[6px] skeleton" />
             ))}
           </div>
         ) : activities.length === 0 ? (
-          <div className="py-8 text-sm text-theme-textSecondary border border-dashed border-theme-border rounded-xl text-center">
-            No activity yet. Open any tool above to start your first session.
-          </div>
+          <p className="text-[14px] text-theme-textSecondary py-4">
+            No sessions yet. Open any tool above to start.
+          </p>
         ) : (
-          <div className="divide-y divide-theme-border border-y border-theme-border">
+          <div>
             {activities.map((item, idx) => {
               const Icon = item.icon;
               return (
                 <Link
                   key={idx}
                   to={item.link}
-                  className="h-11 px-3 flex items-center justify-between hover:bg-black/[0.02] dark:hover:bg-white/[0.03] transition-colors"
+                  className="h-[44px] px-3 rounded-[6px] flex items-center justify-between hover:bg-theme-s2 transition-colors"
                 >
                   <div className="flex items-center space-x-3 min-w-0">
-                    <Icon className="w-4 h-4 shrink-0" style={{ color: item.color }} />
+                    <Icon className="w-[14px] h-[14px] shrink-0" style={{ color: item.color }} />
                     <span className="text-[14px] text-theme-text truncate">{item.title}</span>
                   </div>
-                  <span className="text-[12px] text-theme-textSecondary shrink-0 ml-4">
+                  <span className="text-[12px] text-theme-textMuted shrink-0 ml-4">
                     {timeAgo(item.time)}
                   </span>
                 </Link>
