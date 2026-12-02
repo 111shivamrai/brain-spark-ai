@@ -4,20 +4,23 @@ import confetti from 'canvas-confetti';
 import ReactFlow, { MiniMap, Controls, Background } from 'reactflow';
 import 'reactflow/dist/style.css';
 import {
-  Zap,
-  Check,
-  X,
+  BookOpen,
+  CheckCircle2,
+  XCircle,
   RotateCcw,
   Shuffle,
   Download,
   Trash2,
+  HelpCircle,
+  Layers,
+  Network,
 } from 'lucide-react';
 import { useAuthStore } from '../store/useAuthStore.js';
 import { useThemeStore } from '../store/useThemeStore.js';
 import api from '../utils/api.js';
 import toast from 'react-hot-toast';
 
-const BRANCH_COLORS = ['#7C6FFF', '#00D8FF', '#F59E0B', '#00E5A0'];
+const BRANCH_COLORS = ['#0D9488', '#2563EB', '#D97706', '#E11D48'];
 
 export const StudyRoom = () => {
   const { user } = useAuthStore();
@@ -198,7 +201,6 @@ export const StudyRoom = () => {
     }
   };
 
-  // Build React Flow Nodes & Edges from currentSession.mindmap
   const { rfNodes, rfEdges } = useMemo(() => {
     if (!currentSession?.mindmap) return { rfNodes: [], rfEdges: [] };
     const centerLabel = currentSession.mindmap.center || currentSession.topic || 'Topic';
@@ -210,7 +212,7 @@ export const StudyRoom = () => {
         position: { x: 380, y: 240 },
         data: { label: centerLabel },
         style: {
-          background: '#7C6FFF',
+          background: '#0D9488',
           color: '#FFFFFF',
           border: 'none',
           borderRadius: '8px',
@@ -238,14 +240,14 @@ export const StudyRoom = () => {
         position: { x: bx, y: by },
         data: { label: branch.label },
         style: {
-          background: color,
-          color: '#FFFFFF',
-          border: 'none',
+          background: `${color}26`,
+          color,
+          border: `1px solid ${color}`,
           borderRadius: '6px',
-          padding: '8px 12px',
+          padding: '6px 12px',
           fontWeight: 600,
           fontSize: '12px',
-          minWidth: 96,
+          minWidth: 90,
           textAlign: 'center',
         },
       });
@@ -254,6 +256,7 @@ export const StudyRoom = () => {
         id: `e-center-${bId}`,
         source: 'center',
         target: bId,
+        animated: true,
         style: { stroke: color, strokeWidth: 2 },
       });
 
@@ -269,12 +272,12 @@ export const StudyRoom = () => {
           position: { x: lx, y: ly },
           data: { label: child },
           style: {
-            background: isDark ? '#131320' : '#FFFFFF',
-            color: isDark ? '#F0F0FF' : '#111128',
-            border: `1px solid ${color}`,
+            background: isDark ? '#121220' : '#F4F4FA',
+            color: isDark ? '#EEEEFF' : '#0F0F1E',
+            border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : '#E2E2EE'}`,
             borderRadius: '10px',
             padding: '6px 10px',
-            fontSize: '11px',
+            fontSize: '13px',
             maxWidth: 160,
           },
         });
@@ -283,6 +286,7 @@ export const StudyRoom = () => {
           id: `e-${bId}-${lId}`,
           source: bId,
           target: lId,
+          animated: true,
           style: { stroke: color, strokeWidth: 2 },
         });
       });
@@ -306,17 +310,17 @@ export const StudyRoom = () => {
         const s = nodeMap[e.source];
         const t = nodeMap[e.target];
         if (!s || !t) return '';
-        return `<line x1="${s.position.x + 60}" y1="${s.position.y + 20}" x2="${t.position.x + 60}" y2="${t.position.y + 20}" stroke="${e.style?.stroke || '#7C6FFF'}" stroke-width="2" />`;
+        return `<line x1="${s.position.x + 60}" y1="${s.position.y + 20}" x2="${t.position.x + 60}" y2="${t.position.y + 20}" stroke="${e.style?.stroke || '#0D9488'}" stroke-width="2" />`;
       })
       .join('\n');
 
     const nodeSvg = rfNodes
       .map((n) => {
-        const bg = n.style?.background || '#131320';
+        const bg = n.style?.background || '#121220';
         const fg = n.style?.color || '#FFFFFF';
         const safeLabel = String(n.data?.label || '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
         return `<g transform="translate(${n.position.x}, ${n.position.y})">
-          <rect width="140" height="36" rx="8" fill="${bg}" stroke="${n.style?.border ? '#7C6FFF' : 'none'}" />
+          <rect width="140" height="36" rx="8" fill="${bg}" />
           <text x="70" y="22" text-anchor="middle" fill="${fg}" font-family="Inter, sans-serif" font-size="11">${safeLabel.slice(0, 22)}</text>
         </g>`;
       })
@@ -343,47 +347,73 @@ export const StudyRoom = () => {
   const currentQ = quizQuestions[currentQuestionIndex];
   const currentCard = flashcardDeck[currentCardIndex];
 
+  const loadStages = [
+    { id: 1, label: 'Creating quiz questions...', icon: HelpCircle },
+    { id: 2, label: 'Building flashcards...', icon: Layers },
+    { id: 3, label: 'Drawing mind map...', icon: Network },
+  ];
+
+  const tabItems = [
+    { id: 'quiz', label: `Quiz  ${quizQuestions.length} Qs` },
+    { id: 'flashcards', label: `Flashcards  ${flashcardDeck.length}` },
+    { id: 'mindmap', label: 'Mind Map' },
+  ];
+  const activeTabIdx = tabItems.findIndex((t) => t.id === activeTab);
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3 }}
-      className="max-w-5xl mx-auto px-5 sm:px-8 py-8 sm:py-10 space-y-10"
+      transition={{ duration: 0.25, ease: 'easeOut' }}
+      className="max-w-[1120px] mx-auto px-5 sm:px-8 py-8 space-y-10"
     >
       {/* Centered Generation Input Area */}
-      <div className="max-w-[600px] mx-auto space-y-4">
-        <h1 className="font-heading font-bold text-[24px] text-theme-text text-center">
-          What do you want to master today?
-        </h1>
+      <div className="max-w-[560px] mx-auto space-y-4">
+        <div className="flex flex-col items-center text-center space-y-2">
+          <BookOpen className="w-8 h-8 text-[#0D9488]" />
+          <h1 className="font-heading font-bold text-[24px] sm:text-[32px] tracking-[-0.015em] text-theme-text">
+            What do you want to learn today?
+          </h1>
+        </div>
 
         <form onSubmit={handleGenerate} className="space-y-3">
           <textarea
             value={topicOrNotes}
             onChange={(e) => setTopicOrNotes(e.target.value)}
-            placeholder="Type a topic (e.g. 'Binary Search Trees') or paste your notes..."
-            className="input-field w-full h-[100px] px-4 py-3 rounded-[12px] text-[15px] resize-none"
+            placeholder="Enter a topic or paste your notes..."
+            className="input-field w-full h-[90px] px-3.5 py-3 text-[15px] resize-none"
           />
 
           {isGenerating ? (
-            <div className="surface-card rounded-xl p-4 space-y-2 text-center">
-              <p className={`text-sm transition-opacity ${genStage === 1 ? 'text-theme-text font-medium' : 'text-theme-textSecondary opacity-50'}`}>
-                🧠 Generating quiz questions...
-              </p>
-              <p className={`text-sm transition-opacity ${genStage === 2 ? 'text-theme-text font-medium' : 'text-theme-textSecondary opacity-50'}`}>
-                🃏 Creating flashcards...
-              </p>
-              <p className={`text-sm transition-opacity ${genStage === 3 ? 'text-theme-text font-medium' : 'text-theme-textSecondary opacity-50'}`}>
-                🗺️ Building mind map...
-              </p>
+            <div className="surface-card rounded-[8px] p-4 space-y-2.5">
+              {loadStages.map((st) => {
+                const Icon = st.icon;
+                const isActive = genStage === st.id;
+                const isDone = genStage > st.id;
+                return (
+                  <div
+                    key={st.id}
+                    className={`flex items-center space-x-2.5 text-[14px] ${
+                      isActive
+                        ? 'text-theme-text font-medium'
+                        : isDone
+                          ? 'text-[#059669]'
+                          : 'text-theme-textMuted opacity-50'
+                    }`}
+                  >
+                    <Icon className="w-4 h-4" />
+                    <span>{st.label}</span>
+                  </div>
+                );
+              })}
             </div>
           ) : (
             <button
               type="submit"
               disabled={!topicOrNotes.trim()}
-              className="btn-primary w-full py-3.5 rounded-xl text-[15px] font-semibold flex items-center justify-center space-x-2 disabled:opacity-40 disabled:cursor-not-allowed"
+              className="w-full py-3 rounded-[7px] bg-[#0D9488] hover:bg-[#0F766E] text-white text-[14px] font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
             >
-              <Zap className="w-4 h-4 text-white" />
-              <span>Generate Study Room</span>
+              Generate Study Room
             </button>
           )}
         </form>
@@ -392,61 +422,50 @@ export const StudyRoom = () => {
       {/* Post-generation Results */}
       {currentSession && (
         <div className="space-y-6">
-          {/* Tab Bar */}
-          <div className="flex items-center space-x-8 border-b border-theme-border">
-            {[
-              { id: 'quiz', label: `Quiz  ${quizQuestions.length} Qs` },
-              { id: 'flashcards', label: `Flashcards  ${flashcardDeck.length} cards` },
-              { id: 'mindmap', label: 'Mind Map' },
-            ].map((t) => (
+          {/* Tab Bar with sliding #0D9488 underline */}
+          <div className="border-b border-theme-border relative flex space-x-8">
+            {tabItems.map((t) => (
               <button
                 key={t.id}
                 type="button"
                 onClick={() => setActiveTab(t.id)}
-                className={`pb-3 text-[14px] font-heading font-semibold relative transition-colors ${
+                className={`pb-3 text-[14px] font-medium transition-colors w-32 text-center ${
                   activeTab === t.id
-                    ? 'text-theme-primary'
+                    ? 'text-theme-text font-semibold'
                     : 'text-theme-textSecondary hover:text-theme-text'
                 }`}
               >
                 {t.label}
-                {activeTab === t.id && (
-                  <motion.div
-                    layoutId="studyroom-tab-underline"
-                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-theme-primary"
-                    transition={{ duration: 0.2 }}
-                  />
-                )}
               </button>
             ))}
+            <div
+              className="absolute bottom-0 left-0 w-32 h-[2px] bg-[#0D9488] transition-transform duration-200 ease-out"
+              style={{
+                transform: `translateX(${activeTabIdx * (128 + 32)}px)`,
+              }}
+            />
           </div>
 
           {/* TAB 1: QUIZ */}
           {activeTab === 'quiz' && (
-            <motion.div
-              key="tab-quiz"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.2 }}
-              className="max-w-2xl mx-auto"
-            >
+            <div className="max-w-[640px] mx-auto">
               {!quizSubmitted && currentQ ? (
-                <div className="space-y-5">
-                  <div className="space-y-2">
-                    <div className="text-[12px] font-medium text-theme-textSecondary">
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between text-[13px] font-medium text-theme-textSecondary">
+                    <span>
                       Question {currentQuestionIndex + 1} of {quizQuestions.length}
-                    </div>
-                    <div className="h-1.5 w-full rounded-full bg-theme-bg1 overflow-hidden">
-                      <div
-                        className="h-full bg-theme-primary transition-all duration-300"
-                        style={{
-                          width: `${((currentQuestionIndex + 1) / quizQuestions.length) * 100}%`,
-                        }}
-                      />
-                    </div>
+                    </span>
+                  </div>
+                  <div className="h-[10px] w-full rounded-[6px] bg-theme-s2 overflow-hidden">
+                    <div
+                      className="h-full bg-[#0D9488] transition-all duration-300"
+                      style={{
+                        width: `${((currentQuestionIndex + 1) / quizQuestions.length) * 100}%`,
+                      }}
+                    />
                   </div>
 
-                  <div className="surface-card rounded-[20px] p-7 space-y-5">
+                  <div className="surface-card rounded-[10px] p-6 space-y-5">
                     <h2 className="font-heading font-semibold text-[18px] text-theme-text leading-snug">
                       {currentQ.question}
                     </h2>
@@ -459,13 +478,13 @@ export const StudyRoom = () => {
                             key={idx}
                             type="button"
                             onClick={() => handleSelectAnswer(currentQuestionIndex, idx)}
-                            className={`w-full px-4 py-3.5 rounded-xl border text-left font-sans font-medium text-[14px] transition-all flex items-center justify-between ${
+                            className={`w-full px-4 py-3 rounded-[7px] border text-left font-medium text-[14px] transition-colors ${
                               isSelected
-                                ? 'border-theme-primary bg-theme-codeBg text-theme-text'
-                                : 'bg-theme-bg2 border-theme-border text-theme-text hover:border-theme-borderHover'
+                                ? 'border-[#0D9488] bg-[#0D9488]/[0.08] text-theme-text'
+                                : 'bg-theme-s2 border-theme-border text-theme-text hover:border-theme-borderHover'
                             }`}
                           >
-                            <span>{opt}</span>
+                            {opt}
                           </button>
                         );
                       })}
@@ -477,17 +496,17 @@ export const StudyRoom = () => {
                           <button
                             type="button"
                             onClick={() => setCurrentQuestionIndex((p) => p + 1)}
-                            className="btn-primary w-full py-3.5 rounded-xl text-[14px] font-semibold"
+                            className="w-full py-3 rounded-[7px] bg-[#0D9488] hover:bg-[#0F766E] text-white text-[14px] font-semibold transition-colors"
                           >
-                            Next Question
+                            Next →
                           </button>
                         ) : (
                           <button
                             type="button"
                             onClick={handleSubmitQuiz}
-                            className="btn-primary w-full py-3.5 rounded-xl text-[14px] font-semibold"
+                            className="w-full py-3 rounded-[7px] bg-[#0D9488] hover:bg-[#0F766E] text-white text-[14px] font-semibold transition-colors"
                           >
-                            Submit Quiz
+                            Finish Quiz
                           </button>
                         )}
                       </div>
@@ -496,18 +515,18 @@ export const StudyRoom = () => {
                 </div>
               ) : quizSubmitted ? (
                 <div className="space-y-6">
-                  <div className="surface-card rounded-[20px] p-8 text-center space-y-2">
-                    <div className="font-heading font-extrabold text-[60px] leading-none text-theme-primary">
-                      {correctCountState}/{quizQuestions.length}
+                  <div className="surface-card rounded-[10px] p-8 text-center space-y-2">
+                    <div className="font-heading font-extrabold text-[56px] leading-none text-[#0D9488]">
+                      {correctCountState} / {quizQuestions.length}
                     </div>
-                    <p className="text-[18px] text-theme-text">
-                      {correctCountState >= 7 ? `Great work, ${firstName}!` : `Keep practicing, ${firstName}.`}
+                    <p className="font-heading font-semibold text-[20px] text-theme-text pt-1">
+                      Well done, {firstName}!
                     </p>
                     <div className="pt-4 flex flex-wrap justify-center gap-3">
                       <button
                         type="button"
                         onClick={handleRetakeQuiz}
-                        className="btn-ghost px-5 py-2.5 rounded-lg text-xs font-semibold inline-flex items-center space-x-1.5"
+                        className="btn-ghost px-4 py-2 text-[13px] font-medium inline-flex items-center space-x-1.5"
                       >
                         <RotateCcw className="w-3.5 h-3.5" />
                         <span>Retake Quiz</span>
@@ -515,14 +534,13 @@ export const StudyRoom = () => {
                       <button
                         type="button"
                         onClick={() => setActiveTab('flashcards')}
-                        className="btn-primary px-5 py-2.5 rounded-lg text-xs font-semibold"
+                        className="px-4 py-2 rounded-[7px] bg-[#0D9488] hover:bg-[#0F766E] text-white text-[13px] font-semibold transition-colors"
                       >
-                        Study Flashcards
+                        Go to Flashcards →
                       </button>
                     </div>
                   </div>
 
-                  {/* Question Breakdown */}
                   <div className="space-y-3">
                     {quizQuestions.map((q, idx) => {
                       const letters = ['a', 'b', 'c', 'd'];
@@ -531,26 +549,24 @@ export const StudyRoom = () => {
                       const isCorrect = chosenLetter === q.correct?.toLowerCase();
                       const correctOptIdx = letters.indexOf(q.correct?.toLowerCase());
                       return (
-                        <div key={idx} className="surface-card rounded-xl p-5 space-y-2">
+                        <div key={idx} className="surface-card rounded-[8px] p-4 space-y-1.5">
                           <div className="flex items-start justify-between gap-3">
-                            <p className="font-heading font-semibold text-[15px] text-theme-text">
+                            <p className="font-heading font-semibold text-[14px] text-theme-text">
                               {idx + 1}. {q.question}
                             </p>
                             {isCorrect ? (
-                              <Check className="w-5 h-5 text-theme-success shrink-0" />
+                              <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0" />
                             ) : (
-                              <X className="w-5 h-5 text-red-500 shrink-0" />
+                              <XCircle className="w-4 h-4 text-[#E11D48] shrink-0" />
                             )}
                           </div>
                           {!isCorrect && correctOptIdx >= 0 && (
-                            <p className="text-xs text-theme-success font-medium">
-                              Correct answer: {q.options?.[correctOptIdx]}
+                            <p className="text-[12px] text-[#059669] font-medium">
+                              Answer: {q.options?.[correctOptIdx]}
                             </p>
                           )}
                           {q.explanation && (
-                            <p className="text-xs text-theme-textSecondary leading-relaxed">
-                              {q.explanation}
-                            </p>
+                            <p className="text-[13px] text-theme-textSecondary">{q.explanation}</p>
                           )}
                         </div>
                       );
@@ -558,48 +574,12 @@ export const StudyRoom = () => {
                   </div>
                 </div>
               ) : null}
-            </motion.div>
+            </div>
           )}
 
           {/* TAB 2: FLASHCARDS */}
           {activeTab === 'flashcards' && currentCard && (
-            <motion.div
-              key="tab-flashcards"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.2 }}
-              className="max-w-[480px] mx-auto space-y-6"
-            >
-              {/* Progress Dots */}
-              <div className="flex items-center justify-center gap-1.5 flex-wrap">
-                {flashcardDeck.map((c, idx) => {
-                  const key = c.id || idx;
-                  const isKnown = masteredCards.has(key);
-                  const isLearning = learningCards.has(key);
-                  return (
-                    <button
-                      key={key}
-                      type="button"
-                      onClick={() => {
-                        setCurrentCardIndex(idx);
-                        setIsFlipped(false);
-                      }}
-                      className={`w-2.5 h-2.5 rounded-full transition-transform ${
-                        idx === currentCardIndex ? 'scale-125 ring-2 ring-theme-primary/40' : ''
-                      } ${
-                        isKnown
-                          ? 'bg-theme-success'
-                          : isLearning
-                            ? 'bg-red-500'
-                            : 'bg-theme-border'
-                      }`}
-                      aria-label={`Card ${idx + 1}`}
-                    />
-                  );
-                })}
-              </div>
-
-              {/* 3D Flip Card */}
+            <div className="max-w-[480px] mx-auto space-y-5">
               <div
                 className="w-full h-[280px] perspective-1200 cursor-pointer"
                 onClick={() => setIsFlipped(!isFlipped)}
@@ -609,21 +589,16 @@ export const StudyRoom = () => {
                     isFlipped ? 'rotate-y-180' : ''
                   }`}
                 >
-                  {/* Front */}
-                  <div
-                    className="absolute inset-0 backface-hidden rounded-2xl p-8 flex flex-col items-center justify-center text-center shadow-lg"
-                    style={{ background: 'linear-gradient(135deg, #7C6FFF, #00D8FF)' }}
-                  >
+                  <div className="absolute inset-0 backface-hidden rounded-[12px] bg-[#0D9488] p-8 flex flex-col items-center justify-center text-center">
                     <p className="font-heading font-semibold text-[18px] text-white leading-snug">
                       {currentCard.front || currentCard.question}
                     </p>
-                    <span className="absolute bottom-5 text-[12px] text-white/60">
+                    <span className="absolute bottom-5 text-[11px] text-white/50">
                       Tap to flip
                     </span>
                   </div>
 
-                  {/* Back */}
-                  <div className="absolute inset-0 backface-hidden rotate-y-180 surface-card rounded-2xl p-8 flex items-center justify-center text-center">
+                  <div className="absolute inset-0 backface-hidden rotate-y-180 surface-card rounded-[12px] p-8 flex items-center justify-center text-center">
                     <p className="text-[16px] text-theme-text leading-relaxed">
                       {currentCard.back || currentCard.answer}
                     </p>
@@ -631,8 +606,7 @@ export const StudyRoom = () => {
                 </div>
               </div>
 
-              {/* Controls */}
-              <div className="flex items-center justify-between text-xs text-theme-textSecondary">
+              <div className="flex items-center justify-center space-x-6 text-[14px] text-theme-textSecondary">
                 <button
                   type="button"
                   onClick={() => {
@@ -640,12 +614,12 @@ export const StudyRoom = () => {
                     setIsFlipped(false);
                   }}
                   disabled={currentCardIndex === 0}
-                  className="hover:text-theme-text disabled:opacity-30 font-medium"
+                  className="hover:text-theme-text disabled:opacity-30"
                 >
                   ← Prev
                 </button>
                 <span>
-                  Card {currentCardIndex + 1} of {flashcardDeck.length}
+                  {currentCardIndex + 1} / {flashcardDeck.length}
                 </span>
                 <button
                   type="button"
@@ -654,7 +628,7 @@ export const StudyRoom = () => {
                     setIsFlipped(false);
                   }}
                   disabled={currentCardIndex === flashcardDeck.length - 1}
-                  className="hover:text-theme-text disabled:opacity-30 font-medium"
+                  className="hover:text-theme-text disabled:opacity-30"
                 >
                   Next →
                 </button>
@@ -665,10 +639,10 @@ export const StudyRoom = () => {
                   <button
                     type="button"
                     onClick={() => handleMarkFlashcard(true)}
-                    className={`px-4 py-2 rounded-lg text-xs font-semibold border transition-colors ${
+                    className={`px-4 py-2 rounded-[7px] text-[13px] font-medium border transition-colors ${
                       masteredCards.has(currentCard.id || currentCardIndex)
-                        ? 'bg-theme-success text-white border-theme-success'
-                        : 'border-theme-success text-theme-success hover:bg-theme-success/10'
+                        ? 'bg-[#059669] text-white border-[#059669]'
+                        : 'border-[#059669] text-[#059669] hover:bg-[#059669]/10'
                     }`}
                   >
                     Known ✓
@@ -676,10 +650,10 @@ export const StudyRoom = () => {
                   <button
                     type="button"
                     onClick={() => handleMarkFlashcard(false)}
-                    className={`px-4 py-2 rounded-lg text-xs font-semibold border transition-colors ${
+                    className={`px-4 py-2 rounded-[7px] text-[13px] font-medium border transition-colors ${
                       learningCards.has(currentCard.id || currentCardIndex)
-                        ? 'bg-red-500 text-white border-red-500'
-                        : 'border-red-500 text-red-500 hover:bg-red-500/10'
+                        ? 'bg-[#E11D48] text-white border-[#E11D48]'
+                        : 'border-[#E11D48] text-[#E11D48] hover:bg-[#E11D48]/10'
                     }`}
                   >
                     Still Learning ✗
@@ -689,28 +663,22 @@ export const StudyRoom = () => {
                 <button
                   type="button"
                   onClick={handleShuffleFlashcards}
-                  className="text-xs text-theme-textSecondary hover:text-theme-text inline-flex items-center space-x-1"
+                  className="text-[13px] text-theme-textSecondary hover:text-theme-text inline-flex items-center space-x-1"
                 >
                   <Shuffle className="w-3.5 h-3.5" />
                   <span>Shuffle</span>
                 </button>
               </div>
-            </motion.div>
+            </div>
           )}
 
           {/* TAB 3: MIND MAP (React Flow) */}
           {activeTab === 'mindmap' && (
-            <motion.div
-              key="tab-mindmap"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.2 }}
-              className="surface-card rounded-2xl overflow-hidden relative h-[540px]"
-            >
+            <div className="surface-card rounded-[12px] overflow-hidden relative h-[500px]">
               <button
                 type="button"
                 onClick={handleDownloadMindMapSvg}
-                className="btn-ghost absolute top-4 right-4 z-10 px-3 py-1.5 rounded-lg text-xs font-medium inline-flex items-center space-x-1.5 bg-theme-bg2"
+                className="btn-ghost absolute top-4 right-4 z-10 px-3 py-1.5 text-[12px] font-medium bg-theme-s1 inline-flex items-center space-x-1.5"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Download as SVG</span>
@@ -727,33 +695,33 @@ export const StudyRoom = () => {
                 <MiniMap
                   position="bottom-right"
                   style={{
-                    backgroundColor: isDark ? '#0C0C15' : '#FFFFFF',
+                    backgroundColor: isDark ? '#0D0D18' : '#FFFFFF',
                     border: `1px solid ${isDark ? 'rgba(255,255,255,0.06)' : '#E2E2EE'}`,
                   }}
-                  nodeColor={(n) => n.style?.background || '#7C6FFF'}
+                  nodeColor={(n) => n.style?.background || '#0D9488'}
                 />
               </ReactFlow>
-            </motion.div>
+            </div>
           )}
         </div>
       )}
 
       {/* Past Sessions */}
       {pastSessions.length > 0 && (
-        <div className="pt-4 border-t border-theme-border space-y-3">
-          <h3 className="font-sans font-semibold text-[12px] uppercase tracking-[0.06em] text-theme-textSecondary">
-            Past Study Sessions
+        <div className="pt-6 border-t border-theme-border space-y-3">
+          <h3 className="font-sans font-semibold text-[11px] uppercase tracking-[0.07em] text-theme-textSecondary">
+            Past Sessions
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {pastSessions.map((s) => (
               <div
                 key={s.id}
                 onClick={() => setupSession(s.id, s)}
-                className="surface-card surface-card-hover rounded-xl p-4 cursor-pointer flex items-center justify-between"
+                className="surface-card surface-card-hover rounded-[8px] p-4 cursor-pointer flex items-center justify-between"
               >
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold text-theme-text truncate">{s.topic}</p>
-                  <p className="text-xs text-theme-textSecondary mt-0.5">
+                  <p className="text-[14px] font-semibold text-theme-text truncate">{s.topic}</p>
+                  <p className="text-[12px] text-theme-textSecondary mt-0.5">
                     {s.quizScore != null ? `Last score: ${s.quizScore}%` : 'Ready to review'}
                   </p>
                 </div>
@@ -763,7 +731,7 @@ export const StudyRoom = () => {
                     e.stopPropagation();
                     handleDeleteSession(s.id);
                   }}
-                  className="p-1.5 text-theme-textMuted hover:text-[#FF6B9D]"
+                  className="p-1.5 text-theme-textMuted hover:text-[#E11D48]"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
