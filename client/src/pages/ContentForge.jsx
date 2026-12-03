@@ -98,6 +98,14 @@ export const ContentForge = () => {
   const [modalItem, setModalItem] = useState(null);
 
   const dropdownRef = useRef(null);
+  const topicRef = useRef(null);
+
+  const applyQuickStart = (typeId) => {
+    setSelectedType(typeId);
+    setTone('Professional');
+    setLength('Medium');
+    setTimeout(() => topicRef.current?.focus(), 50);
+  };
 
   useEffect(() => {
     const handleOutside = (e) => {
@@ -259,7 +267,40 @@ export const ContentForge = () => {
           onSubmit={handleGenerate}
           className="lg:col-span-5 surface-card rounded-[10px] p-6 space-y-5"
         >
-          <div className="font-sans font-semibold text-[11px] uppercase tracking-[0.07em] text-theme-textSecondary">
+          {/* QUICK START */}
+          <div>
+            <div className="font-sans font-semibold text-[11px] uppercase tracking-[0.07em] text-theme-textSecondary mb-2">
+              QUICK START
+            </div>
+            <div className="grid grid-cols-3 gap-2">
+              <button
+                type="button"
+                onClick={() => applyQuickStart('cold_email')}
+                className="px-2.5 py-2 rounded-[7px] border border-theme-border hover:border-[#2563EB] text-[12px] font-medium text-theme-text inline-flex items-center justify-center gap-1.5 transition-colors"
+              >
+                <Zap className="w-3.5 h-3.5 text-[#D97706]" />
+                <span>Cold Email</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => applyQuickStart('code')}
+                className="px-2.5 py-2 rounded-[7px] border border-theme-border hover:border-[#2563EB] text-[12px] font-medium text-theme-text inline-flex items-center justify-center gap-1.5 transition-colors"
+              >
+                <Code2 className="w-3.5 h-3.5 text-[#2563EB]" />
+                <span>Write Code</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => applyQuickStart('blog_post')}
+                className="px-2.5 py-2 rounded-[7px] border border-theme-border hover:border-[#2563EB] text-[12px] font-medium text-theme-text inline-flex items-center justify-center gap-1.5 transition-colors"
+              >
+                <FileText className="w-3.5 h-3.5 text-[#0D9488]" />
+                <span>Blog Post</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="font-sans font-semibold text-[11px] uppercase tracking-[0.07em] text-theme-textSecondary pt-1">
             CONFIGURE
           </div>
 
@@ -318,6 +359,7 @@ export const ContentForge = () => {
 
           {/* Topic */}
           <textarea
+            ref={topicRef}
             rows={3}
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
@@ -403,9 +445,39 @@ export const ContentForge = () => {
         {/* Right Panel: Output */}
         <div className="lg:col-span-7 surface-card rounded-[10px] p-6 sm:p-8 min-h-[440px] flex flex-col">
           {!generatedOutput ? (
-            <div className="flex-1 flex flex-col items-center justify-center text-center py-16">
-              <FileText className="w-10 h-10 text-theme-textMuted mb-3" />
-              <p className="text-[15px] text-theme-textSecondary">Output appears here</p>
+            <div className="flex-1 flex flex-col justify-center space-y-4 py-4">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.07em] text-theme-textSecondary">
+                Example outputs
+              </p>
+              <div className="grid grid-cols-1 gap-3">
+                <div className="relative bg-theme-s2 border border-theme-border rounded-[8px] p-4 overflow-hidden">
+                  <span className="text-[11px] font-semibold text-[#D97706] uppercase">Cold Email</span>
+                  <p className="mt-1.5 text-[13px] text-theme-text leading-relaxed">
+                    Subject: Quick question about your onboarding flow — I noticed new signups hit
+                    two manual steps before reaching the dashboard...
+                  </p>
+                  <div className="mt-2 text-[11px] text-theme-textMuted">Generated with ContentForge</div>
+                </div>
+
+                <div className="relative bg-theme-s2 border border-theme-border rounded-[8px] p-4 overflow-hidden">
+                  <span className="text-[11px] font-semibold text-[#2563EB] uppercase">Python Code</span>
+                  <pre className="mt-1.5 font-mono text-[12px] text-theme-text leading-relaxed overflow-hidden">
+{`def sliding_window_limit(redis, key, limit=60):
+    now = time.time()
+    redis.zremrangebyscore(key, 0, now - 60)`}
+                  </pre>
+                  <div className="mt-2 text-[11px] text-theme-textMuted">Generated with ContentForge</div>
+                </div>
+
+                <div className="relative bg-theme-s2 border border-theme-border rounded-[8px] p-4 overflow-hidden">
+                  <span className="text-[11px] font-semibold text-[#0D9488] uppercase">Blog Intro</span>
+                  <p className="mt-1.5 text-[13px] text-theme-text leading-relaxed">
+                    Most engineering teams measure latency by averages. That hides the 1% of
+                    requests that actually make users close the tab...
+                  </p>
+                  <div className="mt-2 text-[11px] text-theme-textMuted">Generated with ContentForge</div>
+                </div>
+              </div>
             </div>
           ) : (
             <div className="space-y-4">
