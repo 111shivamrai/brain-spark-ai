@@ -4,23 +4,23 @@ import { Zap, Menu, X } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle.jsx';
 
 export const LandingNavbar = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
+  const [activeHash, setActiveHash] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onHashChange = () => setActiveHash(window.location.hash);
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
+  const navItems = [
+    { href: '#features', label: 'Features' },
+    { href: '#how-it-works', label: 'How It Works' },
+    { href: '#results', label: 'About' },
+  ];
+
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 h-[60px] flex items-center transition-all duration-250 ${
-        isScrolled
-          ? 'bg-theme-s1 border-b border-theme-border'
-          : 'bg-transparent border-b border-transparent'
-      }`}
-    >
+    <header className="fixed top-0 left-0 right-0 z-50 h-[60px] flex items-center bg-theme-s1 border-b border-theme-border transition-colors duration-200">
       <div className="max-w-[1120px] w-full mx-auto px-5 sm:px-8 flex items-center justify-between">
         {/* Left: Logo */}
         <Link to="/" className="flex items-center space-x-2">
@@ -30,21 +30,26 @@ export const LandingNavbar = () => {
           </span>
         </Link>
 
-        {/* Center (Desktop): 3 Clean Links (color change only on hover) */}
-        <nav className="hidden md:flex items-center space-x-8 text-[14px] font-medium text-theme-textSecondary">
-          <a href="#features" className="hover:text-theme-text transition-colors duration-150">
-            Features
-          </a>
-          <a href="#how-it-works" className="hover:text-theme-text transition-colors duration-150">
-            How It Works
-          </a>
-          <a href="#about" className="hover:text-theme-text transition-colors duration-150">
-            About
-          </a>
+        {/* Center (Desktop): Clean Links */}
+        <nav className="hidden md:flex items-center space-x-8 text-[14px] font-medium">
+          {navItems.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={() => setActiveHash(item.href)}
+              className={`transition-colors duration-150 ${
+                activeHash === item.href
+                  ? 'text-[#2563EB]'
+                  : 'text-theme-textSecondary hover:text-theme-text'
+              }`}
+            >
+              {item.label}
+            </a>
+          ))}
         </nav>
 
-        {/* Right: Theme Toggle + Sign in + Get started */}
-        <div className="hidden md:flex items-center space-x-5">
+        {/* Right: Pill Theme Toggle + Sign in + Get started */}
+        <div className="hidden md:flex items-center space-x-4">
           <ThemeToggle />
           <Link
             to="/auth?mode=signin"
@@ -61,7 +66,7 @@ export const LandingNavbar = () => {
         </div>
 
         {/* Mobile Menu Trigger */}
-        <div className="md:hidden flex items-center space-x-3">
+        <div className="md:hidden flex items-center space-x-2.5">
           <ThemeToggle />
           <button
             type="button"
@@ -77,27 +82,16 @@ export const LandingNavbar = () => {
       {/* Mobile Dropdown */}
       {mobileMenuOpen && (
         <div className="md:hidden absolute top-[60px] left-0 right-0 bg-theme-s1 border-b border-theme-border px-5 py-4 space-y-3">
-          <a
-            href="#features"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block py-1.5 text-[14px] font-medium text-theme-textSecondary hover:text-theme-text"
-          >
-            Features
-          </a>
-          <a
-            href="#how-it-works"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block py-1.5 text-[14px] font-medium text-theme-textSecondary hover:text-theme-text"
-          >
-            How It Works
-          </a>
-          <a
-            href="#about"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block py-1.5 text-[14px] font-medium text-theme-textSecondary hover:text-theme-text"
-          >
-            About
-          </a>
+          {navItems.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={() => setMobileMenuOpen(false)}
+              className="block py-1.5 text-[14px] font-medium text-theme-textSecondary hover:text-theme-text"
+            >
+              {item.label}
+            </a>
+          ))}
           <div className="pt-3 border-t border-theme-border flex items-center justify-between">
             <Link
               to="/auth?mode=signin"
