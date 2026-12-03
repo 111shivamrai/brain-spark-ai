@@ -222,7 +222,7 @@ export const Dashboard = () => {
           return (
             <div
               key={card.name}
-              className="surface-card rounded-[10px] p-6 transition-all duration-200 hover:-translate-y-[2px] flex flex-col justify-between"
+              className="group bg-theme-s1 dark:bg-theme-s2 border border-theme-border rounded-[12px] overflow-hidden transition-all duration-200 hover:-translate-y-[2px] hover:shadow-md flex flex-col justify-between"
               onMouseEnter={(e) => {
                 e.currentTarget.style.borderColor = card.accent;
               }}
@@ -230,69 +230,84 @@ export const Dashboard = () => {
                 e.currentTarget.style.borderColor = '';
               }}
             >
-              <div>
-                <div className="flex items-center space-x-2.5">
-                  <Icon className="w-5 h-5" style={{ color: card.accent }} />
-                  <h2 className="font-heading font-semibold text-[16px] text-theme-text">
-                    {card.name}
-                  </h2>
-                </div>
-                <p className="mt-2.5 text-[14px] text-theme-textSecondary truncate">
-                  {card.description}
-                </p>
-              </div>
+              {/* Colored 3px Top Accent Line */}
+              <div className="h-[3px] w-full" style={{ backgroundColor: card.accent }} />
 
-              <div className="mt-6 flex items-center justify-between">
-                <span className="text-[12px] text-theme-textMuted">{card.last}</span>
-                <Link
-                  to={card.to}
-                  className="text-[13px] font-semibold text-[#2563EB] hover:underline"
-                >
-                  Open →
-                </Link>
+              <div className="p-6 flex-1 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center space-x-3">
+                    <div
+                      className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
+                      style={{ backgroundColor: `${card.accent}1A` }}
+                    >
+                      <Icon className="w-[18px] h-[18px]" style={{ color: card.accent }} />
+                    </div>
+                    <h2 className="font-heading font-semibold text-[16px] text-theme-text">
+                      {card.name}
+                    </h2>
+                  </div>
+                  <p className="mt-3 text-[14px] text-theme-textSecondary truncate">
+                    {card.description}
+                  </p>
+                </div>
+
+                <div className="mt-6 flex items-center justify-between">
+                  <span className="text-[12px] text-theme-textMuted">{card.last}</span>
+                  <Link
+                    to={card.to}
+                    className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#2563EB] hover:underline"
+                  >
+                    <span>Open</span>
+                    <span className="inline-block transition-transform duration-150 group-hover:translate-x-[3px]">
+                      →
+                    </span>
+                  </Link>
+                </div>
               </div>
             </div>
           );
         })}
       </div>
 
-      {/* Stats Row (4 items with vertical dividers, NOT cards) */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-theme-border border-b border-theme-border py-6">
-        {loading ? (
-          Array.from({ length: 4 }).map((_, i) => (
-            <div key={i} className="px-4 py-2 space-y-2">
-              <div className="h-8 w-12 rounded-[6px] skeleton" />
-              <div className="h-3 w-24 rounded-[4px] skeleton" />
-            </div>
-          ))
-        ) : (
-          <>
-            <div className="px-4 py-1">
-              <div className="font-heading font-bold text-[32px] leading-none text-theme-text">
-                {stats.chats}
+      {/* Stats Card Container (4 centered items with vertical dividers) */}
+      <div className="bg-theme-s1 dark:bg-theme-s2 border border-theme-border rounded-[12px] px-7 py-5">
+        <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-theme-border">
+          {loading ? (
+            Array.from({ length: 4 }).map((_, i) => (
+              <div key={i} className="px-4 py-2 flex flex-col items-center space-y-2">
+                <div className="h-8 w-12 rounded-[6px] skeleton" />
+                <div className="h-3 w-24 rounded-[4px] skeleton" />
               </div>
-              <div className="text-[12px] text-theme-textSecondary mt-2">Total Chats</div>
-            </div>
-            <div className="px-4 py-1">
-              <div className="font-heading font-bold text-[32px] leading-none text-theme-text">
-                {stats.papers}
+            ))
+          ) : (
+            <>
+              <div className="px-4 py-1 text-center">
+                <div className="font-heading font-bold text-[32px] leading-none text-theme-text">
+                  {stats.chats}
+                </div>
+                <div className="text-[12px] text-theme-textSecondary mt-1">Total Chats</div>
               </div>
-              <div className="text-[12px] text-theme-textSecondary mt-2">Papers Analyzed</div>
-            </div>
-            <div className="px-4 py-1">
-              <div className="font-heading font-bold text-[32px] leading-none text-theme-text">
-                {stats.content}
+              <div className="px-4 py-1 text-center">
+                <div className="font-heading font-bold text-[32px] leading-none text-theme-text">
+                  {stats.papers}
+                </div>
+                <div className="text-[12px] text-theme-textSecondary mt-1">Papers Analyzed</div>
               </div>
-              <div className="text-[12px] text-theme-textSecondary mt-2">Content Created</div>
-            </div>
-            <div className="px-4 py-1">
-              <div className="font-heading font-bold text-[32px] leading-none text-theme-text">
-                {stats.study}
+              <div className="px-4 py-1 text-center">
+                <div className="font-heading font-bold text-[32px] leading-none text-theme-text">
+                  {stats.content}
+                </div>
+                <div className="text-[12px] text-theme-textSecondary mt-1">Content Created</div>
               </div>
-              <div className="text-[12px] text-theme-textSecondary mt-2">Study Sessions</div>
-            </div>
-          </>
-        )}
+              <div className="px-4 py-1 text-center">
+                <div className="font-heading font-bold text-[32px] leading-none text-theme-text">
+                  {stats.study}
+                </div>
+                <div className="text-[12px] text-theme-textSecondary mt-1">Study Sessions</div>
+              </div>
+            </>
+          )}
+        </div>
       </div>
 
       {/* Recent Activity (Rows, NO cards) */}

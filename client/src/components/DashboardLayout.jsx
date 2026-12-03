@@ -42,7 +42,7 @@ export const DashboardLayout = () => {
       <aside
         className="hidden md:flex flex-col justify-between md:w-[56px] lg:w-[220px] shrink-0 border-r border-theme-border"
         style={{
-          backgroundColor: theme === 'dark' ? '#0D0D18' : '#FFFFFF',
+          backgroundColor: theme === 'dark' ? '#12121E' : '#FFFFFF',
           boxShadow: theme === 'light' ? '2px 0 8px rgba(0,0,0,0.04)' : 'none',
         }}
       >
@@ -76,10 +76,10 @@ export const DashboardLayout = () => {
                   end={item.end}
                   title={item.label}
                   className={({ isActive }) =>
-                    `my-1 flex items-center justify-center lg:justify-start gap-[10px] px-[10px] py-2 rounded-[6px] text-[14px] font-medium transition-colors duration-150 ${
+                    `my-1 flex items-center justify-center lg:justify-start gap-[10px] px-[10px] py-2 text-[14px] font-medium transition-colors duration-150 ${
                       isActive
-                        ? 'text-[#2563EB] bg-[#2563EB]/[0.08] border-l-2 border-l-[#2563EB]'
-                        : 'text-theme-textSecondary hover:text-theme-text hover:bg-theme-s2 border-l-2 border-l-transparent'
+                        ? 'text-[#2563EB] bg-[#2563EB]/[0.1] border-l-2 border-l-[#2563EB] rounded-r-[6px] rounded-l-none'
+                        : 'text-theme-textSecondary hover:text-theme-text hover:bg-theme-s2 border-l-2 border-l-transparent rounded-[6px]'
                     }`
                   }
                 >
@@ -95,10 +95,10 @@ export const DashboardLayout = () => {
               to="/dashboard/settings"
               title="Settings"
               className={({ isActive }) =>
-                `my-1 flex items-center justify-center lg:justify-start gap-[10px] px-[10px] py-2 rounded-[6px] text-[14px] font-medium transition-colors duration-150 ${
+                `my-1 flex items-center justify-center lg:justify-start gap-[10px] px-[10px] py-2 text-[14px] font-medium transition-colors duration-150 ${
                   isActive
-                    ? 'text-[#2563EB] bg-[#2563EB]/[0.08] border-l-2 border-l-[#2563EB]'
-                    : 'text-theme-textSecondary hover:text-theme-text hover:bg-theme-s2 border-l-2 border-l-transparent'
+                    ? 'text-[#2563EB] bg-[#2563EB]/[0.1] border-l-2 border-l-[#2563EB] rounded-r-[6px] rounded-l-none'
+                    : 'text-theme-textSecondary hover:text-theme-text hover:bg-theme-s2 border-l-2 border-l-transparent rounded-[6px]'
                 }`
               }
             >
