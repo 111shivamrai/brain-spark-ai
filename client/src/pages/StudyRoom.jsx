@@ -14,6 +14,8 @@ import {
   HelpCircle,
   Layers,
   Network,
+  CreditCard,
+  Share2,
 } from 'lucide-react';
 import { useAuthStore } from '../store/useAuthStore.js';
 import { useThemeStore } from '../store/useThemeStore.js';
@@ -376,6 +378,29 @@ export const StudyRoom = () => {
           </h1>
         </div>
 
+        {/* Topic Suggestions */}
+        <div className="space-y-2 pt-1">
+          <p className="text-[12px] text-theme-textSecondary">Or try one of these:</p>
+          <div className="flex flex-wrap gap-2">
+            {[
+              'Machine Learning',
+              'World War II',
+              'Binary Search Trees',
+              'Marketing Funnel',
+              'JavaScript Closures',
+            ].map((topic) => (
+              <button
+                key={topic}
+                type="button"
+                onClick={() => setTopicOrNotes(topic)}
+                className="bg-theme-s2 border border-theme-border hover:border-[#0D9488] text-[12px] font-medium text-theme-text px-3 py-1 rounded-full transition-colors"
+              >
+                {topic}
+              </button>
+            ))}
+          </div>
+        </div>
+
         <form onSubmit={handleGenerate} className="space-y-3">
           <textarea
             value={topicOrNotes}
@@ -417,6 +442,39 @@ export const StudyRoom = () => {
             </button>
           )}
         </form>
+
+        {/* What you'll get preview row */}
+        <div className="bg-theme-s1 border border-theme-border rounded-[10px] p-5 grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div className="flex items-start space-x-2.5">
+            <HelpCircle className="w-4 h-4 text-[#0D9488] shrink-0 mt-0.5" />
+            <div>
+              <p className="font-semibold text-[13px] text-theme-text">10 Quiz Questions</p>
+              <p className="text-[12px] text-theme-textSecondary mt-0.5">
+                Multiple choice with explanations
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-start space-x-2.5">
+            <CreditCard className="w-4 h-4 text-[#D97706] shrink-0 mt-0.5" />
+            <div>
+              <p className="font-semibold text-[13px] text-theme-text">15 Flashcards</p>
+              <p className="text-[12px] text-theme-textSecondary mt-0.5">
+                Two-sided, tap to flip
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-start space-x-2.5">
+            <Share2 className="w-4 h-4 text-[#E11D48] shrink-0 mt-0.5" />
+            <div>
+              <p className="font-semibold text-[13px] text-theme-text">Mind Map</p>
+              <p className="text-[12px] text-theme-textSecondary mt-0.5">
+                Visual concept connections
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* Post-generation Results */}
