@@ -1,16 +1,16 @@
 :root, .dark {
-  --bg-0: #07070C;
-  --surface-1: #0D0D18;
-  --surface-2: #121220;
-  --surface-3: #191930;
+  --bg-0: #0C0C14;
+  --surface-1: #12121E;
+  --surface-2: #18182A;
+  --surface-3: #1E1E32;
 
-  --color-bg: #07070C;
-  --color-surface: #0D0D18;
-  --color-card: #121220;
-  --color-input: #121220;
+  --color-bg: #0C0C14;
+  --color-surface: #12121E;
+  --color-card: #18182A;
+  --color-input: #1E1E32;
 
-  --color-border: rgba(255, 255, 255, 0.06);
-  --color-border-hover: rgba(255, 255, 255, 0.11);
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-hover: rgba(255, 255, 255, 0.14);
   --color-border-active: #2563EB;
 
   --color-primary: #2563EB;
@@ -20,26 +20,26 @@
   --color-rose: #E11D48;
   --color-success: #059669;
 
-  --color-text-primary: #EEEEFF;
-  --color-text-secondary: #7A7A9A;
-  --color-text-muted: #4A4A66;
+  --color-text-primary: #E8E8F8;
+  --color-text-secondary: #8080A8;
+  --color-text-muted: #4A4A68;
 
-  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
-  --card-hover-shadow: 0 4px 20px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(37, 99, 235, 0.3);
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --card-hover-shadow: 0 6px 24px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(37, 99, 235, 0.35);
 }
 
 .light {
-  --bg-0: #FAFAFA;
+  --bg-0: #F8F8FC;
   --surface-1: #FFFFFF;
-  --surface-2: #F4F4FA;
+  --surface-2: #F0F0F8;
   --surface-3: #ECEEF8;
 
-  --color-bg: #FAFAFA;
+  --color-bg: #F8F8FC;
   --color-surface: #FFFFFF;
   --color-card: #FFFFFF;
-  --color-input: #ECEEF8;
+  --color-input: #FFFFFF;
 
-  --color-border: #E2E2EE;
+  --color-border: #E8E8F0;
   --color-border-hover: #B8B8D8;
   --color-border-active: #2563EB;
 
@@ -54,6 +54,6 @@
   --color-text-secondary: #4A4A70;
   --color-text-muted: #9090A8;
 
-  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 2px 8px rgba(0, 0, 0, 0.04);
-  --card-hover-shadow: 0 4px 16px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.06);
+  --card-shadow: 0 1px 4px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.04);
+  --card-hover-shadow: 0 6px 20px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.06);
 }
