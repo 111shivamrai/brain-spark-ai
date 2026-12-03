@@ -14,6 +14,12 @@ import {
   SendHorizontal,
   X,
   Trash2,
+  Zap,
+  Lock,
+  Link as LinkIcon,
+  Clock,
+  Upload,
+  Search,
 } from 'lucide-react';
 import { useAuthStore } from '../store/useAuthStore.js';
 import api from '../utils/api.js';
@@ -56,6 +62,8 @@ export const PaperBrain = () => {
   const [question, setQuestion] = useState('');
   const [isAsking, setIsAsking] = useState(false);
   const [qaList, setQaList] = useState([]);
+  const [pdfUrl, setPdfUrl] = useState('');
+  const [isFetchingUrl, setIsFetchingUrl] = useState(false);
 
   useEffect(() => {
     if (!user?.uid) {
@@ -163,6 +171,28 @@ export const PaperBrain = () => {
       toast.error(err.response?.data?.error || 'Upload failed.');
     } finally {
       setIsUploading(false);
+    }
+  };
+
+  const handleFetchPdfUrl = async (e) => {
+    e.preventDefault();
+    if (!pdfUrl.trim()) return;
+    setIsFetchingUrl(true);
+    try {
+      const response = await fetch(pdfUrl.trim());
+      if (!response.ok) throw new Error('Could not fetch PDF from URL');
+      const blob = await response.blob();
+      const fileName = pdfUrl.trim().split('/').pop()?.split('?')[0] || 'remote-paper.pdf';
+      const file = new File([blob], fileName.endsWith('.pdf') ? fileName : `${fileName}.pdf`, {
+        type: 'application/pdf',
+      });
+      setSelectedFile(file);
+      setPdfUrl('');
+      toast.success('PDF fetched. Ready to analyze.');
+    } catch {
+      toast.error('Direct download blocked by remote host. Please download and drop the PDF.');
+    } finally {
+      setIsFetchingUrl(false);
     }
   };
 
@@ -301,39 +331,30 @@ export const PaperBrain = () => {
       className="max-w-[1120px] mx-auto px-5 sm:px-8 py-8 space-y-8"
     >
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="font-heading font-bold text-[24px] text-theme-text">PaperBrain</h1>
-          <p className="text-[14px] text-theme-textSecondary mt-1">
-            Upload a PDF for an 8-section breakdown and follow-up Q&amp;A.
-          </p>
+      <div className="space-y-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 className="font-heading font-bold text-[24px] text-theme-text">PaperBrain</h1>
+            <p className="text-[14px] text-theme-textSecondary mt-1">
+              Upload a PDF for an 8-section breakdown and follow-up Q&amp;A.
+            </p>
+          </div>
         </div>
 
-        {papers.length > 0 && (
-          <div className="flex items-center gap-2 overflow-x-auto pb-1">
-            {papers.slice(0, 4).map((p) => (
-              <div
-                key={p.id}
-                onClick={() => handleSelectPaper(p.id)}
-                className={`cursor-pointer px-3 py-1.5 rounded-[6px] border text-[12px] font-medium inline-flex items-center space-x-2 shrink-0 transition-colors ${
-                  selectedPaperId === p.id
-                    ? 'border-[#0D9488] bg-[#0D9488]/10 text-theme-text'
-                    : 'border-theme-border bg-theme-s1 text-theme-textSecondary hover:text-theme-text'
-                }`}
-              >
-                <FileText className="w-3.5 h-3.5 text-[#0D9488]" />
-                <span className="max-w-[120px] truncate">{p.fileName}</span>
-                <button
-                  type="button"
-                  onClick={(e) => handleDeletePaper(e, p.id)}
-                  className="text-theme-textMuted hover:text-[#E11D48]"
-                >
-                  <Trash2 className="w-3 h-3" />
-                </button>
-              </div>
-            ))}
-          </div>
-        )}
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-theme-s2 border border-theme-border text-[12px] font-medium text-theme-textSecondary">
+            <FileText className="w-3.5 h-3.5 text-[#0D9488]" />
+            20MB max
+          </span>
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-theme-s2 border border-theme-border text-[12px] font-medium text-theme-textSecondary">
+            <Zap className="w-3.5 h-3.5 text-[#D97706]" />
+            ~15 seconds
+          </span>
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-theme-s2 border border-theme-border text-[12px] font-medium text-theme-textSecondary">
+            <Lock className="w-3.5 h-3.5 text-[#2563EB]" />
+            Stored to your account
+          </span>
+        </div>
       </div>
 
       {/* Upload Zone / Selected Row / 3-Stage Analysis */}
@@ -395,22 +416,118 @@ export const PaperBrain = () => {
           </div>
         </div>
       ) : (
-        <div
-          {...getRootProps()}
-          className={`h-[160px] rounded-[10px] border-2 border-dashed flex flex-col items-center justify-center cursor-pointer transition-colors ${
-            isDragActive
-              ? 'border-solid border-[#2563EB] bg-[#2563EB]/[0.04]'
-              : 'border-[#2563EB]/30 hover:border-solid hover:border-[#2563EB] hover:bg-[#2563EB]/[0.04]'
-          }`}
-        >
-          <input {...getInputProps()} />
-          <UploadCloud className="w-7 h-7 text-theme-textSecondary mb-2" />
-          <p className="text-[15px] text-theme-text">
-            Drop a PDF here <span className="text-[#2563EB] underline">or click to browse</span>
-          </p>
-          <p className="text-[12px] text-theme-textMuted mt-1">
-            Max 20MB · PDF files only
-          </p>
+        <div className="space-y-5">
+          {/* 3-Column Upload Options */}
+          <div className="bg-theme-s1 border border-theme-border rounded-[12px] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-theme-border">
+            {/* Option 1: Upload PDF */}
+            <div
+              {...getRootProps()}
+              className={`p-6 flex flex-col justify-between cursor-pointer transition-colors ${
+                isDragActive ? 'bg-[#0D9488]/[0.05]' : 'hover:bg-theme-s2/60'
+              }`}
+            >
+              <input {...getInputProps()} />
+              <div>
+                <UploadCloud className="w-6 h-6 text-[#0D9488] mb-3" />
+                <h2 className="font-sans font-semibold text-[14px] text-theme-text">
+                  Upload from device
+                </h2>
+                <p className="text-[13px] text-theme-textSecondary mt-1">
+                  Drag and drop, or click to browse
+                </p>
+              </div>
+              <div className="mt-5">
+                <span className="inline-block px-3.5 py-1.5 rounded-[7px] border border-[#0D9488] text-[#0D9488] text-[12px] font-semibold">
+                  Browse Files
+                </span>
+              </div>
+            </div>
+
+            {/* Option 2: Paste URL */}
+            <form onSubmit={handleFetchPdfUrl} className="p-6 flex flex-col justify-between">
+              <div>
+                <LinkIcon className="w-6 h-6 text-[#2563EB] mb-3" />
+                <h2 className="font-sans font-semibold text-[14px] text-theme-text">
+                  Paste a PDF link
+                </h2>
+                <p className="text-[13px] text-theme-textSecondary mt-1">
+                  Direct link to any publicly accessible PDF
+                </p>
+                <input
+                  type="url"
+                  value={pdfUrl}
+                  onChange={(e) => setPdfUrl(e.target.value)}
+                  placeholder="https://..."
+                  className="input-field w-full px-3 py-2 text-[13px] mt-3"
+                />
+              </div>
+              <div className="mt-4">
+                <button
+                  type="submit"
+                  disabled={!pdfUrl.trim() || isFetchingUrl}
+                  className="px-3.5 py-1.5 rounded-[7px] border border-[#2563EB] text-[#2563EB] text-[12px] font-semibold hover:bg-[#2563EB]/10 transition-colors disabled:opacity-40"
+                >
+                  {isFetchingUrl ? 'Fetching...' : 'Fetch PDF'}
+                </button>
+              </div>
+            </form>
+
+            {/* Option 3: Recent Papers */}
+            <div className="p-6 flex flex-col justify-between">
+              <div>
+                <Clock className="w-6 h-6 text-[#D97706] mb-3" />
+                <h2 className="font-sans font-semibold text-[14px] text-theme-text">
+                  Recent papers
+                </h2>
+                {papers.length === 0 ? (
+                  <p className="text-[13px] text-theme-textSecondary mt-1">No papers yet</p>
+                ) : (
+                  <div className="mt-2.5 space-y-2">
+                    {papers.slice(0, 3).map((p) => (
+                      <div
+                        key={p.id}
+                        className="flex items-center justify-between text-[12px] gap-2"
+                      >
+                        <span className="truncate text-theme-text font-medium">{p.fileName}</span>
+                        <div className="flex items-center space-x-2 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => handleSelectPaper(p.id)}
+                            className="text-[#2563EB] font-semibold hover:underline"
+                          >
+                            Open →
+                          </button>
+                          <button
+                            type="button"
+                            onClick={(e) => handleDeletePaper(e, p.id)}
+                            className="text-theme-textMuted hover:text-[#E11D48]"
+                          >
+                            <Trash2 className="w-3 h-3" />
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* How It Works Mini Section */}
+          <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-10 py-2 text-[13px] text-theme-textSecondary">
+            <span className="inline-flex items-center gap-2">
+              <Upload className="w-4 h-4 text-[#0D9488]" />
+              Drop or paste any PDF
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <Search className="w-4 h-4 text-[#0D9488]" />
+              Gemini reads all sections
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <Layers className="w-4 h-4 text-[#0D9488]" />
+              8 structured sections + Q&amp;A
+            </span>
+          </div>
         </div>
       )}
 
