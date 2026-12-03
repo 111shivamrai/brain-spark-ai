@@ -115,11 +115,14 @@ export const Auth = () => {
       </div>
 
       {/* =========================================
-          LEFT PANEL — Always #0A0A18 solid dark, static, specific
+          LEFT PANEL — Warmer navy #111827 with subtle radial warmth
           ========================================= */}
       <div
-        className="hidden md:flex md:w-[46%] lg:w-[48%] flex-col justify-between p-12 text-white"
-        style={{ backgroundColor: '#0A0A18' }}
+        className="hidden md:flex md:w-[46%] lg:w-[48%] flex-col justify-between p-8 lg:p-10 text-white relative"
+        style={{
+          background:
+            'radial-gradient(ellipse 80% 60% at 30% 20%, rgba(37,99,235,0.08) 0%, transparent 60%), #111827',
+        }}
       >
         <Link to="/" className="flex items-center space-x-2.5 w-fit">
           <Zap className="w-5 h-5 text-[#2563EB]" />
@@ -128,39 +131,45 @@ export const Auth = () => {
           </span>
         </Link>
 
-        {/* 3 Static Feature Statements (32px gap) */}
-        <div className="my-auto max-w-md space-y-8">
-          <div className="flex items-start space-x-4">
-            <FileText className="w-5 h-5 text-[#0D9488] shrink-0 mt-0.5" />
+        {/* 3 Static Feature Statements with 32px spacing & 1px separators */}
+        <div className="my-auto max-w-md">
+          <div className="flex items-start space-x-4 pb-8">
+            <FileText className="w-[18px] h-[18px] text-[#0D9488] shrink-0 mt-0.5" />
             <div>
               <h2 className="font-heading font-semibold text-[15px] text-white">
                 8-section research analysis
               </h2>
-              <p className="mt-1 text-[13px] leading-[1.7] text-white/55">
+              <p className="mt-1 text-[13px] leading-[1.65] text-white/50">
                 Upload any PDF. Get title, methodology, findings, limitations, and applications — structured, not summarized.
               </p>
             </div>
           </div>
 
-          <div className="flex items-start space-x-4">
-            <Zap className="w-5 h-5 text-[#D97706] shrink-0 mt-0.5" />
+          <div
+            className="flex items-start space-x-4 py-8 border-t"
+            style={{ borderColor: 'rgba(255,255,255,0.08)' }}
+          >
+            <Zap className="w-[18px] h-[18px] text-[#D97706] shrink-0 mt-0.5" />
             <div>
               <h2 className="font-heading font-semibold text-[15px] text-white">
                 10 content formats, real output
               </h2>
-              <p className="mt-1 text-[13px] leading-[1.7] text-white/55">
+              <p className="mt-1 text-[13px] leading-[1.65] text-white/50">
                 Code that runs. Scripts that flow. Cold emails that get replies. Not filler — actual usable content.
               </p>
             </div>
           </div>
 
-          <div className="flex items-start space-x-4">
-            <BookOpen className="w-5 h-5 text-[#2563EB] shrink-0 mt-0.5" />
+          <div
+            className="flex items-start space-x-4 pt-8 border-t"
+            style={{ borderColor: 'rgba(255,255,255,0.08)' }}
+          >
+            <BookOpen className="w-[18px] h-[18px] text-[#2563EB] shrink-0 mt-0.5" />
             <div>
               <h2 className="font-heading font-semibold text-[15px] text-white">
                 Quiz, flashcards, and mind map — one click
               </h2>
-              <p className="mt-1 text-[13px] leading-[1.7] text-white/55">
+              <p className="mt-1 text-[13px] leading-[1.65] text-white/50">
                 Type a topic. Get 10 quiz questions, 15 flashcards with 3D flip, and a visual mind map. No setup.
               </p>
             </div>
@@ -168,7 +177,7 @@ export const Auth = () => {
         </div>
 
         {/* Bottom Line */}
-        <p className="font-sans italic text-[13px] text-white/40">
+        <p className="font-sans italic text-[13px] text-white/35">
           Your data is saved across every session. Pick up exactly where you left off.
         </p>
       </div>
@@ -178,7 +187,7 @@ export const Auth = () => {
           ========================================= */}
       <div
         className="flex-1 flex items-center justify-center p-6 sm:p-10 lg:p-14"
-        style={{ backgroundColor: theme === 'dark' ? '#121220' : '#FFFFFF' }}
+        style={{ backgroundColor: theme === 'dark' ? '#18182A' : '#FFFFFF' }}
       >
         <motion.div
           initial={{ opacity: 0, y: 10 }}
