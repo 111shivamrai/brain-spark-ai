@@ -22,13 +22,17 @@ export const MindChat = () => {
   const socketRef = useRef(null);
   const messagesEndRef = useRef(null);
 
-  const suggestions = [
-    'What should I focus on this month?',
-    'Give me a 7-day productivity plan',
-    'How can I improve professionally?',
-    'What habits should I build?',
-    `Help me prepare for ${user?.goals ? user.goals.slice(0, 28) : 'my next milestone'}`,
-    'Recommend something based on my interests',
+  const suggestionRows = [
+    [
+      'What should I focus on this month?',
+      'Give me a weekly plan',
+      'How can I level up?',
+    ],
+    [
+      'Interview prep advice',
+      'What habit should I build?',
+      'Recommend something',
+    ],
   ];
 
   useEffect(() => {
@@ -163,18 +167,18 @@ export const MindChat = () => {
       transition={{ duration: 0.25, ease: 'easeOut' }}
       className="h-[calc(100vh-4rem)] md:h-screen flex flex-col bg-theme-bg"
     >
-      {/* Top Bar */}
-      <header className="h-[60px] px-5 sm:px-8 border-b border-theme-border flex items-center justify-between shrink-0 bg-theme-bg">
-        <div className="flex items-center space-x-2.5">
+      {/* Top Bar (48px) */}
+      <header className="h-[48px] px-5 sm:px-8 border-b border-theme-border flex items-center justify-between shrink-0 bg-theme-bg">
+        <div className="flex items-center space-x-2">
           <MessageSquare className="w-4 h-4 text-[#2563EB]" />
-          <h1 className="font-heading font-semibold text-[16px] text-theme-text">
+          <h1 className="font-heading font-semibold text-[15px] text-theme-text">
             MindChat
           </h1>
         </div>
 
         <div className="flex items-center space-x-3">
-          <span className="px-2.5 py-1 rounded-[4px] text-[11px] font-medium bg-theme-s2 border border-theme-border text-theme-textSecondary">
-            Personalized to {user?.profession || 'your profile'}
+          <span className="px-3 py-1 rounded-full text-[11px] font-medium bg-theme-s2 border border-theme-border text-theme-textSecondary">
+            Personalized &nbsp;·&nbsp; Saves history
           </span>
           {messages.length > 0 && (
             <button
@@ -201,25 +205,28 @@ export const MindChat = () => {
           ) : messages.length === 0 ? (
             /* Empty State */
             <div className="h-full flex flex-col items-center justify-center text-center py-12">
-              <MessageSquare className="w-8 h-8 text-theme-textMuted mb-4" />
+              <MessageSquare className="w-10 h-10 text-[#2563EB] opacity-40 mb-4" />
               <h3 className="font-heading font-semibold text-[20px] text-theme-text">
                 Start a conversation
               </h3>
               <p className="mt-2 text-[14px] text-theme-textSecondary max-w-md leading-[1.7]">
-                MindChat knows your profession and goals. Ask for advice, a plan, or anything on
-                your mind.
+                MindChat knows your profession and goals before you say a word.
               </p>
 
-              <div className="mt-6 flex flex-wrap justify-center gap-2 max-w-2xl">
-                {suggestions.map((chip) => (
-                  <button
-                    key={chip}
-                    type="button"
-                    onClick={() => handleSendMessage(chip)}
-                    className="bg-theme-s2 light:bg-white border border-theme-border hover:border-[#2563EB] text-[13px] font-medium text-theme-text px-[14px] py-[6px] rounded-full transition-colors"
-                  >
-                    {chip}
-                  </button>
+              <div className="mt-6 space-y-2.5 max-w-2xl">
+                {suggestionRows.map((row, rIdx) => (
+                  <div key={rIdx} className="flex flex-wrap justify-center gap-2">
+                    {row.map((chip) => (
+                      <button
+                        key={chip}
+                        type="button"
+                        onClick={() => handleSendMessage(chip)}
+                        className="bg-theme-s2 border border-theme-border hover:border-[#2563EB] text-[13px] font-medium text-theme-text px-[14px] py-[6px] rounded-full transition-colors"
+                      >
+                        {chip}
+                      </button>
+                    ))}
+                  </div>
                 ))}
               </div>
             </div>
